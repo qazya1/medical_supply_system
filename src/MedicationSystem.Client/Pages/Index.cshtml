@@ -1,0 +1,96 @@
+@page
+@model IndexModel
+@{ ViewData["Title"] = "Система лекарственного обеспечения"; }
+<div class="container py-4">
+    <h1>Система контроля приёма лекарств</h1>
+    <p>Учебная локальная версия. Данные демонстрационные.</p>
+    @if (Model.Error is not null) { <div class="alert alert-warning">@Model.Error</div> }
+    @if (Model.Notice is not null) { <div class="alert alert-success">@Model.Notice</div> }
+    @if (Model.UserName is null)
+    {
+        <h2>Вход</h2>
+        <form method="post" asp-page-handler="Login" class="row g-3" style="max-width:28rem">
+            <div class="col-12"><label class="form-label">Телефон</label><input class="form-control" name="Phone" autocomplete="username" required /></div>
+            <div class="col-12"><label class="form-label">Пароль</label><input class="form-control" name="Password" type="password" autocomplete="current-password" required /></div>
+            <div class="col-12"><button class="btn btn-primary">Войти</button></div>
+        </form>
+        <p class="mt-4">Демо: врач <code>+70000000001 / doctor123</code>; медсестра <code>+70000000002 / nurse123</code>; пациент <code>+70000000003 / patient123</code>.</p>
+    }
+    else
+    {
+        <div class="d-flex gap-3 align-items-center"><h2>@Model.UserName (@Model.Role)</h2><form method="post" asp-page-handler="Logout"><button class="btn btn-outline-secondary">Выйти</button></form></div>
+        <div id="liveNotifications"></div>
+        @if (Model.Role is "Doctor" or "Nurse")
+        {
+            <h3>Доступные пациенты</h3>
+            @if (Model.Patients.Count == 0) { <p>Пациентов пока нет.</p> }
+            else { <ul>@foreach (var p in Model.Patients) { <li><a href="/?patientId=@p.Id">@p.LastName @p.FirstName @p.Patronymic — @p.Phone</a></li> }</ul> }
+        }
+        @if (Model.Role == "Doctor")
+        {
+            <h3>Регистрация пациента</h3>
+            <form method="post" asp-page-handler="CreatePatient" class="row g-2 mb-4">
+                <div class="col-md-2"><input class="form-control" asp-for="NewPatient.Phone" placeholder="Телефон" required /></div><div class="col-md-2"><input class="form-control" asp-for="NewPatient.LastName" placeholder="Фамилия" required /></div><div class="col-md-2"><input class="form-control" asp-for="NewPatient.FirstName" placeholder="Имя" required /></div><div class="col-md-2"><input class="form-control" asp-for="NewPatient.Patronymic" placeholder="Отчество" /></div><div class="col-md-2"><input class="form-control" asp-for="NewPatient.Password" placeholder="Пароль" type="password" required /></div><div class="col-md-2"><button class="btn btn-success">Создать</button></div>
+            </form>
+        }
+        @if (Model.SelectedPatientId > 0)
+        {
+            <hr /><h2>Пациент №@Model.SelectedPatientId</h2>
+            @if (Model.Role == "Doctor")
+            {
+                <h3>Назначения</h3>
+                <form method="post" asp-page-handler="SetNurse" class="mb-3"><input type="hidden" asp-for="SelectedPatientId"/><label>Медсестра</label><select class="form-select" asp-for="SelectedNurseId"><option value="0">Не назначена</option>@foreach (var n in Model.Nurses) { <option value="@n.Id">@n.Name</option> }</select><button class="btn btn-outline-primary mt-2">Назначить</button></form>
+                <form method="post" asp-page-handler="SetDevices" class="mb-3"><input type="hidden" asp-for="SelectedPatientId"/><p>Устройства (выбранные заменяют текущий набор):</p>@foreach (var d in Model.AssignableDeviceIds) { <label class="me-3"><input type="checkbox" name="SelectedDeviceIds" value="@d" checked="@(Model.SelectedDeviceIds.Contains(d))"/> Устройство @d</label> }<br/><button class="btn btn-outline-primary mt-2">Сохранить устройства</button></form>
+                <form method="post" asp-page-handler="SaveSchedule" id="scheduleForm" class="mb-4"><input type="hidden" asp-for="SelectedPatientId"/><h4>Шаблон расписания</h4><div class="col-md-3 mb-2"><label>Время загрузки</label><input class="form-control" asp-for="LoadingTime" type="time"/></div>
+                    <table class="table"><thead><tr><th>Время приёма</th><th>Лекарство</th><th>Доза</th><th>Устройство</th><th>Ячейка</th><th></th></tr></thead><tbody id="scheduleUnits">
+                    @for (var i = 0; i < Model.ScheduleUnits.Count; i++) { var unit = Model.ScheduleUnits[i]; <tr><td><input class="form-control" name="ScheduleUnits[@i].PlannedTime" type="time" value="@unit.PlannedTime" required/></td><td><select class="form-select" name="ScheduleUnits[@i].DrugId"><option value="0">Выберите</option>@foreach (var drug in Model.Drugs) { <option value="@drug.Id" selected="@(unit.DrugId == drug.Id)">@drug.Name</option> }</select></td><td><input class="form-control" name="ScheduleUnits[@i].Dose" type="number" min="0.01" step="0.01" value="@unit.Dose" required/></td><td><select class="form-select" name="ScheduleUnits[@i].DeviceId">@foreach (var d in Model.Devices) { <option value="@d.Id" selected="@(unit.DeviceId == d.Id)">@d.Id</option> }</select></td><td><select class="form-select" name="ScheduleUnits[@i].CellId">@foreach (var d in Model.Devices) { foreach (var cell in d.Cells) { <option value="@cell.Id" selected="@(unit.CellId == cell.Id)">@d.Id / @cell.Id</option> } }</select></td><td><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('tr').remove(); renumberScheduleUnits()">Удалить</button></td></tr> }
+                    </tbody></table><button type="button" class="btn btn-outline-secondary" onclick="addScheduleUnit()">Добавить приём</button> <button class="btn btn-primary">Сохранить расписание на следующий рабочий день</button> <button type="submit" class="btn btn-outline-danger" formnovalidate formaction="?handler=DeleteSchedule">Удалить шаблон</button>
+                </form>
+                <template id="scheduleUnitTemplate"><tr><td><input class="form-control" name="ScheduleUnits[INDEX].PlannedTime" type="time" value="08:00" required/></td><td><select class="form-select" name="ScheduleUnits[INDEX].DrugId"><option value="0">Выберите</option>@foreach (var drug in Model.Drugs) { <option value="@drug.Id">@drug.Name</option> }</select></td><td><input class="form-control" name="ScheduleUnits[INDEX].Dose" type="number" min="0.01" step="0.01" value="1" required/></td><td><select class="form-select" name="ScheduleUnits[INDEX].DeviceId">@foreach (var d in Model.Devices) { <option value="@d.Id">@d.Id</option> }</select></td><td><select class="form-select" name="ScheduleUnits[INDEX].CellId">@foreach (var d in Model.Devices) { foreach (var cell in d.Cells) { <option value="@cell.Id">@d.Id / @cell.Id</option> } }</select></td><td><button type="button" class="btn btn-sm btn-outline-danger" onclick="this.closest('tr').remove(); renumberScheduleUnits()">Удалить</button></td></tr></template>
+            }
+            @if (Model.Role is "Doctor" or "Nurse")
+            {
+                <h3>Загрузка на сегодня</h3>
+                @if (Model.Loading is null) { <p>Задача загрузки отсутствует. Сохраните расписание до следующего формирования дня.</p> }
+                else
+                {
+                    <p>Время: @Model.Loading.PlannedTime.ToLocalTime().ToString("g"); загружено ячеек: @Model.Loading.LoadedCount из @Model.Loading.RequiredCount; завершена: @(Model.Loading.IsCompleted ? "да" : "нет")</p>
+                    <table class="table"><thead><tr><th>Лекарство</th><th>Доза</th><th>Время</th><th>Устройство/ячейка</th><th>Действие</th></tr></thead><tbody>
+                    @foreach (var task in Model.Loading.Tasks) { <tr><td>@task.DrugName</td><td>@task.Dose</td><td>@task.PlannedTime.ToLocalTime().ToString("t")</td><td>@task.DeviceId / @task.CellId</td><td><form method="post" asp-page-handler="UnlockLoading"><input type="hidden" asp-for="SelectedPatientId"/><input type="hidden" name="DeviceId" value="@task.DeviceId"/><input type="hidden" name="CellId" value="@task.CellId"/><button class="btn btn-sm btn-outline-primary">Разблокировать ячейку</button></form></td></tr> }
+                    </tbody></table>
+                    <form method="post" asp-page-handler="CompleteLoading"><input type="hidden" asp-for="SelectedPatientId"/><button class="btn btn-success" disabled="@Model.Loading.IsCompleted">Подтвердить загрузку и заблокировать</button></form>
+                }
+                @if (Model.Yesterday is not null)
+                {
+                    <h3 class="mt-4">Вчерашние приёмы — @Model.Yesterday.Date</h3>
+                    <form method="post" asp-page-handler="ConfirmYesterday"><input type="hidden" asp-for="SelectedPatientId"/><input type="hidden" asp-for="ReportDate"/>
+                    @for (var i = 0; i < Model.Confirmations.Count; i++) { var reportTask = Model.Yesterday.Tasks.Single(x => x.Id == Model.Confirmations[i].TaskId); <input type="hidden" asp-for="Confirmations[i].TaskId"/><fieldset class="border rounded p-3 mb-3"><legend class="fs-6">@reportTask.DrugName, @reportTask.Dose — @reportTask.PlannedTime.ToLocalTime().ToString("t")</legend><p>Выдача ячейки зарегистрирована: @(reportTask.PresumedIntake ? "да (предполагаемая)" : "нет"). Это не означает, что лекарство было принято.</p><div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="Confirmations[@i].Taken" id="confirm-@i" value="true" required checked="@(Model.Confirmations[i].Taken == true)"/><label class="form-check-label" for="confirm-@i">Приём подтверждён</label></div><div class="form-check form-check-inline"><input class="form-check-input" type="radio" name="Confirmations[@i].Taken" id="reject-@i" value="false" required checked="@(Model.Confirmations[i].Taken == false)"/><label class="form-check-label" for="reject-@i">Приём не подтверждён</label></div></fieldset> }
+                    <button class="btn btn-outline-primary mt-2" disabled="@(Model.Confirmations.Count == 0)">Сохранить отчёт</button></form>
+                }
+            }
+            @if (Model.Role == "Patient")
+            {
+                <h3>Доступные приёмы</h3>
+                @if (Model.AvailableIntakes.Count == 0) { <p>Сейчас нет доступных задач. Если загрузка не завершена, обратитесь к медсестре.</p> }
+                else { <table class="table"><thead><tr><th>Лекарство</th><th>Доза</th><th>Время</th><th>Ячейка</th><th></th></tr></thead><tbody>@foreach (var task in Model.AvailableIntakes) { <tr><td>@task.DrugName</td><td>@task.Dose</td><td>@task.PlannedTime.ToLocalTime().ToString("t")</td><td>@task.DeviceId / @task.CellId</td><td><form method="post" asp-page-handler="UnlockIntake"><input type="hidden" name="TaskId" value="@task.Id"/><input type="hidden" name="DeviceId" value="@task.DeviceId"/><input type="hidden" name="CellId" value="@task.CellId"/><button class="btn btn-primary">Запросить разблокировку</button></form></td></tr> }</tbody></table> }
+            }
+            <h3>Состояния ячеек</h3>
+            @foreach (var device in Model.Devices) { <h4>Устройство @device.Id</h4><p>@foreach (var cell in device.Cells) { <span class="badge @(cell.IsStateUnconfirmed ? "bg-danger" : "bg-secondary") me-2">Ячейка @cell.Id: @(cell.IsStateUnconfirmed ? "СОСТОЯНИЕ НЕ ПОДТВЕРЖДЕНО" : cell.State)</span> }</p> }
+            @if (Model.Role == "Doctor")
+            {
+                <h3>Внеплановый доступ врача</h3><form method="post" asp-page-handler="DirectUnlock" class="row g-2"><input type="hidden" asp-for="SelectedPatientId"/><div class="col-auto"><input class="form-control" asp-for="DeviceId" type="number" placeholder="Устройство"/></div><div class="col-auto"><input class="form-control" asp-for="CellId" type="number" placeholder="Ячейка"/></div><div class="col-auto"><button class="btn btn-outline-warning">Разблокировать внепланово</button></div></form>
+                <h3 class="mt-4">Статистика из архива</h3>
+                @if (Model.Statistics.Count == 0) { <p>Архив пуст.</p> } else { <p>Запланировано: @Model.Statistics.Count; зарегистрирована выдача: @Model.RegisteredIntakes; нет регистрации выдачи: @Model.MissedRegistrations; подтверждено: @Model.ConfirmedIntakes; проверено: @Model.ReviewedIntakes; не проверено: @Model.UnreviewedIntakes; доля подтверждённых: @Model.ConfirmationRate.</p><table class="table"><thead><tr><th>Дата</th><th>Лекарство</th><th>Предполагаемая выдача</th><th>Подтверждение</th></tr></thead><tbody>@foreach (var row in Model.Statistics) { <tr><td>@row.Date</td><td>@row.DrugName</td><td>@(row.PresumedIntake ? "да" : "нет")</td><td>@(row.Confirmed is null ? "не проверено" : row.Confirmed.Value ? "подтверждён" : "не подтверждён")</td></tr> }</tbody></table> }
+            }
+            <p><a href="http://127.0.0.1:5102" target="_blank" rel="noopener">Открыть эмулятор устройства в отдельной вкладке</a></p>
+        }
+    }
+</div>
+<script>
+function renumberScheduleUnits(){document.querySelectorAll('#scheduleUnits tr').forEach((row,index)=>row.querySelectorAll('[name]').forEach(input=>input.name=input.name.replace(/ScheduleUnits\[\d+\]/,`ScheduleUnits[${index}]`)))}
+function addScheduleUnit(){renumberScheduleUnits();const body=document.getElementById('scheduleUnits');const index=body.querySelectorAll('tr').length;const row=document.getElementById('scheduleUnitTemplate').content.cloneNode(true);row.querySelectorAll('[name]').forEach(x=>x.name=x.name.replaceAll('INDEX',index));body.appendChild(row)}
+document.getElementById('scheduleForm')?.addEventListener('submit',renumberScheduleUnits);
+const notificationLabels={LOADING_REMINDER:'Напоминание о загрузке',LOADING_OVERDUE:'Загрузка просрочена',LOADING_REQUIRED:'Загрузка не завершена',INTAKE_REMINDER:'Напоминание о приёме',COMMAND_RESULT:'Результат команды устройства',CELL_STATE_CHANGED:'Изменилось состояние ячейки',LOADING_RESULT:'Результат загрузки',PRESUMED_INTAKE:'Предполагаемая выдача',INTAKE_LOCK_RESULT:'Результат блокировки после приёма',DIRECT_ACCESS_RESULT:'Результат внепланового доступа',SAVE_ERROR:'Ошибка сохранения'};
+async function pollNotifications(){const host=document.getElementById('liveNotifications');if(!host)return;try{const response=await fetch('/?handler=Notifications');if(!response.ok)return;const notes=await response.json();host.replaceChildren();if(!notes.length)return;const box=document.createElement('div');box.className='alert alert-info';const title=document.createElement('h3');title.textContent='Уведомления';box.append(title);const form=document.createElement('form');form.method='post';form.action='/?handler=AckNotifications';const csrf=document.querySelector('input[name="__RequestVerificationToken"]');if(csrf){const hidden=document.createElement('input');hidden.type='hidden';hidden.name=csrf.name;hidden.value=csrf.value;form.append(hidden)}for(const note of notes){const id=document.createElement('input');id.type='hidden';id.name='EventIds';id.value=note.eventId;form.append(id);const item=document.createElement('p');const label=document.createElement('strong');label.textContent=notificationLabels[note.type]||note.type;item.append(label,document.createTextNode(' — '+note.message));const time=document.createElement('small');time.className='text-muted d-block';time.textContent=new Date(note.createdAt).toLocaleString('ru-RU');item.append(time);form.append(item)}const button=document.createElement('button');button.className='btn btn-sm btn-outline-primary';button.textContent='Отметить прочитанными';form.append(button);box.append(form);host.append(box)}catch{}}
+pollNotifications();setInterval(pollNotifications,@Model.NotificationPollingMilliseconds);
+</script>

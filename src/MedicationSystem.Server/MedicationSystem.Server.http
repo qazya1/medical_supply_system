@@ -1,0 +1,6 @@
+@MedicationSystem.Server_HostAddress = http://localhost:0
+
+GET {{MedicationSystem.Server_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
