@@ -33,6 +33,11 @@ public sealed class ScheduleViewModel : ViewModelBase
         InstallCommand = new AsyncCommand(_ => InstallAsync());
         StartLoadingCommand = new AsyncCommand(_ => OpenLoadingAsync());
         FinishScheduleCommand = new AsyncCommand(_ => FinishScheduleAsync());
+        ShowStatisticsCommand = new AsyncCommand(_ =>
+        {
+            _navigation.ShowStatistics();
+            return Task.CompletedTask;
+        });
         RefreshDeviceCommand = new AsyncCommand(_ => RefreshAsync());
     }
 
@@ -130,6 +135,7 @@ public sealed class ScheduleViewModel : ViewModelBase
     public ICommand StartLoadingCommand { get; }
     public ICommand FinishScheduleCommand { get; }
     public ICommand RefreshDeviceCommand { get; }
+    public ICommand ShowStatisticsCommand { get; }
 
     public async Task RefreshAsync()
     {

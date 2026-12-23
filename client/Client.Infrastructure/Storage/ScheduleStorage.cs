@@ -252,6 +252,34 @@ public sealed class ScheduleStorage : IScheduleStorage
             .Select(entry => entry.Id).ToListAsync();
     }
 
-    public Task<IReadOnlyList<ScheduleEntry>> ReadHistoryAsync(StatisticsFilter filter) =>
-        throw new NotImplementedException();
+    public async Task<IReadOnlyList<ScheduleEntry>> ReadHistoryAsync(StatisticsFilter filter)
+    {
+        await using var db = _database.CreateContext();
+        var query = db.Set<ScheduleEntry>().Where(entry => db.Set<Schedule>().Any(schedule =>
+            schedule.Id == entry.ScheduleId && (schedule.Status == ScheduleLifecycle.Active
+                || schedule.Status == ScheduleLifecycle.Finished || schedule.Status == ScheduleLifecycle.Replaced)));
+
+        if (filter.From is { } from)
+        {
+            query = query.Where(entry => entry.AppointmentTime >= from);
+        }
+
+        if (filter.To is { } to)
+        {
+            query = query.Where(entry => entry.AppointmentTime <= to);
+        }
+
+        if (filter.ScheduleId is { } id)
+        {
+            query = query.Where(entry => entry.ScheduleId == id);
+        }
+
+        var entries = await query.OrderBy(entry => entry.AppointmentTime)
+            .ThenBy(entry => entry.ScheduleId).ThenBy(entry => entry.Id).ToListAsync();
+
+        var medication = filter.MedicationName?.Trim();
+        return entries.Where(entry => string.IsNullOrEmpty(medication) || entry.Doses.Any(dose =>
+                string.Equals(dose.Name.Trim(), medication, StringComparison.OrdinalIgnoreCase)))
+            .Select(entry => CopyOrderedEntry(db, entry)).ToArray();
+    }
 }

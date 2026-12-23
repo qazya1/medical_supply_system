@@ -1,10 +1,12 @@
 namespace Client.Core;
 
-public sealed record IntakeTotals(int Planned, int Taken, int NotTaken);
+public sealed record IntakeTotals(
+    int Planned, int Taken, int NotTaken, int UnknownWithAccess, int UnknownWithoutConfirmedAccess);
 
 public sealed record DailyStats(DateOnly Date, int Planned, int Taken, int NotTaken);
 
-public sealed record MedicationStats(string MedicationName, int Planned, int Taken, int NotTaken);
+public sealed record MedicationStats(
+    string MedicationName, long Planned, long Taken, long NotTaken, long Unknown);
 
 public sealed record StatisticsResult(
     IntakeTotals Summary,
@@ -20,4 +22,9 @@ public sealed record IntakeDetails(
     DateTime? FirstOpenedAt,
     TimeSpan? Deviation,
     AccessEvidence AccessEvidence,
-    IReadOnlyList<DeviceEvent> Events);
+    IReadOnlyList<DeviceEvent> Events,
+    int OpeningCount,
+    bool IsUpcoming)
+{
+    public int RepeatedOpeningCount => Math.Max(0, OpeningCount - 1);
+}

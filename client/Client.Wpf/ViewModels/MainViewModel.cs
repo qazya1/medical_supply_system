@@ -101,7 +101,7 @@ public sealed class MainViewModel : ViewModelBase
         NavigateTo(new LoadingViewModel(_loading, this, schedule, _cancellationToken, message));
 
     public void ShowStatistics() =>
-        throw new NotImplementedException();
+        NavigateTo(new StatisticsViewModel(_statistics, _schedule, this));
 
     public void NavigateTo(ViewModelBase viewModel)
     {

@@ -6,6 +6,8 @@
         <StackPanel Margin="24" IsEnabled="{Binding IsIdle}">
             <DockPanel>
                 <Button DockPanel.Dock="Right" Content="Выйти из сессии" Command="{Binding LogoutCommand}" />
+                <Button DockPanel.Dock="Right" Content="История и статистика"
+                        Command="{Binding ShowStatisticsCommand}" Margin="0,0,8,0" />
                 <TextBlock Text="Расписание" FontSize="20" />
             </DockPanel>
             <TextBlock Text="{Binding DeviceLabel}" Margin="0,8,0,0" />
