@@ -34,6 +34,9 @@ public sealed class MainViewModel : ViewModelBase
 
     public void ShowSchedule() => NavigateTo(new ScheduleViewModel(_schedule, _loading, this));
 
+    public void ShowScheduleEditor(Schedule draft, bool hasSavedDraft) =>
+        NavigateTo(new ScheduleEditorViewModel(_schedule, this, draft, hasSavedDraft));
+
     public async Task LogoutAsync()
     {
         await _auth.LogoutAsync();

@@ -1,9 +1,57 @@
 <UserControl x:Class="Client.Wpf.Views.ScheduleView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
-             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <StackPanel Margin="24" HorizontalAlignment="Left">
-        <TextBlock Text="Расписание" FontSize="20" />
-        <Button Content="Выйти из сессии" Click="Logout" Margin="0,12,0,0" />
-        <TextBlock Text="{Binding LogoutError}" Foreground="DarkRed" Margin="0,8,0,0" />
-    </StackPanel>
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="LoadSchedule">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24" IsEnabled="{Binding IsIdle}">
+            <DockPanel>
+                <Button DockPanel.Dock="Right" Content="Выйти из сессии" Command="{Binding LogoutCommand}" />
+                <TextBlock Text="Расписание" FontSize="20" />
+            </DockPanel>
+            <WrapPanel Margin="0,12,0,10">
+                <Button Content="Открыть редактор" Command="{Binding OpenEditorCommand}" Margin="0,0,8,0" />
+                <Button Content="Новое расписание" Command="{Binding NewDraftCommand}" Margin="0,0,8,0" />
+                <Button Content="Копировать активное" Command="{Binding CopyScheduleCommand}"
+                        CommandParameter="{Binding Schedule}" />
+            </WrapPanel>
+            <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Margin="0,4,0,8" />
+            <TextBlock Text="{Binding ActiveLabel}" FontWeight="SemiBold" />
+            <DataGrid ItemsSource="{Binding ActiveRows}" SelectedItem="{Binding SelectedEntry}"
+                      IsReadOnly="True" AutoGenerateColumns="False" CanUserAddRows="False"
+                      SelectionMode="Single" MaxHeight="230" Margin="0,4,0,0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Дата и время" Binding="{Binding AppointmentTime, StringFormat={}{0:dd.MM.yyyy HH:mm:ss}}" />
+                    <DataGridTextColumn Header="Состав порции" Binding="{Binding Doses}" Width="*" />
+                    <DataGridTextColumn Header="Ячейка" Binding="{Binding CellId}" />
+                    <DataGridTextColumn Header="Сведения о доступе" Binding="{Binding Evidence}" />
+                    <DataGridTextColumn Header="Фактический результат" Binding="{Binding ActualStatus}" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <WrapPanel Margin="0,8,0,16">
+                <ComboBox ItemsSource="{Binding StatusOptions}" DisplayMemberPath="Label"
+                          SelectedValuePath="Value" SelectedValue="{Binding SelectedStatus}" Width="150" />
+                <Button Content="Сохранить результат выбранной порции"
+                        Command="{Binding UpdateResultCommand}" Margin="8,0,0,0" />
+            </WrapPanel>
+            <TextBlock Text="{Binding DraftLabel}" FontWeight="SemiBold" />
+            <TextBlock Text="Черновик хранится локально. Он ещё не установлен на устройстве." Margin="0,4,0,0" />
+            <DataGrid ItemsSource="{Binding DraftRows}" IsReadOnly="True" AutoGenerateColumns="False"
+                      CanUserAddRows="False" MaxHeight="200" Margin="0,4,0,0">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Дата и время" Binding="{Binding AppointmentTime, StringFormat={}{0:dd.MM.yyyy HH:mm:ss}}" />
+                    <DataGridTextColumn Header="Состав порции" Binding="{Binding Doses}" Width="*" />
+                    <DataGridTextColumn Header="Ячейка по плану" Binding="{Binding CellId}" />
+                </DataGrid.Columns>
+            </DataGrid>
+            <WrapPanel Margin="0,12,0,0">
+                <Label Content="_Название шаблона" Target="{Binding ElementName=TemplateName}" />
+                <TextBox x:Name="TemplateName" Width="140"
+                         Text="{Binding TemplateName, UpdateSourceTrigger=PropertyChanged}" />
+                <Button Content="Сохранить активное как шаблон" Margin="8,0,0,0"
+                        Command="{Binding SaveTemplateCommand}" CommandParameter="{Binding Schedule}" />
+                <Button Content="Сохранить черновик как шаблон" Margin="8,0,0,0"
+                        Command="{Binding SaveTemplateCommand}" CommandParameter="{Binding Draft}" />
+            </WrapPanel>
+        </StackPanel>
+    </ScrollViewer>
 </UserControl>

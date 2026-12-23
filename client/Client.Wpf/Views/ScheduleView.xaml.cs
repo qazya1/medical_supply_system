@@ -7,19 +7,11 @@ public partial class ScheduleView : UserControl
 {
     public ScheduleView() => InitializeComponent();
 
-    private async void Logout(object sender, RoutedEventArgs e)
+    private async void LoadSchedule(object sender, RoutedEventArgs e)
     {
-        if (DataContext is ScheduleViewModel viewModel && sender is Button button)
+        if (DataContext is ScheduleViewModel viewModel)
         {
-            button.IsEnabled = false;
-            try
-            {
-                await viewModel.LogoutAsync();
-            }
-            finally
-            {
-                button.IsEnabled = true;
-            }
+            await viewModel.RefreshAsync();
         }
     }
 }

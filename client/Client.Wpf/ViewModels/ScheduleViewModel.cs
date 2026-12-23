@@ -1,3 +1,4 @@
+using System.Windows;
 using System.Windows.Input;
 using Client.Core;
 
@@ -8,38 +9,203 @@ public sealed class ScheduleViewModel : ViewModelBase
     private readonly ScheduleManager _manager;
     private readonly LoadingManager _loadingManager;
     private readonly MainViewModel _navigation;
+    private ScheduleRow? _selectedEntry;
+    private bool _isIdle = true;
+    private string? _message;
 
     public ScheduleViewModel(ScheduleManager manager, LoadingManager loadingManager, MainViewModel navigation)
     {
         _manager = manager;
         _loadingManager = loadingManager;
         _navigation = navigation;
+        OpenEditorCommand = new AsyncCommand(_ => OpenEditorAsync(continueDraft: true));
+        NewDraftCommand = new AsyncCommand(_ => OpenEditorAsync(continueDraft: false));
+        CopyScheduleCommand = new AsyncCommand(CopyScheduleAsync);
+        UpdateResultCommand = new AsyncCommand(_ => UpdateSelectedAsync());
+        SaveTemplateCommand = new AsyncCommand(SaveTemplateAsync);
+        LogoutCommand = new AsyncCommand(_ => LogoutAsync());
     }
 
     public Schedule? Schedule { get; private set; }
 
-    public string? LogoutError { get; private set; }
+    public Schedule? Draft { get; private set; }
 
-    public async Task LogoutAsync()
+    public IReadOnlyList<ScheduleRow> ActiveRows { get; private set; } = [];
+
+    public IReadOnlyList<ScheduleRow> DraftRows { get; private set; } = [];
+
+    public string ActiveLabel => Schedule is null ? "Активного расписания нет" : "Активное расписание";
+
+    public string DraftLabel => Draft is null ? "Сохранённого черновика нет" : "Сохранённый черновик";
+
+    public ScheduleRow? SelectedEntry
     {
-        try
+        get => _selectedEntry;
+        set
         {
-            await _navigation.LogoutAsync();
-        }
-        catch (Exception)
-        {
-            LogoutError = "Не удалось удалить сохранённую сессию. Повторите выход.";
-            OnPropertyChanged(nameof(LogoutError));
+            _selectedEntry = value;
+            SelectedStatus = value?.Status ?? ActualIntakeStatus.Unknown;
+            OnPropertyChanged(nameof(SelectedStatus));
         }
     }
 
-    public ICommand OpenEditorCommand => throw new NotImplementedException();
+    public string TemplateName { get; set; } = "";
+
+    public IReadOnlyList<StatusOption> StatusOptions { get; } =
+    [
+        new(ActualIntakeStatus.Unknown, "Неизвестно"),
+        new(ActualIntakeStatus.Taken, "Принято"),
+        new(ActualIntakeStatus.NotTaken, "Не принято")
+    ];
+
+    public ActualIntakeStatus SelectedStatus { get; set; }
+
+    public bool IsIdle
+    {
+        get => _isIdle;
+        private set
+        {
+            _isIdle = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public string? Message
+    {
+        get => _message;
+        private set
+        {
+            _message = value;
+            OnPropertyChanged();
+        }
+    }
+
+    public ICommand OpenEditorCommand { get; }
+    public ICommand NewDraftCommand { get; }
+    public ICommand CopyScheduleCommand { get; }
+    public ICommand UpdateResultCommand { get; }
+    public ICommand SaveTemplateCommand { get; }
+    public ICommand LogoutCommand { get; }
 
     public ICommand InstallCommand => throw new NotImplementedException();
 
-    public Task RefreshAsync() =>
-        throw new NotImplementedException();
+    public Task RefreshAsync() => RunAsync(LoadAsync, "Не удалось прочитать расписания.");
 
-    private Task UpdateActualStatusAsync(long entryId, ActualIntakeStatus status) =>
-        throw new NotImplementedException();
+    public Task LogoutAsync() => RunAsync(
+        _navigation.LogoutAsync, "Не удалось удалить сохранённую сессию. Повторите выход.");
+
+    private async Task LoadAsync()
+    {
+        Schedule = await _manager.GetCurrentScheduleAsync();
+        Draft = await _manager.GetDraftAsync();
+        ActiveRows = Rows(Schedule);
+        DraftRows = Rows(Draft);
+        OnPropertyChanged(nameof(Schedule));
+        OnPropertyChanged(nameof(Draft));
+        OnPropertyChanged(nameof(ActiveLabel));
+        OnPropertyChanged(nameof(DraftLabel));
+        OnPropertyChanged(nameof(ActiveRows));
+        OnPropertyChanged(nameof(DraftRows));
+    }
+
+    private Task CopyScheduleAsync(object? item)
+    {
+        if (item is Schedule source)
+        {
+            return OpenEditorAsync(continueDraft: false, source.Id);
+        }
+
+        Message = "Активного расписания для копирования нет.";
+        return Task.CompletedTask;
+    }
+
+    private Task OpenEditorAsync(bool continueDraft, long? source = null) => RunAsync(async () =>
+    {
+        var saved = await _manager.GetDraftAsync();
+        if (!continueDraft && saved is not null &&
+            MessageBox.Show("При сохранении новой версии прежний черновик будет заменён. Продолжить?",
+                "Новая версия расписания", MessageBoxButton.YesNo, MessageBoxImage.Question) != MessageBoxResult.Yes)
+        {
+            return;
+        }
+
+        var draft = continueDraft && saved is not null ? saved : await _manager.CreateDraft(source);
+        _navigation.ShowScheduleEditor(draft, saved is not null);
+    }, "Не удалось открыть редактор.");
+
+    private Task UpdateSelectedAsync() => RunAsync(async () =>
+    {
+        if (SelectedEntry is not { } entry)
+        {
+            Message = "Выберите порцию активного расписания.";
+            return;
+        }
+
+        await _manager.UpdateActualStatusAsync(entry.Id, SelectedStatus);
+        await LoadAsync();
+        Message = "Фактический результат сохранён.";
+    }, "Не удалось сохранить фактический результат.");
+
+    private Task SaveTemplateAsync(object? item) => RunAsync(async () =>
+    {
+        if (item is not Schedule source)
+        {
+            Message = "Сначала сохраните расписание, которое хотите использовать как шаблон.";
+            return;
+        }
+
+        await _manager.SaveTemplateAsync(TemplateName, source.Id);
+        TemplateName = "";
+        OnPropertyChanged(nameof(TemplateName));
+        Message = "Шаблон сохранён.";
+    }, "Не удалось сохранить шаблон.");
+
+    private async Task RunAsync(Func<Task> action, string error)
+    {
+        if (!IsIdle)
+        {
+            return;
+        }
+
+        IsIdle = false;
+        Message = null;
+        try
+        {
+            await action();
+        }
+        catch (InvalidOperationException failure)
+        {
+            Message = failure.Message;
+        }
+        catch (Exception)
+        {
+            Message = error;
+        }
+        finally
+        {
+            IsIdle = true;
+        }
+    }
+
+    private static IReadOnlyList<ScheduleRow> Rows(Schedule? schedule) =>
+        schedule?.Entries.Select(entry => new ScheduleRow(
+            entry.Id,
+            entry.AppointmentTime,
+            entry.CellId,
+            string.Join(", ", entry.Doses.Select(dose => $"{dose.Name} × {dose.TabletCount}")),
+            "Нет сведений",
+            entry.ActualStatus,
+            entry.ActualStatus switch
+            {
+                ActualIntakeStatus.Taken => "Принято",
+                ActualIntakeStatus.NotTaken => "Не принято",
+                ActualIntakeStatus.Cancelled => "Отменено",
+                _ => "Неизвестно"
+            })).ToArray() ?? [];
+
+    public sealed record ScheduleRow(
+        long Id, DateTime AppointmentTime, int? CellId, string Doses, string Evidence,
+        ActualIntakeStatus Status, string ActualStatus);
+
+    public sealed record StatusOption(ActualIntakeStatus Value, string Label);
 }
