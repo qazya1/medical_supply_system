@@ -147,8 +147,8 @@ def main() -> None:
     app = create_app(
         os.getenv("DEVICE_DATABASE", "device.db"),
         int(os.getenv("DEVICE_CELL_COUNT", "7")),
-        os.getenv("DEVICE_FACTORY_LOGIN"),
-        os.getenv("DEVICE_FACTORY_PASSWORD"),
+        os.getenv("DEVICE_FACTORY_LOGIN", "admin"),
+        os.getenv("DEVICE_FACTORY_PASSWORD", "1234"),
         start_timer=True,
     )
     try:
