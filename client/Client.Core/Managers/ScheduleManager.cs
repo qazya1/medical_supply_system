@@ -114,14 +114,24 @@ public sealed class ScheduleManager
         return await _scheduleStorage.SaveDraftAsync(plan);
     }
 
-    public Task UpdateActualStatusAsync(long entryId, ActualIntakeStatus status)
+    public async Task UpdateActualStatusAsync(long entryId, ActualIntakeStatus status, long? scheduleId=null)
     {
         if (status is not (ActualIntakeStatus.Unknown or ActualIntakeStatus.Taken or ActualIntakeStatus.NotTaken))
         {
             throw new InvalidOperationException("Этот статус нельзя указать вручную.");
         }
 
-        return _scheduleStorage.UpdateActualStatusAsync(entryId, status);
+        if (scheduleId is long id)
+        {
+            bool was_loaded = (await _scheduleStorage.GetLoadingConfirmationsAsync(id)).Count() > 0;
+
+            if (!was_loaded)
+            {
+                throw new InvalidOperationException("Загрузка лекарств ещё не проводилась, расписание не использовалось.");
+            }
+        }
+
+        await _scheduleStorage.UpdateActualStatusAsync(entryId, status);
     }
 
     public async Task<Schedule> ApplyTemplateAsync(long templateId, DateTime startDate)
