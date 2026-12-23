@@ -60,7 +60,9 @@ class CellsController:
         opened_cells: list[int],
         selected_cell_id: int | None,
     ) -> None:
-        raise NotImplementedError
+        self.available_cells = available_cells.copy()
+        self.opened_cells = set(opened_cells)
+        self.selected_cell_id = selected_cell_id
 
     def reconcile_physical_states(self) -> None:
-        raise NotImplementedError
+        self.cells_states = self.device.get_cells_states()

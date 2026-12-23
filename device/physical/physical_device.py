@@ -45,4 +45,6 @@ class PhysicalDevice:
         raise NotImplementedError
 
     def restore_cell_states(self, states: list[CellState]) -> None:
-        raise NotImplementedError
+        if len(states) != self.get_cell_count():
+            raise ValueError("Stored cell count differs from configuration.")
+        self.cells_real_states = states.copy()

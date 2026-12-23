@@ -1,27 +1,131 @@
-"""Device application composition root (stage 1 scaffold)."""
+"""Composition root for the local device simulator."""
 
-from __future__ import annotations
+import os
+from signal import SIGTERM, signal
+from threading import RLock
+from types import FrameType
+from typing import Never
 
-from typing import TYPE_CHECKING
+from flask import Flask, Response, abort, request
 
-if TYPE_CHECKING:
-    from flask import Flask
+from device.communication.connectors import (
+    CommandMessageProcessor,
+    HTTPClientConnector,
+)
+from device.controllers.device_controller import DeviceController
+from device.managers.event_journal import EventJournal
+from device.managers.schedule_manager import ScheduleManager
+from device.managers.users_manager import UsersManager
+from device.physical.device_interface import PhysicalDeviceInterface
+from device.physical.events_detector import PhysicalEventsDetector
+from device.physical.physical_device import PhysicalDevice
+from device.storage.memory_driver import MemoryDriver
 
-    from device.communication.connectors import HTTPClientConnector
-    from device.physical.device_interface import PhysicalDeviceInterface
 
+def create_app(
+    database_path: str,
+    cell_count: int = 7,
+    factory_login: str | None = None,
+    factory_password: str | None = None,
+    *,
+    start_timer: bool = False,
+) -> Flask:
+    if cell_count <= 0:
+        raise ValueError("The number of cells must be positive.")
+    lock = RLock()
+    memory = MemoryDriver(database_path)
+    physical = PhysicalDevice(cell_count)
+    users = UsersManager(memory)
+    controller = DeviceController(
+        physical,
+        memory,
+        users,
+        ScheduleManager(memory, cell_count),
+        EventJournal(memory),
+        lock,
+    )
+    connector = HTTPClientConnector(CommandMessageProcessor(controller, users))
+    interface = PhysicalDeviceInterface(
+        physical, PhysicalEventsDetector(controller), lock
+    )
 
-def main() -> None:
-    raise NotImplementedError
+    app = Flask(__name__)
+    app.extensions["device_controller"] = controller
+
+    @app.errorhandler(NotImplementedError)
+    def unavailable(_: NotImplementedError) -> tuple[str, int]:
+        return "Operation unavailable at this stage.", 501
+
+    controller.initialize(
+        factory_login,
+        factory_password,
+        start_timer=start_timer,
+    )
+    try:
+        register_client_endpoints(app, connector)
+        register_physical_endpoints(app, interface)
+    except BaseException:
+        controller.shutdown()
+        raise
+    return app
 
 
 def register_client_endpoints(
     app: Flask, connector: HTTPClientConnector
 ) -> None:
-    raise NotImplementedError
+    @app.post("/api/command")
+    def command() -> Response:
+        return connector.message_process_session(request)
 
 
 def register_physical_endpoints(
     app: Flask, interface: PhysicalDeviceInterface
 ) -> None:
-    raise NotImplementedError
+    @app.get("/simulation")
+    @app.get("/simulation/state")
+    def simulation() -> Never:
+        abort(501)
+
+    @app.post("/simulation/button")
+    def button() -> Never:
+        interface.push_button()
+        abort(501)
+
+    @app.post("/simulation/cells/<int:cell_id>/open")
+    def open_cell(cell_id: int) -> Never:
+        interface.open_unlocked_cell(cell_id)
+        abort(501)
+
+    @app.post("/simulation/cells/<int:cell_id>/close")
+    def close_cell(cell_id: int) -> Never:
+        interface.close_unlocked_cell(cell_id)
+        abort(501)
+
+
+def _exit_on_signal(_: int, __: FrameType | None) -> None:
+    raise SystemExit(0)
+
+
+def main() -> None:
+    port = int(os.getenv("DEVICE_PORT", "5000"))
+    signal(SIGTERM, _exit_on_signal)
+    app = create_app(
+        os.getenv("DEVICE_DATABASE", "device.db"),
+        int(os.getenv("DEVICE_CELL_COUNT", "7")),
+        os.getenv("DEVICE_FACTORY_LOGIN"),
+        os.getenv("DEVICE_FACTORY_PASSWORD"),
+        start_timer=True,
+    )
+    try:
+        app.run(
+            host=os.getenv("DEVICE_HOST", "127.0.0.1"),
+            port=port,
+            threaded=True,
+            use_reloader=False,
+        )
+    finally:
+        app.extensions["device_controller"].shutdown()
+
+
+if __name__ == "__main__":
+    main()

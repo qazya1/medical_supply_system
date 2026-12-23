@@ -9,7 +9,14 @@ class CellsLoadingController:
         raise NotImplementedError
 
     def get_cells_opened_info(self) -> list[int]:
-        raise NotImplementedError
+        return [
+            cell
+            for cell, opened in enumerate(self.cells_was_opened, 1)
+            if opened
+        ]
 
     def restore_opened_cells(self, cell_ids: list[int]) -> None:
-        raise NotImplementedError
+        opened = set(cell_ids)
+        self.cells_was_opened = [
+            cell in opened for cell in range(1, len(self.cells_was_opened) + 1)
+        ]

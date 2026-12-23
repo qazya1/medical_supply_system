@@ -20,8 +20,24 @@ public sealed class AuthenticationManager
     public Task<AuthResult> ChangePasswordAsync(string password) =>
         throw new NotImplementedException();
 
-    public Task<AuthResult> RestoreSessionAsync() =>
-        throw new NotImplementedException();
+    public async Task<AuthResult> RestoreSessionAsync()
+    {
+        var savedSession = await _deviceStorage.GetSessionAsync();
+        if (savedSession is null || savedSession.ExpiresAt <= DateTimeOffset.UtcNow)
+        {
+            _session.Clear();
+            if (savedSession is not null)
+            {
+                await _deviceStorage.ClearSessionAsync();
+            }
+
+            return new AuthResult(CommandAnswerCode.InvalidToken, null, false);
+        }
+
+        var cellCount = await _deviceStorage.GetCellCountAsync();
+        _session.Set(savedSession);
+        return new AuthResult(CommandAnswerCode.Success, cellCount, false);
+    }
 
     public Task InvalidateSessionAsync() =>
         throw new NotImplementedException();

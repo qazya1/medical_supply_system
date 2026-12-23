@@ -1,32 +1,99 @@
+using System.Runtime.Versioning;
+using System.Security.Cryptography;
+using System.Text;
 using Client.Core;
+using Microsoft.EntityFrameworkCore;
 
 namespace Client.Infrastructure;
 
 public sealed class DeviceStorage : IDeviceStorage
 {
-    private readonly LocalDatabase _database;
+    private const int SettingsId = 1;
 
+    private readonly LocalDatabase _database;
+    private readonly Func<string, byte[]> _protectToken;
+    private readonly Func<byte[], string> _unprotectToken;
+
+    [SupportedOSPlatform("windows")]
     public DeviceStorage(LocalDatabase database)
+        : this(database, ProtectToken, UnprotectToken)
     {
-        _database = database;
     }
 
-    public Task SaveSessionAsync(Session session) =>
-        throw new NotImplementedException();
+    public DeviceStorage(
+        LocalDatabase database,
+        Func<string, byte[]> protectToken,
+        Func<byte[], string> unprotectToken)
+    {
+        _database = database;
+        _protectToken = protectToken;
+        _unprotectToken = unprotectToken;
+    }
 
-    public Task<Session?> GetSessionAsync() =>
-        throw new NotImplementedException();
+    public async Task SaveSessionAsync(Session session)
+    {
+        var protectedToken = _protectToken(session.Token);
+        await using var context = _database.CreateContext();
+        var settings = await GetOrAddSettingsAsync(context).ConfigureAwait(false);
+        var entity = settings.Session ??= new SessionEntity { SettingsId = SettingsId };
+        entity.Login = session.Login;
+        entity.ProtectedToken = protectedToken;
+        entity.ExpiresAt = session.ExpiresAt;
+        await context.SaveChangesAsync().ConfigureAwait(false);
+    }
 
-    public Task ClearSessionAsync() =>
-        throw new NotImplementedException();
+    public async Task<Session?> GetSessionAsync()
+    {
+        await using var context = _database.CreateContext();
+        var entity = await context.Set<SessionEntity>().AsNoTracking()
+            .SingleOrDefaultAsync(x => x.SettingsId == SettingsId).ConfigureAwait(false);
 
-    public Task<int?> GetCellCountAsync() =>
-        throw new NotImplementedException();
+        return entity is null
+            ? null
+            : new Session(entity.Login, _unprotectToken(entity.ProtectedToken), entity.ExpiresAt);
+    }
 
-    public Task SaveCellCountAsync(int count) =>
-        throw new NotImplementedException();
+    public async Task ClearSessionAsync()
+    {
+        await using var context = _database.CreateContext();
+        await context.Set<SessionEntity>().Where(x => x.SettingsId == SettingsId)
+            .ExecuteDeleteAsync().ConfigureAwait(false);
+    }
 
-    private byte[] ProtectToken(string token) => throw new NotImplementedException();
+    public async Task<int?> GetCellCountAsync()
+    {
+        await using var context = _database.CreateContext();
+        return await context.Set<DeviceSettingsEntity>().Where(x => x.Id == SettingsId)
+            .Select(x => x.CellCount).SingleOrDefaultAsync().ConfigureAwait(false);
+    }
 
-    private string UnprotectToken(byte[] data) => throw new NotImplementedException();
+    public async Task SaveCellCountAsync(int count)
+    {
+        ArgumentOutOfRangeException.ThrowIfNegativeOrZero(count);
+        await using var context = _database.CreateContext();
+        var settings = await GetOrAddSettingsAsync(context).ConfigureAwait(false);
+        settings.CellCount = count;
+        await context.SaveChangesAsync().ConfigureAwait(false);
+    }
+
+    private static async Task<DeviceSettingsEntity> GetOrAddSettingsAsync(ClientDbContext context)
+    {
+        var settings = await context.Set<DeviceSettingsEntity>().Include(x => x.Session)
+            .SingleOrDefaultAsync(x => x.Id == SettingsId).ConfigureAwait(false);
+        if (settings is null)
+        {
+            settings = new DeviceSettingsEntity { Id = SettingsId };
+            context.Add(settings);
+        }
+
+        return settings;
+    }
+
+    [SupportedOSPlatform("windows")]
+    private static byte[] ProtectToken(string token) =>
+        ProtectedData.Protect(Encoding.UTF8.GetBytes(token), null, DataProtectionScope.CurrentUser);
+
+    [SupportedOSPlatform("windows")]
+    private static string UnprotectToken(byte[] data) =>
+        Encoding.UTF8.GetString(ProtectedData.Unprotect(data, null, DataProtectionScope.CurrentUser));
 }
