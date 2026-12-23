@@ -4,7 +4,7 @@
 
 | Этап | Статус | Проверки / ограничения |
 |---|---|---|
-| 01 Каркасы | Выполнен | `python3 -m compileall -q device` и import check прошли; `dotnet build client/MedicationSystem.sln` прошёл (0 ошибок, предупреждения CS9113/NU1903). Тестов нет по плану этапа 01; WPF запускался только как build target, не исполнялся на Linux. |
+| 01 Каркасы | Выполнен | `python3 -m compileall -q device` и import check прошли; `dotnet build client/MedicationSystem.sln` прошёл (0 ошибок, предупреждения CS9113/NU1903). Тестов нет по плану этапа 01; WPF запускался только как build target, не исполнялся на Linux. После аудита UML добавлены командные каркасы, UsersManager, StatisticsManager, wire DTO и WPF Views. Полный solution build после дополнений: 0 ошибок; предупреждения CS9113/CS0169/NU1903. |
 | 02 Инициализация | Не начат | — |
 | 03 CMD | Не начат | — |
 | 04 UC-01 | Не начат | — |

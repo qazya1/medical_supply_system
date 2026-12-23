@@ -21,3 +21,14 @@ class DeviceController:
     def select_loading_cell(self,schedule_id:int,cell_id:int)->CommandAnswerCode: raise NotImplementedError
     def set_device_time(self,current_time): raise NotImplementedError
     def get_state(self)->DeviceStateInfo: raise NotImplementedError
+
+    def create_command_executor(self, command_type): raise NotImplementedError
+    def release_command(self): raise NotImplementedError
+    def register_command_executor_factories(self): raise NotImplementedError
+    def pushing_button_processing(self): raise NotImplementedError
+    def _change_state(self, new_state: DeviceState): raise NotImplementedError
+    def create_loading_controller(self): raise NotImplementedError
+    def destroy_loading_controller(self): raise NotImplementedError
+    def init_all_from_memory(self): raise NotImplementedError
+    def save_runtime_state(self, events: list[DeviceEvent]): raise NotImplementedError
+    def make_event(self, event_type: DeviceEventType, data): raise NotImplementedError
