@@ -5,6 +5,7 @@ public sealed class AuthenticationManager
     private readonly IApiDeviceClient _api;
     private readonly IDeviceStorage _deviceStorage;
     private readonly SessionContext _session;
+    private readonly SemaphoreSlim _sessionWrites = new(1, 1);
     private string? _temporaryToken;
     private string? _temporaryLogin;
 
@@ -73,28 +74,44 @@ public sealed class AuthenticationManager
         }
 
         var session = new Session(login, token, expiration);
-        await _deviceStorage.SaveSessionAsync(session, data.CellCount);
-        _session.Set(session);
+        await _sessionWrites.WaitAsync();
+        try
+        {
+            await _deviceStorage.SaveSessionAsync(session, data.CellCount);
+            _session.Set(session);
+        }
+        finally
+        {
+            _sessionWrites.Release();
+        }
         return new AuthResult(CommandAnswerCode.Success, data.CellCount, false);
     }
 
     public async Task<AuthResult> RestoreSessionAsync()
     {
-        var savedSession = await _deviceStorage.GetSessionAsync();
-        if (savedSession is null || savedSession.ExpiresAt <= DateTimeOffset.UtcNow)
+        await _sessionWrites.WaitAsync();
+        try
         {
-            _session.Clear();
-            if (savedSession is not null)
+            var savedSession = await _deviceStorage.GetSessionAsync();
+            if (savedSession is null || savedSession.ExpiresAt <= DateTimeOffset.UtcNow)
             {
-                await _deviceStorage.ClearSessionAsync();
+                _session.Clear();
+                if (savedSession is not null)
+                {
+                    await _deviceStorage.ClearSessionAsync();
+                }
+
+                return new AuthResult(CommandAnswerCode.InvalidToken, null, false);
             }
 
-            return new AuthResult(CommandAnswerCode.InvalidToken, null, false);
+            var cellCount = await _deviceStorage.GetCellCountAsync();
+            _session.Set(savedSession);
+            return new AuthResult(CommandAnswerCode.Success, cellCount, false);
         }
-
-        var cellCount = await _deviceStorage.GetCellCountAsync();
-        _session.Set(savedSession);
-        return new AuthResult(CommandAnswerCode.Success, cellCount, false);
+        finally
+        {
+            _sessionWrites.Release();
+        }
     }
 
     public void CancelPasswordChange()
@@ -103,11 +120,44 @@ public sealed class AuthenticationManager
         _temporaryLogin = null;
     }
 
-    public async Task InvalidateSessionAsync()
+    public Task InvalidateSessionAsync() => InvalidateSessionCoreAsync(null);
+
+    public Task InvalidateSessionAsync(Session rejectedSession) =>
+        InvalidateSessionCoreAsync(rejectedSession);
+
+    private async Task InvalidateSessionCoreAsync(Session? rejectedSession)
     {
-        CancelPasswordChange();
-        await _deviceStorage.ClearSessionAsync();
-        _session.Clear();
+        await _sessionWrites.WaitAsync().ConfigureAwait(false);
+        try
+        {
+            if (rejectedSession is not null && !ReferenceEquals(_session.Current, rejectedSession))
+            {
+                return;
+            }
+
+            CancelPasswordChange();
+            try
+            {
+                await _deviceStorage.ClearSessionAsync().ConfigureAwait(false);
+            }
+            finally
+            {
+                // A server-rejected token cannot remain active if local cleanup fails.
+                if (rejectedSession is not null)
+                {
+                    _session.Clear();
+                }
+            }
+
+            if (rejectedSession is null)
+            {
+                _session.Clear();
+            }
+        }
+        finally
+        {
+            _sessionWrites.Release();
+        }
     }
 
     public Task LogoutAsync() => InvalidateSessionAsync();

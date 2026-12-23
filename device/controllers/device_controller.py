@@ -1,3 +1,4 @@
+from copy import deepcopy
 from datetime import datetime
 from math import isfinite
 from threading import RLock
@@ -420,9 +421,47 @@ class DeviceController:
             raise ValueError("Execution requires a synchronized device clock.")
 
     def save_runtime_state(self, events: list[DeviceEvent]) -> None:
-        raise NotImplementedError
+        with self.state_lock, self.memory_driver.transaction():
+            self._write_runtime_state(events)
+
+    def _write_runtime_state(self, events: list[DeviceEvent]) -> None:
+        # Keep these writes together so a mode transition can include its
+        # schedule write under the same lock and transaction.
+        schedule = self.schedule_manager.get_schedule()
+        loading = self.cells_loading_controller
+        snapshot = DeviceRuntimeState(
+            mode=self.state,
+            schedule_id=schedule.id if schedule is not None else None,
+            available_cells=list(self.cells_controller.available_cells),
+            opened_cells=sorted(self.cells_controller.opened_cells),
+            selected_loading_cell_id=(
+                self.cells_controller.selected_cell_id
+                if self.state == DeviceState.LOADING
+                else None
+            ),
+            loading_opened_cells=(
+                loading.get_cells_opened_info() if loading else []
+            ),
+            notified_cells=sorted(self.notified_cells),
+            loading_required_notified=self.loading_required_notified,
+            time_synchronized=self.time_synchronized,
+            clock_offset=self.device_timer.get_clock_offset(),
+            physical_cell_states=self.device.get_cells_states(),
+        )
+        self.memory_driver.write_runtime_state(snapshot)
+        for event in events:
+            self.event_journal.register_event(event)
 
     def make_event(
         self, event_type: DeviceEventType, data: dict[str, Any] | None
     ) -> DeviceEvent:
-        raise NotImplementedError
+        with self.state_lock:
+            schedule = self.schedule_manager.get_schedule()
+            return DeviceEvent(
+                event_id=None,
+                event_type=event_type,
+                occurred_at=self.device_timer.get_time(),
+                schedule_id=schedule.id if schedule is not None else None,
+                device_mode=self.state,
+                data=deepcopy(data),
+            )

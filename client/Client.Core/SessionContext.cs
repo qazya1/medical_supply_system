@@ -2,18 +2,20 @@ namespace Client.Core;
 
 public sealed class SessionContext
 {
-    public Session? Current { get; private set; }
+    private Session? _current;
+
+    public Session? Current => Volatile.Read(ref _current);
     public event EventHandler? SessionChanged;
 
     public void Set(Session session)
     {
-        Current = session;
+        Volatile.Write(ref _current, session);
         SessionChanged?.Invoke(this, EventArgs.Empty);
     }
 
     public void Clear()
     {
-        Current = null;
+        Volatile.Write(ref _current, null);
         SessionChanged?.Invoke(this, EventArgs.Empty);
     }
 }

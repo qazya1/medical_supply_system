@@ -7,10 +7,15 @@ class EventJournal:
         self.memory_driver = memory_driver
 
     def register_event(self, event: DeviceEvent) -> int:
-        raise NotImplementedError
+        return self.memory_driver.append_event(event)
 
     def get_pending_events(self, limit: int) -> list[DeviceEvent]:
-        raise NotImplementedError
+        return self.memory_driver.read_pending_events(limit)
 
     def acknowledge_events(self, event_ids: list[int]) -> None:
-        raise NotImplementedError
+        if not event_ids:
+            return
+
+        with self.memory_driver.transaction():
+            for event_id in event_ids:
+                self.memory_driver.acknowledge_event(event_id)

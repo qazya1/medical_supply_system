@@ -10,6 +10,7 @@ from typing import Any
 from device.models.contracts import (
     CellState,
     DeviceEvent,
+    DeviceEventType,
     DeviceRuntimeState,
     DeviceState,
     Schedule,
@@ -200,13 +201,58 @@ class MemoryDriver:
             )
 
     def append_event(self, event: DeviceEvent) -> int:
-        raise NotImplementedError
+        if not isinstance(event.event_type, DeviceEventType):
+            raise ValueError("The journal accepts only external device events.")
+        if event.occurred_at.tzinfo is not None:
+            raise ValueError("Device event time must have no timezone offset.")
+
+        with self._connection() as connection:
+            cursor = connection.execute(
+                """INSERT INTO events
+                   (event_type, occurred_at, schedule_id, device_mode, data)
+                   VALUES (?, ?, ?, ?, ?)""",
+                (
+                    event.event_type.value,
+                    event.occurred_at.isoformat(),
+                    event.schedule_id,
+                    event.device_mode.value,
+                    (
+                        json.dumps(event.data, allow_nan=False)
+                        if event.data is not None
+                        else None
+                    ),
+                ),
+            )
+            if cursor.lastrowid is None:
+                raise RuntimeError("SQLite did not assign an event ID.")
+            return cursor.lastrowid
 
     def read_pending_events(self, limit: int) -> list[DeviceEvent]:
-        raise NotImplementedError
+        with self._connection() as connection:
+            rows = connection.execute(
+                """SELECT event_id, event_type, occurred_at, schedule_id,
+                          device_mode, data
+                   FROM events ORDER BY event_id LIMIT ?""",
+                (limit,),
+            ).fetchall()
+
+        return [
+            DeviceEvent(
+                row["event_id"],
+                DeviceEventType(row["event_type"]),
+                datetime.fromisoformat(row["occurred_at"]),
+                row["schedule_id"],
+                DeviceState(row["device_mode"]),
+                json.loads(row["data"]) if row["data"] is not None else None,
+            )
+            for row in rows
+        ]
 
     def acknowledge_event(self, event_id: int) -> None:
-        raise NotImplementedError
+        with self._connection() as connection:
+            connection.execute(
+                "DELETE FROM events WHERE event_id = ?", (event_id,)
+            )
 
     def close(self) -> None:
         self._closed = True

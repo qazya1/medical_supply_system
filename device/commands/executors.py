@@ -267,7 +267,31 @@ class GetEventsCommandExecutor(DeviceCommandExecutor):
         self.journal = journal
 
     def execute(self, message: ClientMessage) -> ClientAnswer:
-        raise NotImplementedError
+        try:
+            events = self.journal.get_pending_events(message.data["limit"])
+        except StorageError:
+            _logger.error("Could not read the pending event journal.")
+            return ClientAnswer(message.message_id, CommandAnswerCode.ERROR)
+
+        return ClientAnswer(
+            message.message_id,
+            CommandAnswerCode.SUCCESS,
+            {
+                "events": [
+                    {
+                        "eventId": event.event_id,
+                        "eventType": event.event_type.value,
+                        "occurredAt": event.occurred_at.isoformat(
+                            timespec="seconds"
+                        ),
+                        "scheduleId": event.schedule_id,
+                        "deviceMode": event.device_mode.value,
+                        "data": event.data,
+                    }
+                    for event in events
+                ]
+            },
+        )
 
 
 class AcknowledgeEventsCommandExecutor(DeviceCommandExecutor):
@@ -275,4 +299,10 @@ class AcknowledgeEventsCommandExecutor(DeviceCommandExecutor):
         self.journal = journal
 
     def execute(self, message: ClientMessage) -> ClientAnswer:
-        raise NotImplementedError
+        try:
+            self.journal.acknowledge_events(message.data["eventIds"])
+        except StorageError:
+            _logger.error("Could not acknowledge the event batch.")
+            return ClientAnswer(message.message_id, CommandAnswerCode.ERROR)
+
+        return ClientAnswer(message.message_id, CommandAnswerCode.SUCCESS)

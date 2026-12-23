@@ -18,5 +18,11 @@
             <views:ScheduleView />
         </DataTemplate>
     </Window.Resources>
-    <ContentControl Content="{Binding CurrentViewModel}" />
+    <DockPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="24,0,24,8">
+            <TextBlock Text="{Binding EventConnection}" TextWrapping="Wrap" />
+            <TextBlock Text="{Binding EventSummary}" />
+        </StackPanel>
+        <ContentControl Content="{Binding CurrentViewModel}" />
+    </DockPanel>
 </Window>

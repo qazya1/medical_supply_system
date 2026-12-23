@@ -9,15 +9,18 @@ public sealed class ScheduleViewModel : ViewModelBase
     private readonly ScheduleManager _manager;
     private readonly LoadingManager _loadingManager;
     private readonly MainViewModel _navigation;
+    private readonly IEventStorage _eventStorage;
     private ScheduleRow? _selectedEntry;
     private bool _isIdle = true;
     private string? _message;
 
-    public ScheduleViewModel(ScheduleManager manager, LoadingManager loadingManager, MainViewModel navigation)
+    public ScheduleViewModel(
+        ScheduleManager manager, LoadingManager loadingManager, IEventStorage eventStorage, MainViewModel navigation)
     {
         _manager = manager;
         _loadingManager = loadingManager;
         _navigation = navigation;
+        _eventStorage = eventStorage;
         OpenEditorCommand = new AsyncCommand(_ => OpenEditorAsync(continueDraft: true));
         NewDraftCommand = new AsyncCommand(_ => OpenEditorAsync(continueDraft: false));
         CopyScheduleCommand = new AsyncCommand(CopyScheduleAsync);
@@ -96,8 +99,10 @@ public sealed class ScheduleViewModel : ViewModelBase
 
     private async Task LoadAsync()
     {
-        Schedule = await _manager.GetCurrentScheduleAsync();
-        Draft = await _manager.GetDraftAsync();
+        var schedule = await _manager.GetCurrentScheduleAsync();
+        var draft = await _manager.GetDraftAsync();
+        Schedule = schedule;
+        Draft = draft;
         ActiveRows = Rows(Schedule);
         DraftRows = Rows(Draft);
         OnPropertyChanged(nameof(Schedule));
@@ -106,6 +111,32 @@ public sealed class ScheduleViewModel : ViewModelBase
         OnPropertyChanged(nameof(DraftLabel));
         OnPropertyChanged(nameof(ActiveRows));
         OnPropertyChanged(nameof(DraftRows));
+
+        if (Schedule is { } active)
+        {
+            ApplyEvents(await _eventStorage.ReadEventsAsync(active.Id, cellId: null));
+        }
+    }
+
+    public void ApplyEvents(IReadOnlyList<DeviceEvent> events)
+    {
+        if (Schedule is not { } active)
+        {
+            return;
+        }
+
+        var opened = events
+            .Where(item => item.ScheduleId == active.Id && item.CellId is not null
+                && item.EventType == DeviceEventType.CellOpened && item.DeviceMode == DeviceState.Execution)
+            .Select(item => item.CellId)
+            .ToHashSet();
+        foreach (var row in ActiveRows)
+        {
+            if (opened.Contains(row.CellId))
+            {
+                row.MarkOpeningRegistered();
+            }
+        }
     }
 
     private Task CopyScheduleAsync(object? item)
@@ -193,7 +224,6 @@ public sealed class ScheduleViewModel : ViewModelBase
             entry.AppointmentTime,
             entry.CellId,
             string.Join(", ", entry.Doses.Select(dose => $"{dose.Name} × {dose.TabletCount}")),
-            "Нет сведений",
             entry.ActualStatus,
             entry.ActualStatus switch
             {
@@ -203,9 +233,43 @@ public sealed class ScheduleViewModel : ViewModelBase
                 _ => "Неизвестно"
             })).ToArray() ?? [];
 
-    public sealed record ScheduleRow(
-        long Id, DateTime AppointmentTime, int? CellId, string Doses, string Evidence,
-        ActualIntakeStatus Status, string ActualStatus);
+    public sealed class ScheduleRow : ViewModelBase
+    {
+        private AccessEvidence _access = AccessEvidence.Unknown;
+
+        public ScheduleRow(
+            long id, DateTime appointmentTime, int? cellId, string doses,
+            ActualIntakeStatus status, string actualStatus)
+        {
+            Id = id;
+            AppointmentTime = appointmentTime;
+            CellId = cellId;
+            Doses = doses;
+            Status = status;
+            ActualStatus = actualStatus;
+        }
+
+        public long Id { get; }
+        public DateTime AppointmentTime { get; }
+        public int? CellId { get; }
+        public string Doses { get; }
+        public ActualIntakeStatus Status { get; }
+        public string ActualStatus { get; }
+        public string Evidence => _access == AccessEvidence.AccessRegistered
+            ? "Открытие зарегистрировано"
+            : "Нет сведений";
+
+        public void MarkOpeningRegistered()
+        {
+            if (_access == AccessEvidence.AccessRegistered)
+            {
+                return;
+            }
+
+            _access = AccessEvidence.AccessRegistered;
+            OnPropertyChanged(nameof(Evidence));
+        }
+    }
 
     public sealed record StatusOption(ActualIntakeStatus Value, string Label);
 }
