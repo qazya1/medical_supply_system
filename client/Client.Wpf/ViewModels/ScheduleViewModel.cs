@@ -335,8 +335,8 @@ public sealed class ScheduleViewModel : ViewModelBase
             Message = "Выберите порцию активного расписания.";
             return;
         }
-
-        await _manager.UpdateActualStatusAsync(entry.Id, SelectedStatus);
+    
+        await _manager.UpdateActualStatusAsync(entry.Id, SelectedStatus, Schedule.Id);
         await LoadAsync();
         Message = "Фактический результат сохранён.";
     }, "Не удалось сохранить фактический результат.");
