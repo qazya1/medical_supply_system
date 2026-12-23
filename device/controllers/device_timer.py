@@ -1,7 +1,10 @@
+import logging
 from collections.abc import Callable
 from datetime import datetime, timedelta
 from threading import Event, Lock, Thread, current_thread
 from time import monotonic
+
+_logger = logging.getLogger(__name__)
 
 
 class DeviceTimer:
@@ -54,7 +57,10 @@ class DeviceTimer:
     def run(self) -> None:
         while not self._stop_event.wait(0.5):
             if self.on_tick is not None:
-                self.on_tick()
+                try:
+                    self.on_tick()
+                except Exception:
+                    _logger.exception("Device timer callback failed.")
 
     def stop(self) -> None:
         with self._thread_lock:

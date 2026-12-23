@@ -60,4 +60,10 @@ class ScheduleManager:
         self.schedule = schedule
 
     def get_due_entries(self, current_time: datetime) -> list[ScheduleEntry]:
-        raise NotImplementedError
+        if self.schedule is None:
+            return []
+        return [
+            entry
+            for entry in self.schedule.entries
+            if entry.appointment_time <= current_time
+        ]

@@ -87,6 +87,53 @@ public sealed class LoadingTests : IDisposable
         Assert.Equal(id, (await reopened.GetCurrentScheduleAsync())?.Id);
     }
 
+    [Theory]
+    [InlineData(true)]
+    [InlineData(false)]
+    public async Task InstallationCanRecoverFromNonDeliveryOrAnOvertakingFirstRequest(bool knownUnsent)
+    {
+        var database = await InitializeAsync();
+        var storage = new ScheduleStorage(database);
+        var id = await storage.SaveDraftAsync(Draft());
+        var session = LoggedIn();
+        var sends = 0;
+        var installed = false;
+        using var api = Api(session, (message, _) =>
+        {
+            if (Command(message) == "GET_DEVICE_STATE")
+            {
+                return Task.FromResult(Reply(message, "SUCCESS",
+                    installed ? State("AWAITING_LOADING", id) : State("IDLE", null)));
+            }
+
+            if (++sends == 1)
+            {
+                throw knownUnsent ? new HttpRequestException(HttpRequestError.NameResolutionError)
+                    : new HttpRequestException("Test lost installation reply.");
+            }
+
+            // The first request won the race just after the retry preflight GET.
+            installed = true;
+            return Task.FromResult(Reply(message, "INVALID_DATA"));
+        });
+        var loading = Manager(api, storage, session, database);
+        var first = await loading.PrepareLoadingAsync(id);
+        Assert.Equal(!knownUnsent, first.IsStateUncertain);
+        Assert.Equal(!knownUnsent, (await storage.GetDraftAsync())?.InstallationPending);
+        if (knownUnsent)
+        {
+            Assert.Equal(id, await storage.SaveDraftAsync((await storage.GetDraftAsync())!));
+        }
+        else
+        {
+            Assert.True((await loading.PrepareLoadingAsync(id)).IsStateUncertain);
+            Assert.Equal(1, sends);
+            Assert.True((await loading.RetryInstallationAsync(id, loading.Snapshot!)).IsSuccess);
+            Assert.Equal(2, sends);
+            Assert.Equal(id, (await storage.GetCurrentScheduleAsync())?.Id);
+        }
+    }
+
     [Fact]
     public async Task ConfirmationIsIndependentAndIncompleteLoadingNeedsExplicitPermission()
     {

@@ -13,7 +13,20 @@ class CellsController:
         self.selected_cell_id: int | None = None
 
     def add_available_cell(self, cell_id: int) -> bool:
-        raise NotImplementedError
+        if (
+            not self.device.is_valid_cell(cell_id)
+            or cell_id in self.available_cells
+        ):
+            return False
+
+        if cell_id not in self.opened_cells:
+            for index, available in enumerate(self.available_cells):
+                if available in self.opened_cells:
+                    self.available_cells.insert(index, cell_id)
+                    return True
+
+        self.available_cells.append(cell_id)
+        return True
 
     def select_loading_cell(self, cell_id: int) -> CellOperationResult:
         if not self.device.is_valid_cell(cell_id):

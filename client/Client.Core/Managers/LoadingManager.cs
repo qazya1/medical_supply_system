@@ -29,7 +29,14 @@ public sealed class LoadingManager
         return error ?? Success();
     }
 
-    public async Task<OperationResult> PrepareLoadingAsync(long scheduleId, CancellationToken ct = default)
+    public Task<OperationResult> PrepareLoadingAsync(long scheduleId, CancellationToken ct = default) =>
+        InstallAsync(scheduleId, observed: null, ct);
+
+    public Task<OperationResult> RetryInstallationAsync(
+        long scheduleId, DeviceStateInfo observed, CancellationToken ct = default) =>
+        InstallAsync(scheduleId, observed, ct);
+
+    private async Task<OperationResult> InstallAsync(long scheduleId, DeviceStateInfo? observed, CancellationToken ct)
     {
         var draft = await _scheduleStorage.GetScheduleAsync(scheduleId);
         if (draft is not { Status: ScheduleLifecycle.Draft })
@@ -39,24 +46,38 @@ public sealed class LoadingManager
 
         var session = _session.Current;
         var (snapshot, error) = await ReadFreshAsync(session, ct);
-        if (error is not null)
+        if (snapshot is null)
         {
             return draft.InstallationPending
                 ? Uncertain("Установка ещё не согласована. Восстановите связь и повторите сверку.")
-                : error;
+                : error!;
         }
 
-        if (draft.InstallationPending)
+        var pending = draft.InstallationPending;
+        if (pending)
         {
-            // The same version was already sent. Only inspect the device and reconcile.
-            return IsInstalled(snapshot!, scheduleId)
-                ? await ActivateAsync(scheduleId, replacedAt: null)
-                : Uncertain("Устройство пока не подтвердило установку этой версии. Черновик защищён от изменения.");
+            if (IsInstalled(snapshot, scheduleId))
+            {
+                return await ActivateAsync(scheduleId);
+            }
+
+            // A fresh GET can overtake an earlier SET. Absence in the snapshot
+            // cannot authorize editing or replacing the frozen version.
+            if (observed is null || observed.ScheduleId != snapshot.ScheduleId || observed.Mode != snapshot.Mode)
+            {
+                return Uncertain("Устройство пока не подтвердило установку. Можно осознанно повторить отправку той же версии после сверки.");
+            }
+        }
+        else if (observed is not null)
+        {
+            return Failure(CommandAnswerCode.InvalidData, "Состояние отправки черновика изменилось. Обновите экран.");
         }
 
-        if (snapshot!.ScheduleId == scheduleId || snapshot.Mode == DeviceState.Loading)
+        if (snapshot.ScheduleId == scheduleId || snapshot.Mode == DeviceState.Loading)
         {
-            return Failure(CommandAnswerCode.InvalidMode, "Сверьте действующее расписание и режим устройства перед установкой.");
+            return pending
+                ? Uncertain("Дождитесь выхода устройства из режима загрузки и повторите сверку.")
+                : Failure(CommandAnswerCode.InvalidMode, "Сверьте действующее расписание и режим устройства перед установкой.");
         }
 
         if (!IsCurrent(session))
@@ -64,34 +85,47 @@ public sealed class LoadingManager
             return SessionChanged();
         }
 
-        // Freeze the version before any bytes can be sent, even if the app closes.
-        await _scheduleStorage.SetInstallationPendingAsync(scheduleId, pending: true);
-        draft = await _scheduleStorage.GetScheduleAsync(scheduleId);
-        if (draft is null || draft.Entries.Count == 0 || draft.Entries.Any(entry => entry.CellId is null))
+        if (!pending)
         {
-            await _scheduleStorage.SetInstallationPendingAsync(scheduleId, pending: false);
-            return Failure(CommandAnswerCode.InvalidData, "Черновик не содержит готового плана загрузки.");
+            // Freeze the exact version before it can be transmitted, including across restart.
+            await _scheduleStorage.SetInstallationPendingAsync(scheduleId, pending: true);
+            draft = await _scheduleStorage.GetScheduleAsync(scheduleId);
         }
 
-        if (!IsCurrent(session))
+        if (draft is null || draft.Entries.Count == 0 || draft.Entries.Any(entry => entry.CellId is null)
+            || !IsCurrent(session))
         {
-            await _scheduleStorage.SetInstallationPendingAsync(scheduleId, pending: false);
-            return SessionChanged();
+            if (!pending)
+            {
+                await _scheduleStorage.SetInstallationPendingAsync(scheduleId, pending: false);
+            }
+
+            return !IsCurrent(session) ? SessionChanged()
+                : Failure(CommandAnswerCode.InvalidData, "Черновик не содержит готового плана загрузки.");
         }
 
         var entries = draft.Entries.Select(entry => new DeviceScheduleEntry(entry.CellId!.Value, entry.AppointmentTime)).ToArray();
-        var sentAt = LocalTime();
         var result = await SendAsync(session!, token => _api.SetScheduleAsync(scheduleId, entries, token),
-            state => IsInstalled(state, scheduleId), ct);
-
+            state => IsInstalled(state, scheduleId), ct, distinguishUnsent: !pending);
         if (result.IsSuccess)
         {
-            return await ActivateAsync(scheduleId, sentAt);
+            return await ActivateAsync(scheduleId);
         }
 
-        if (!result.IsStateUncertain)
+        if (!pending && !result.IsStateUncertain)
         {
             await _scheduleStorage.SetInstallationPendingAsync(scheduleId, pending: false);
+        }
+        else if (pending && !result.IsStateUncertain)
+        {
+            // Even a rejection of the replay can mean the first SET won the race.
+            var (updated, _) = await ReadFreshAsync(session, ct);
+            if (updated is not null && IsInstalled(updated, scheduleId))
+            {
+                return await ActivateAsync(scheduleId);
+            }
+
+            return Uncertain(result.Error + " Первая отправка не согласована: версия остаётся защищённой.");
         }
 
         return result;
@@ -287,7 +321,6 @@ public sealed class LoadingManager
             return error;
         }
 
-        DateTime? closedAt = null;
         if (state!.Mode != DeviceState.Idle)
         {
             if (state.ScheduleId != scheduleId || state.Mode is not (DeviceState.Execution or DeviceState.AwaitingLoading))
@@ -295,9 +328,6 @@ public sealed class LoadingManager
                 return WrongCycle();
             }
 
-            // The start of the confirmed request is a conservative boundary
-            // when the protocol cannot report the actual device closing time.
-            closedAt = LocalTime();
             var result = await SendAsync(session!, token => _api.FinishScheduleAsync(scheduleId, token),
                 updated => updated.Mode == DeviceState.Idle && updated.ScheduleId is null, ct);
             if (!result.IsSuccess)
@@ -308,7 +338,7 @@ public sealed class LoadingManager
 
         try
         {
-            await _scheduleStorage.FinishScheduleAsync(scheduleId, closedAt);
+            await _scheduleStorage.FinishScheduleAsync(scheduleId, closedAt: null);
             return Success();
         }
         catch (Exception)
@@ -321,11 +351,12 @@ public sealed class LoadingManager
         new(id, state.SelectedCellId, state.LoadingOpenedCells ?? [],
             await _scheduleStorage.GetLoadingConfirmationsAsync(id), state.TimeSynchronized);
 
-    private async Task<OperationResult> ActivateAsync(long scheduleId, DateTime? replacedAt)
+    private async Task<OperationResult> ActivateAsync(long scheduleId)
     {
         try
         {
-            await _scheduleStorage.ActivateScheduleAsync(scheduleId, replacedAt);
+            // The response establishes the new schedule, but not the old cycle's virtual closing time.
+            await _scheduleStorage.ActivateScheduleAsync(scheduleId, replacedAt: null);
             return Success();
         }
         catch (Exception)
@@ -371,7 +402,7 @@ public sealed class LoadingManager
 
     private async Task<OperationResult> SendAsync(
         Session session, Func<CancellationToken, Task<DeviceReply>> send,
-        Func<DeviceStateInfo, bool> confirms, CancellationToken ct)
+        Func<DeviceStateInfo, bool> confirms, CancellationToken ct, bool distinguishUnsent = false)
     {
         if (!IsCurrent(session))
         {
@@ -408,6 +439,12 @@ public sealed class LoadingManager
                     _ => "Устройство отклонило параметры команды."
                 });
             }
+        }
+        catch (HttpRequestException failure) when (
+            distinguishUnsent && failure.HttpRequestError == HttpRequestError.NameResolutionError)
+        {
+            _deviceState.MarkStale();
+            return Failure(null, "Адрес устройства не разрешён. Запрос не был отправлен.");
         }
         catch (Exception failure) when (IsTransportFailure(failure))
         {

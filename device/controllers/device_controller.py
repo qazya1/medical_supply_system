@@ -73,11 +73,13 @@ class DeviceController:
         self.state = DeviceState.IDLE
         self.cells_controller = CellsController(device)
         self.cells_loading_controller: CellsLoadingController | None = None
-        self.device_timer = DeviceTimer()
+        self.device_timer = DeviceTimer(self.on_timer_tick)
         self.time_synchronized = False
         self.notified_cells: set[int] = set()
         self.loading_required_notified = False
         self._storage_failed = False
+        self._tick_write_failed = False
+        self._invalid_execution_clock = False
 
     def initialize(
         self,
@@ -178,7 +180,108 @@ class DeviceController:
         return self.state == DeviceState.LOADING and not self._storage_failed
 
     def on_timer_tick(self) -> None:
-        raise NotImplementedError
+        with self.state_lock:
+            if self._storage_failed or self.state not in (
+                DeviceState.EXECUTION,
+                DeviceState.AWAITING_LOADING,
+            ):
+                return
+
+            schedule = self.schedule_manager.get_schedule()
+            if schedule is None:
+                return
+
+            due = self.schedule_manager.get_due_entries(
+                self.device_timer.get_time()
+            )
+            if self.state == DeviceState.AWAITING_LOADING:
+                if due and not self.loading_required_notified:
+                    self.loading_required_notified = True
+                    committed = False
+                    try:
+                        committed = self._save_tick([
+                            self.make_event(DeviceEventType.LOADING_REQUIRED, None)
+                        ])
+                    finally:
+                        if not committed:
+                            self.loading_required_notified = False
+                return
+
+            if not self.time_synchronized or self._invalid_execution_clock:
+                return
+
+            cells = self.cells_controller
+            due_ids = {entry.cell_id for entry in due}
+            if not due_ids.issuperset(
+                cells.available_cells
+                + list(cells.opened_cells | self.notified_cells)
+            ):
+                # A restored wall clock may have moved behind already processed portions.
+                self._invalid_execution_clock = True
+                _logger.error(
+                    "Virtual time precedes processed portions; schedule execution paused."
+                )
+                self._record_tick_error("STATE_MISMATCH")
+                return
+
+            previous_queue = cells.available_cells.copy()
+            previous_notified = self.notified_cells.copy()
+            events = []
+            changed = False
+            for entry in due:
+                cell = entry.cell_id
+                if cells.add_available_cell(cell):
+                    changed = True
+                if (
+                    cell not in cells.opened_cells
+                    and cell not in self.notified_cells
+                ):
+                    self.notified_cells.add(cell)
+                    events.append(
+                        self.make_event(
+                            DeviceEventType.INTAKE_DUE, {"cellId": cell}
+                        )
+                    )
+
+            if not changed and not events:
+                return
+
+            committed = False
+            try:
+                committed = self._save_tick(events)
+            finally:
+                if not committed:
+                    cells.available_cells = previous_queue
+                    self.notified_cells = previous_notified
+            if committed and events:
+                self.device.signal_intake_due()
+
+    def _save_tick(self, events: list[DeviceEvent]) -> bool:
+        try:
+            self.save_runtime_state(events)
+        except (StorageError, ValueError, OverflowError):
+            if not self._tick_write_failed:
+                self._tick_write_failed = True
+                _logger.error("Could not save schedule tick.")
+                self._record_tick_error("STORAGE_ERROR")
+            return False
+
+        self._tick_write_failed = False
+        return True
+
+    def _record_tick_error(self, code: str) -> None:
+        try:
+            self.event_journal.register_event(
+                self.make_event(
+                    DeviceEventType.DEVICE_ERROR,
+                    {"errorCode": code, "cellId": None},
+                )
+            )
+        except (StorageError, ValueError, OverflowError):
+            self._storage_failed = True
+            _logger.error(
+                "Device storage unavailable; schedule execution paused."
+            )
 
     def install_schedule(self, schedule: Schedule) -> CommandAnswerCode:
         current = self.schedule_manager.get_schedule()
@@ -309,6 +412,7 @@ class DeviceController:
             )
 
     def _reset_cycle(self) -> None:
+        self._invalid_execution_clock = False
         self.cells_controller.reset_access()
         self.destroy_loading_controller()
         self.notified_cells.clear()

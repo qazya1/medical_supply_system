@@ -234,6 +234,19 @@ public sealed class ScheduleViewModel : ViewModelBase
         }
 
         var result = await _loadingManager.PrepareLoadingAsync(draft.Id, _cancellationToken);
+        if (draft.InstallationPending && result.IsStateUncertain
+            && !_loadingManager.IsStale && _loadingManager.Snapshot is { } observed
+            && observed.ScheduleId != draft.Id && observed.Mode != DeviceState.Loading)
+        {
+            var confirmation = MessageBox.Show(
+                DeviceLabel + "\n\nПредыдущий запрос ещё может быть выполнен. Повторно отправить ту же защищённую версию? Она может заменить текущее расписание устройства.",
+                "Сверка отправленного черновика", MessageBoxButton.YesNo, MessageBoxImage.Warning);
+            if (confirmation == MessageBoxResult.Yes)
+            {
+                result = await _loadingManager.RetryInstallationAsync(draft.Id, observed, _cancellationToken);
+            }
+        }
+
         await LoadAsync();
         UpdateDeviceLabel();
         if (!result.IsSuccess)
