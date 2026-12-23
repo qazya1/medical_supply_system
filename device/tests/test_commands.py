@@ -89,8 +89,8 @@ def test_session_and_public_commands(app) -> None:
             == "INVALID_TOKEN"
         )
 
-    # A recognized but unfinished command reaches its real executor.
-    assert post_command(app, "GET_DEVICE_STATE").json["result"] == "ERROR"
+    # A regular session can read the device state.
+    assert post_command(app, "GET_DEVICE_STATE").json["result"] == "SUCCESS"
     login = post_command(
         app, "LOGIN", {"login": "factory", "password": "test"}, None
     )
@@ -164,7 +164,7 @@ def test_execution_and_factory_errors_release_reservation(app) -> None:
         assert controller.current_command is None
 
     controller.command_executor_factories[key] = original
-    assert post_command(app, "GET_DEVICE_STATE").json["result"] == "ERROR"
+    assert post_command(app, "GET_DEVICE_STATE").json["result"] == "SUCCESS"
 
 
 def test_password_executor_reserves_command_without_holding_lock(app) -> None:

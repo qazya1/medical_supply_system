@@ -8,6 +8,13 @@
                 <Button DockPanel.Dock="Right" Content="Выйти из сессии" Command="{Binding LogoutCommand}" />
                 <TextBlock Text="Расписание" FontSize="20" />
             </DockPanel>
+            <TextBlock Text="{Binding DeviceLabel}" Margin="0,8,0,0" />
+            <WrapPanel Margin="0,8,0,0">
+                <Button Content="Установить / сверить черновик" Command="{Binding InstallCommand}" Margin="0,0,8,0" />
+                <Button Content="Начать / открыть загрузку" Command="{Binding StartLoadingCommand}" Margin="0,0,8,0" />
+                <Button Content="Завершить расписание" Command="{Binding FinishScheduleCommand}" Margin="0,0,8,0" />
+                <Button Content="Обновить состояние" Command="{Binding RefreshDeviceCommand}" />
+            </WrapPanel>
             <WrapPanel Margin="0,12,0,10">
                 <Button Content="Открыть редактор" Command="{Binding OpenEditorCommand}" Margin="0,0,8,0" />
                 <Button Content="Новое расписание" Command="{Binding NewDraftCommand}" Margin="0,0,8,0" />

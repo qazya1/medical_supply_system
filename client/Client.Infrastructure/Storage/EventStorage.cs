@@ -51,6 +51,25 @@ public sealed class EventStorage : IEventStorage
         }
 
         await db.SaveChangesAsync().ConfigureAwait(false);
+        foreach (var item in added)
+        {
+            if (item is
+                {
+                    EventType: DeviceEventType.CellOpened, DeviceMode: DeviceState.Execution,
+                    ScheduleId: { } scheduleId, CellId: { } cellId
+                } && item.OccurredAt.Kind == DateTimeKind.Unspecified)
+            {
+                await db.Set<ScheduleEntry>().Where(entry =>
+                    entry.ScheduleId == scheduleId && entry.CellId == cellId
+                    && entry.ActualStatus == ActualIntakeStatus.Cancelled
+                    && db.Set<Schedule>().Any(schedule => schedule.Id == scheduleId
+                        && EF.Property<DateTime?>(schedule, "ClosedAt") > item.OccurredAt))
+                    .ExecuteUpdateAsync(setters =>
+                        setters.SetProperty(entry => entry.ActualStatus, ActualIntakeStatus.Unknown))
+                    .ConfigureAwait(false);
+            }
+        }
+
         await transaction.CommitAsync().ConfigureAwait(false);
         return added;
     }

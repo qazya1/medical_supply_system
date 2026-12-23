@@ -5,9 +5,9 @@ from ipaddress import ip_address
 from signal import SIGTERM, signal
 from threading import RLock
 from types import FrameType
-from typing import Never
+from urllib.parse import urlsplit
 
-from flask import Flask, Response, abort, request
+from flask import Flask, Response, abort, jsonify, render_template, request
 
 from device.communication.connectors import (
     CommandMessageProcessor,
@@ -82,32 +82,60 @@ def register_client_endpoints(
 def register_physical_endpoints(
     app: Flask, interface: PhysicalDeviceInterface
 ) -> None:
+    def require_local_simulation() -> None:
+        host_url = request.host_url
+        host = urlsplit(host_url).hostname
+        try:
+            local_peer = ip_address(request.remote_addr).is_loopback
+            local_host = host == "localhost" or ip_address(host).is_loopback
+        except ValueError:
+            abort(403)
+
+        origin = request.headers.get("Origin")
+        if (
+            not local_peer
+            or not local_host
+            or (origin is not None and origin != host_url.rstrip("/"))
+        ):
+            abort(403)
+
     @app.get("/simulation")
+    def simulation() -> str:
+        require_local_simulation()
+        return render_template("simulation.html")
+
     @app.get("/simulation/state")
-    def simulation() -> Never:
-        abort(501)
+    def simulation_state() -> Response:
+        require_local_simulation()
+        with interface.state_lock:
+            return jsonify(
+                cellsStates=[
+                    state.value for state in interface.get_cells_states()
+                ],
+                allowLed=interface.see_allow_led_state(),
+                denyLed=interface.see_disable_led_state(),
+                intakeSignal=interface.see_intake_signal(),
+            )
 
     @app.post("/simulation/button")
     def button() -> Response:
-        # This control represents the physical button on the simulator host.
-        if (
-            request.remote_addr is None
-            or not ip_address(request.remote_addr).is_loopback
-            or "Origin" in request.headers
-        ):
-            abort(403)
+        require_local_simulation()
         interface.push_button()
         return Response(status=204)
 
     @app.post("/simulation/cells/<int:cell_id>/open")
-    def open_cell(cell_id: int) -> Never:
-        interface.open_unlocked_cell(cell_id)
-        abort(501)
+    def open_cell(cell_id: int) -> Response:
+        require_local_simulation()
+        return Response(
+            status=204 if interface.open_unlocked_cell(cell_id) else 409
+        )
 
     @app.post("/simulation/cells/<int:cell_id>/close")
-    def close_cell(cell_id: int) -> Never:
-        interface.close_unlocked_cell(cell_id)
-        abort(501)
+    def close_cell(cell_id: int) -> Response:
+        require_local_simulation()
+        return Response(
+            status=204 if interface.close_unlocked_cell(cell_id) else 409
+        )
 
 
 def _exit_on_signal(_: int, __: FrameType | None) -> None:

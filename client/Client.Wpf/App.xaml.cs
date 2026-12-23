@@ -55,7 +55,7 @@ public partial class App : Application
             var auth = new AuthenticationManager(api, deviceStorage, session);
             var schedule = new ScheduleManager(scheduleStorage, templateStorage, deviceStorage);
             var state = new DeviceStateManager(api);
-            var loading = new LoadingManager(api, scheduleStorage, state);
+            var loading = new LoadingManager(api, scheduleStorage, state, auth, session);
             var statistics = new StatisticsManager(scheduleStorage, eventStorage);
             _eventsReceiver = new EventsReceiver(api, eventStorage, auth, state, session, TimeSpan.FromSeconds(2));
             _session = session;

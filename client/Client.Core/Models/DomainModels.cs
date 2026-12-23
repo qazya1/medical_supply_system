@@ -10,6 +10,7 @@ public sealed class Schedule
 {
     public long Id { get; set; }
     public ScheduleLifecycle Status { get; set; }
+    public bool InstallationPending { get; set; }
     public List<ScheduleEntry> Entries { get; set; } = [];
 }
 

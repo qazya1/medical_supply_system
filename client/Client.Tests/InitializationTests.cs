@@ -20,7 +20,10 @@ public sealed class InitializationTests : IDisposable
 
         await using (var context = database.CreateContext())
         {
-            Assert.Single(await context.Database.GetAppliedMigrationsAsync());
+            var migrations = await context.Database.GetAppliedMigrationsAsync();
+            Assert.Collection(migrations,
+                initial => Assert.EndsWith("_InitialCreate", initial),
+                pending => Assert.EndsWith("_PendingScheduleInstallation", pending));
             await context.Database.OpenConnectionAsync();
             await using var command = context.Database.GetDbConnection().CreateCommand();
             command.CommandText = """

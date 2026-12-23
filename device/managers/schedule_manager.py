@@ -14,32 +14,49 @@ class ScheduleManager:
         return self.schedule
 
     def set_schedule(self, schedule: Schedule) -> None:
-        raise NotImplementedError
+        self.schedule = schedule
 
     def finish_schedule(self, schedule_id: int) -> None:
-        raise NotImplementedError
+        if self.schedule is None or self.schedule.id != schedule_id:
+            raise ValueError("Invalid current schedule ID.")
+        self.schedule = None
+
+    def write_schedule(self) -> None:
+        if self.schedule is None:
+            self.memory_driver.delete_schedule()
+        else:
+            self.memory_driver.write_schedule(self.schedule)
 
     def validate_schedule(self, schedule: Schedule) -> bool:
-        raise NotImplementedError
+        if (
+            type(schedule.id) is not int
+            or not 1 <= schedule.id <= (1 << 63) - 1
+        ):
+            return False
+        if not 1 <= len(schedule.entries) <= self.cell_count:
+            return False
+
+        cell_ids = [entry.cell_id for entry in schedule.entries]
+        times = [entry.appointment_time for entry in schedule.entries]
+        return (
+            all(
+                type(cell) is int and 1 <= cell <= self.cell_count
+                for cell in cell_ids
+            )
+            and len(set(cell_ids)) == len(cell_ids)
+            and all(
+                isinstance(time, datetime) and time.tzinfo is None
+                for time in times
+            )
+            and times == sorted(times)
+        )
 
     def restore_schedule(self) -> None:
         schedule = self.memory_driver.read_schedule()
-        if schedule is not None:
-            cell_ids = [entry.cell_id for entry in schedule.entries]
-            times = [entry.appointment_time for entry in schedule.entries]
-            if (
-                not cell_ids
-                or any(
-                    type(cell) is not int or not 1 <= cell <= self.cell_count
-                    for cell in cell_ids
-                )
-                or len(set(cell_ids)) != len(cell_ids)
-                or any(time.tzinfo is not None for time in times)
-                or times != sorted(times)
-            ):
-                raise ValueError(
-                    "Stored schedule contains invalid cells or appointment times."
-                )
+        if schedule is not None and not self.validate_schedule(schedule):
+            raise ValueError(
+                "Stored schedule contains invalid cells or appointment times."
+            )
         self.schedule = schedule
 
     def get_due_entries(self, current_time: datetime) -> list[ScheduleEntry]:

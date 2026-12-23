@@ -133,7 +133,7 @@ def test_confirmed_change_creates_ordinary_session(app, monkeypatch):
     assert controller.users_manager.temporary_token_hash is None
     assert (
         command(client, "GET_DEVICE_STATE", None, ordinary)["result"]
-        == "ERROR"
+        == "SUCCESS"
     )
     assert login(client, "test-factory")["result"] == "INVALID_CREDENTIALS"
 

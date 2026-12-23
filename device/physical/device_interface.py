@@ -23,16 +23,32 @@ class PhysicalDeviceInterface:
             self.detector.detect_pushing_button()
 
     def see_allow_led_state(self) -> bool:
-        raise NotImplementedError
+        with self.state_lock:
+            return self.device.see_allow_led_state()
 
     def see_disable_led_state(self) -> bool:
-        raise NotImplementedError
+        with self.state_lock:
+            return self.device.see_disable_led_state()
+
+    def see_intake_signal(self) -> bool:
+        with self.state_lock:
+            return self.device.see_intake_signal()
 
     def open_unlocked_cell(self, cell_id: int) -> bool:
-        raise NotImplementedError
+        with self.state_lock:
+            if (
+                not self.detector.can_open_cell()
+                or not self.device.simulate_cell_opening(cell_id)
+            ):
+                return False
+            return self.detector.detect_opening_unlocked_cell(cell_id)
 
     def close_unlocked_cell(self, cell_id: int) -> bool:
-        raise NotImplementedError
+        with self.state_lock:
+            if not self.device.simulate_cell_closing(cell_id):
+                return False
+            return self.detector.detect_closing_unlocked_cell(cell_id)
 
     def get_cells_states(self) -> list[CellState]:
-        raise NotImplementedError
+        with self.state_lock:
+            return self.device.get_cells_states()

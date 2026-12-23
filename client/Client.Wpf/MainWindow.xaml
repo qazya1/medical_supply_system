@@ -11,6 +11,9 @@
         <DataTemplate DataType="{x:Type vm:ChangePasswordViewModel}">
             <views:ChangePasswordView />
         </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:LoadingViewModel}">
+            <views:LoadingView />
+        </DataTemplate>
         <DataTemplate DataType="{x:Type vm:ScheduleEditorViewModel}">
             <views:ScheduleEditorView />
         </DataTemplate>

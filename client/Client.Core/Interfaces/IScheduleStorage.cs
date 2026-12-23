@@ -6,8 +6,9 @@ public interface IScheduleStorage
     Task<Schedule?> GetDraftAsync();
     Task<Schedule?> GetScheduleAsync(long id);
     Task<long> SaveDraftAsync(Schedule draft);
-    Task ActivateScheduleAsync(long id, DateTime replacedAt);
-    Task FinishScheduleAsync(long id);
+    Task SetInstallationPendingAsync(long id, bool pending);
+    Task ActivateScheduleAsync(long id, DateTime? replacedAt);
+    Task FinishScheduleAsync(long id, DateTime? closedAt);
     Task UpdateActualStatusAsync(long entryId, ActualIntakeStatus status);
     Task ConfirmLoadedAsync(long entryId);
     Task<IReadOnlyList<long>> GetLoadingConfirmationsAsync(long id);

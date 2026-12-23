@@ -36,13 +36,13 @@ def test_empty_database_starts_in_idle(database_path: str) -> None:
         client = app.test_client()
         assert client.post("/api/command", json={}).status_code == 400
         assert client.post("/simulation/button").status_code == 204
-        for method, path in (
-            ("GET", "/simulation"),
-            ("GET", "/simulation/state"),
-            ("POST", "/simulation/cells/1/open"),
-            ("POST", "/simulation/cells/1/close"),
-        ):
-            assert client.open(path, method=method).status_code == 501
+        assert client.get("/simulation").status_code == 200
+        assert (
+            client.get("/simulation/state").json["cellsStates"]
+            == ["LOCKED"] * 3
+        )
+        assert client.post("/simulation/cells/1/open").status_code == 409
+        assert client.post("/simulation/cells/1/close").status_code == 409
     finally:
         controller.shutdown()
 

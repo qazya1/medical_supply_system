@@ -6,7 +6,9 @@ class CellsLoadingController:
         self.cells_was_opened = [False] * cell_count
 
     def cell_open_register(self, cell_id: int) -> None:
-        raise NotImplementedError
+        if not 1 <= cell_id <= len(self.cells_was_opened):
+            raise ValueError("Invalid loading cell ID.")
+        self.cells_was_opened[cell_id - 1] = True
 
     def get_cells_opened_info(self) -> list[int]:
         return [

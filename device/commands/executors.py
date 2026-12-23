@@ -14,6 +14,8 @@ from device.models.contracts import (
     ClientAnswer,
     ClientMessage,
     CommandAnswerCode,
+    Schedule,
+    ScheduleEntry,
 )
 
 if TYPE_CHECKING:
@@ -203,7 +205,19 @@ class GetDeviceStateCommandExecutor(DeviceCommandExecutor):
         self.device = device
 
     def execute(self, message: ClientMessage) -> ClientAnswer:
-        raise NotImplementedError
+        state = self.device.get_state()
+        return ClientAnswer(
+            message.message_id,
+            CommandAnswerCode.SUCCESS,
+            {
+                "mode": state.mode.value,
+                "scheduleId": state.schedule_id,
+                "cellsStates": [cell.value for cell in state.cells_states],
+                "selectedCellId": state.selected_cell_id,
+                "loadingOpenedCells": state.loading_opened_cells,
+                "timeSynchronized": state.time_synchronized,
+            },
+        )
 
 
 class SetDeviceTimeCommandExecutor(DeviceCommandExecutor):
@@ -211,7 +225,10 @@ class SetDeviceTimeCommandExecutor(DeviceCommandExecutor):
         self.device = device
 
     def execute(self, message: ClientMessage) -> ClientAnswer:
-        raise NotImplementedError
+        result = self.device.set_device_time(
+            datetime.fromisoformat(message.data["currentTime"])
+        )
+        return ClientAnswer(message.message_id, result)
 
 
 class SetScheduleCommandExecutor(DeviceCommandExecutor):
@@ -219,7 +236,19 @@ class SetScheduleCommandExecutor(DeviceCommandExecutor):
         self.device = device
 
     def execute(self, message: ClientMessage) -> ClientAnswer:
-        raise NotImplementedError
+        schedule = Schedule(
+            message.data["scheduleId"],
+            [
+                ScheduleEntry(
+                    datetime.fromisoformat(entry["appointmentTime"]),
+                    entry["cellId"],
+                )
+                for entry in message.data["entries"]
+            ],
+        )
+        return ClientAnswer(
+            message.message_id, self.device.install_schedule(schedule)
+        )
 
 
 class FinishScheduleCommandExecutor(DeviceCommandExecutor):
@@ -227,7 +256,8 @@ class FinishScheduleCommandExecutor(DeviceCommandExecutor):
         self.device = device
 
     def execute(self, message: ClientMessage) -> ClientAnswer:
-        raise NotImplementedError
+        result = self.device.finish_schedule(message.data["scheduleId"])
+        return ClientAnswer(message.message_id, result)
 
 
 class StartLoadingCommandExecutor(DeviceCommandExecutor):
@@ -235,7 +265,8 @@ class StartLoadingCommandExecutor(DeviceCommandExecutor):
         self.device = device
 
     def execute(self, message: ClientMessage) -> ClientAnswer:
-        raise NotImplementedError
+        result = self.device.start_loading(message.data["scheduleId"])
+        return ClientAnswer(message.message_id, result)
 
 
 class SelectLoadingCellCommandExecutor(DeviceCommandExecutor):
@@ -243,7 +274,10 @@ class SelectLoadingCellCommandExecutor(DeviceCommandExecutor):
         self.device = device
 
     def execute(self, message: ClientMessage) -> ClientAnswer:
-        raise NotImplementedError
+        result = self.device.select_loading_cell(
+            message.data["scheduleId"], message.data["cellId"]
+        )
+        return ClientAnswer(message.message_id, result)
 
 
 class CompleteLoadingCommandExecutor(DeviceCommandExecutor):
@@ -251,7 +285,8 @@ class CompleteLoadingCommandExecutor(DeviceCommandExecutor):
         self.device = device
 
     def execute(self, message: ClientMessage) -> ClientAnswer:
-        raise NotImplementedError
+        result = self.device.complete_loading(message.data["scheduleId"])
+        return ClientAnswer(message.message_id, result)
 
 
 class CancelLoadingCommandExecutor(DeviceCommandExecutor):
@@ -259,7 +294,8 @@ class CancelLoadingCommandExecutor(DeviceCommandExecutor):
         self.device = device
 
     def execute(self, message: ClientMessage) -> ClientAnswer:
-        raise NotImplementedError
+        result = self.device.cancel_loading(message.data["scheduleId"])
+        return ClientAnswer(message.message_id, result)
 
 
 class GetEventsCommandExecutor(DeviceCommandExecutor):

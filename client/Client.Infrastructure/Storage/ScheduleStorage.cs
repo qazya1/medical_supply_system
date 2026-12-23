@@ -30,6 +30,7 @@ public sealed class ScheduleStorage : IScheduleStorage
         {
             Id = schedule.Id,
             Status = schedule.Status,
+            InstallationPending = schedule.InstallationPending,
             Entries = schedule.Entries.OrderBy(entry => db.Entry(entry).Property<int>("Position").CurrentValue)
                 .Select(entry => CopyOrderedEntry(db, entry)).ToList()
         };
@@ -45,6 +46,11 @@ public sealed class ScheduleStorage : IScheduleStorage
         await using var db = _database.CreateContext();
         await using var transaction = await db.Database.BeginTransactionAsync();
         var previous = await db.Set<Schedule>().SingleOrDefaultAsync(item => item.Status == ScheduleLifecycle.Draft);
+        if (previous?.InstallationPending == true)
+        {
+            throw new InvalidOperationException("Сначала согласуйте результат установки черновика с устройством.");
+        }
+
         long scheduleId;
         if (draft.Id == 0)
         {
@@ -137,17 +143,114 @@ public sealed class ScheduleStorage : IScheduleStorage
             .ToList()
     };
 
-    public Task ActivateScheduleAsync(long id, DateTime replacedAt) =>
-        throw new NotImplementedException();
+    public async Task SetInstallationPendingAsync(long id, bool pending)
+    {
+        await using var db = _database.CreateContext();
+        var changed = await db.Set<Schedule>()
+            .Where(item => item.Id == id && item.Status == ScheduleLifecycle.Draft
+                && item.InstallationPending != pending)
+            .ExecuteUpdateAsync(setters => setters.SetProperty(item => item.InstallationPending, pending));
+        if (changed != 1)
+        {
+            throw new InvalidOperationException("Нельзя изменить состояние отправки этого черновика.");
+        }
+    }
 
-    public Task FinishScheduleAsync(long id) =>
-        throw new NotImplementedException();
+    public async Task ActivateScheduleAsync(long id, DateTime? replacedAt)
+    {
+        await using var db = _database.CreateContext();
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        var status = await db.Set<Schedule>().Where(item => item.Id == id)
+            .Select(item => (ScheduleLifecycle?)item.Status).SingleOrDefaultAsync();
+        if (status == ScheduleLifecycle.Active)
+        {
+            return;
+        }
 
-    public Task ConfirmLoadedAsync(long entryId) =>
-        throw new NotImplementedException();
+        if (status != ScheduleLifecycle.Draft)
+        {
+            throw new InvalidOperationException("Новое расписание отсутствует или уже закрыто.");
+        }
 
-    public Task<IReadOnlyList<long>> GetLoadingConfirmationsAsync(long id) =>
-        throw new NotImplementedException();
+        var oldId = await db.Set<Schedule>().Where(item => item.Status == ScheduleLifecycle.Active)
+            .Select(item => (long?)item.Id).SingleOrDefaultAsync();
+        if (oldId is { } active)
+        {
+            await CloseAsync(db, active, ScheduleLifecycle.Replaced, replacedAt);
+        }
+
+        await db.Set<Schedule>().Where(item => item.Id == id)
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(item => item.Status, ScheduleLifecycle.Active)
+                .SetProperty(item => item.InstallationPending, false));
+        await transaction.CommitAsync();
+    }
+
+    public async Task FinishScheduleAsync(long id, DateTime? closedAt)
+    {
+        await using var db = _database.CreateContext();
+        await using var transaction = await db.Database.BeginTransactionAsync();
+        var status = await db.Set<Schedule>().Where(item => item.Id == id)
+            .Select(item => (ScheduleLifecycle?)item.Status).SingleOrDefaultAsync();
+        if (status == ScheduleLifecycle.Finished)
+        {
+            return;
+        }
+
+        if (status != ScheduleLifecycle.Active)
+        {
+            throw new InvalidOperationException("Расписание не является действующим.");
+        }
+
+        await CloseAsync(db, id, ScheduleLifecycle.Finished, closedAt);
+        await transaction.CommitAsync();
+    }
+
+    private static async Task CloseAsync(
+        ClientDbContext db, long id, ScheduleLifecycle status, DateTime? closedAt)
+    {
+        await db.Set<Schedule>().Where(item => item.Id == id)
+            .ExecuteUpdateAsync(setters => setters
+                .SetProperty(item => item.Status, status)
+                .SetProperty(item => EF.Property<DateTime?>(item, "ClosedAt"), closedAt));
+
+        if (closedAt is not { } cutoff)
+        {
+            return;
+        }
+
+        await db.Set<ScheduleEntry>()
+            .Where(entry => entry.ScheduleId == id && entry.AppointmentTime > cutoff
+                && entry.ActualStatus == ActualIntakeStatus.Unknown
+                && !db.Set<DeviceEventEntity>().Any(item => item.ScheduleId == id
+                    && item.CellId == entry.CellId && item.EventType == "CELL_OPENED"
+                    && item.DeviceMode == "EXECUTION" && item.OccurredAt <= cutoff))
+            .ExecuteUpdateAsync(setters =>
+                setters.SetProperty(entry => entry.ActualStatus, ActualIntakeStatus.Cancelled));
+    }
+
+    public async Task ConfirmLoadedAsync(long entryId)
+    {
+        await using var db = _database.CreateContext();
+        var changed = await db.Set<ScheduleEntry>()
+            .Where(entry => entry.Id == entryId && db.Set<Schedule>().Any(schedule =>
+                schedule.Id == entry.ScheduleId && schedule.Status == ScheduleLifecycle.Active))
+            .ExecuteUpdateAsync(setters =>
+                setters.SetProperty(entry => EF.Property<bool>(entry, "LoadingConfirmed"), true));
+        if (changed == 0)
+        {
+            throw new InvalidOperationException("Можно подтвердить только порцию действующего расписания.");
+        }
+    }
+
+    public async Task<IReadOnlyList<long>> GetLoadingConfirmationsAsync(long id)
+    {
+        await using var db = _database.CreateContext();
+        return await db.Set<ScheduleEntry>()
+            .Where(entry => entry.ScheduleId == id && EF.Property<bool>(entry, "LoadingConfirmed"))
+            .OrderBy(entry => EF.Property<int>(entry, "Position"))
+            .Select(entry => entry.Id).ToListAsync();
+    }
 
     public Task<IReadOnlyList<ScheduleEntry>> ReadHistoryAsync(StatisticsFilter filter) =>
         throw new NotImplementedException();

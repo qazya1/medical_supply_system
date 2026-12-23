@@ -15,6 +15,7 @@ public sealed class ScheduleConfiguration : IEntityTypeConfiguration<Schedule>
         b.Property(x => x.Id).ValueGeneratedOnAdd();
         b.Property(x => x.Status).HasConversion<string>().IsRequired();
         b.Property<DateTime?>("ClosedAt");
+        b.Property(x => x.InstallationPending).HasDefaultValue(false);
 
         b.HasIndex(x => x.Status, "UX_Schedules_Active").IsUnique().HasFilter("Status = 'Active'");
         b.HasIndex(x => x.Status, "UX_Schedules_Draft").IsUnique().HasFilter("Status = 'Draft'");

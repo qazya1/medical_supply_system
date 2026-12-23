@@ -35,7 +35,7 @@ public sealed class MainViewModel : ViewModelBase
     public void ShowChangePassword() =>
         NavigateTo(new ChangePasswordViewModel(_auth, this, _cancellationToken));
 
-    public void ShowSchedule() => NavigateTo(new ScheduleViewModel(_schedule, _loading, _eventStorage, this));
+    public void ShowSchedule() => NavigateTo(new ScheduleViewModel(_schedule, _loading, _eventStorage, this, _cancellationToken));
 
     public void ShowScheduleEditor(Schedule draft, bool hasSavedDraft) =>
         NavigateTo(new ScheduleEditorViewModel(_schedule, this, draft, hasSavedDraft));
@@ -80,6 +80,11 @@ public sealed class MainViewModel : ViewModelBase
         if (CurrentViewModel is ScheduleViewModel schedule)
         {
             schedule.ApplyEvents(events);
+            schedule.UpdateDeviceLabel();
+        }
+        else if (CurrentViewModel is LoadingViewModel loading)
+        {
+            loading.RequestRefresh();
         }
     }
 
@@ -92,8 +97,8 @@ public sealed class MainViewModel : ViewModelBase
         }
     }
 
-    public void ShowLoading() =>
-        throw new NotImplementedException();
+    public void ShowLoading(Schedule schedule, string? message = null) =>
+        NavigateTo(new LoadingViewModel(_loading, this, schedule, _cancellationToken, message));
 
     public void ShowStatistics() =>
         throw new NotImplementedException();

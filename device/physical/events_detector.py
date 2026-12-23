@@ -17,8 +17,15 @@ class PhysicalEventsDetector:
             PhysicalEvent(PhysicalEventType.BUTTON_PRESSED)
         )
 
-    def detect_opening_unlocked_cell(self, cell_id: int) -> None:
-        raise NotImplementedError
+    def can_open_cell(self) -> bool:
+        return self.device.can_open_loading_cell()
 
-    def detect_closing_unlocked_cell(self, cell_id: int) -> None:
-        raise NotImplementedError
+    def detect_opening_unlocked_cell(self, cell_id: int) -> bool:
+        return self.device.receive_physical_event(
+            PhysicalEvent(PhysicalEventType.OPENED_UNLOCKED_CELL, cell_id)
+        )
+
+    def detect_closing_unlocked_cell(self, cell_id: int) -> bool:
+        return self.device.receive_physical_event(
+            PhysicalEvent(PhysicalEventType.CLOSED_UNLOCKED_CELL, cell_id)
+        )
