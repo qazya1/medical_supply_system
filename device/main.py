@@ -1,6 +1,7 @@
 """Composition root for the local device simulator."""
 
 import os
+from ipaddress import ip_address
 from signal import SIGTERM, signal
 from threading import RLock
 from types import FrameType
@@ -87,9 +88,16 @@ def register_physical_endpoints(
         abort(501)
 
     @app.post("/simulation/button")
-    def button() -> Never:
+    def button() -> Response:
+        # This control represents the physical button on the simulator host.
+        if (
+            request.remote_addr is None
+            or not ip_address(request.remote_addr).is_loopback
+            or "Origin" in request.headers
+        ):
+            abort(403)
         interface.push_button()
-        abort(501)
+        return Response(status=204)
 
     @app.post("/simulation/cells/<int:cell_id>/open")
     def open_cell(cell_id: int) -> Never:

@@ -30,11 +30,21 @@ public sealed class DeviceStorage : IDeviceStorage
         _unprotectToken = unprotectToken;
     }
 
-    public async Task SaveSessionAsync(Session session)
+    public async Task SaveSessionAsync(Session session, int? cellCount = null)
     {
+        if (cellCount is <= 0)
+        {
+            throw new ArgumentOutOfRangeException(nameof(cellCount));
+        }
+
         var protectedToken = _protectToken(session.Token);
         await using var context = _database.CreateContext();
         var settings = await GetOrAddSettingsAsync(context).ConfigureAwait(false);
+        if (cellCount is not null)
+        {
+            settings.CellCount = cellCount;
+        }
+
         var entity = settings.Session ??= new SessionEntity { SettingsId = SettingsId };
         entity.Login = session.Login;
         entity.ProtectedToken = protectedToken;

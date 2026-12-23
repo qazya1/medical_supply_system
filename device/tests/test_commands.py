@@ -91,16 +91,14 @@ def test_session_and_public_commands(app) -> None:
 
     # A recognized but unfinished command reaches its real executor.
     assert post_command(app, "GET_DEVICE_STATE").json["result"] == "ERROR"
-    assert (
-        post_command(
-            app, "LOGIN", {"login": "factory", "password": "test"}, None
-        ).json["result"]
-        == "ERROR"
+    login = post_command(
+        app, "LOGIN", {"login": "factory", "password": "test"}, None
     )
+    assert login.json["result"] == "INVALID_CREDENTIALS"
     data = {"temporaryToken": "temporary", "newPassword": "test-password"}
     assert (
         post_command(app, "CHANGE_PASSWORD", data, None).json["result"]
-        == "ERROR"
+        == "INVALID_TOKEN"
     )
 
     controller = app.extensions["device_controller"]
@@ -225,5 +223,7 @@ def test_registered_modes_match_protocol(app) -> None:
         CommandType.ACKNOWLEDGE_EVENTS: all_modes,
     }
     assert set(controller.command_executor_factories) == {
-        (command, mode) for command, modes in expected.items() for mode in modes
+        (command, mode)
+        for command, modes in expected.items()
+        for mode in modes
     }

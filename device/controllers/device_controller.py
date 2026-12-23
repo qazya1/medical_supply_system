@@ -36,6 +36,7 @@ from device.models.contracts import (
     DeviceState,
     DeviceStateInfo,
     PhysicalEvent,
+    PhysicalEventType,
     Schedule,
 )
 from device.physical.physical_device import PhysicalDevice
@@ -134,7 +135,11 @@ class DeviceController:
             return ClientAnswer(message.message_id, CommandAnswerCode.ERROR)
 
     def receive_physical_event(self, event: PhysicalEvent) -> None:
-        raise NotImplementedError
+        with self.state_lock:
+            if event.event == PhysicalEventType.BUTTON_PRESSED:
+                self.pushing_button_processing()
+                return
+            raise NotImplementedError
 
     def on_timer_tick(self) -> None:
         raise NotImplementedError
@@ -253,7 +258,12 @@ class DeviceController:
         }
 
     def pushing_button_processing(self) -> None:
-        raise NotImplementedError
+        executor = self.current_command
+        if (
+            isinstance(executor, ChangePasswordCommandExecutor)
+            and executor.is_awaiting_confirmation()
+        ):
+            executor.ack_hardware_accept()
 
     def _change_state(self, new_state: DeviceState) -> None:
         raise NotImplementedError

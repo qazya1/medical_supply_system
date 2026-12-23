@@ -19,7 +19,8 @@ class PhysicalDeviceInterface:
         self.state_lock = state_lock
 
     def push_button(self) -> None:
-        raise NotImplementedError
+        with self.state_lock:
+            self.detector.detect_pushing_button()
 
     def see_allow_led_state(self) -> bool:
         raise NotImplementedError

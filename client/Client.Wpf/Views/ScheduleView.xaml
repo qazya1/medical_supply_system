@@ -1,5 +1,9 @@
 <UserControl x:Class="Client.Wpf.Views.ScheduleView"
              xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <TextBlock Margin="24" Text="Сессия восстановлена. Расписание" />
+    <StackPanel Margin="24" HorizontalAlignment="Left">
+        <TextBlock Text="Расписание" FontSize="20" />
+        <Button Content="Выйти из сессии" Click="Logout" Margin="0,12,0,0" />
+        <TextBlock Text="{Binding LogoutError}" Foreground="DarkRed" Margin="0,8,0,0" />
+    </StackPanel>
 </UserControl>

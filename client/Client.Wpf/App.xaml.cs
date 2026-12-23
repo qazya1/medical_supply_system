@@ -49,7 +49,7 @@ public partial class App : Application
             var statistics = new StatisticsManager(scheduleStorage, eventStorage);
             _eventsReceiver = new EventsReceiver(api, eventStorage, auth, state, TimeSpan.FromSeconds(2));
 
-            var viewModel = new MainViewModel(auth, schedule, loading, statistics);
+            var viewModel = new MainViewModel(auth, schedule, loading, statistics, cancellationToken);
             await auth.RestoreSessionAsync();
             cancellationToken.ThrowIfCancellationRequested();
 

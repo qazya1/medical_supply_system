@@ -35,10 +35,10 @@ def test_empty_database_starts_in_idle(database_path: str) -> None:
 
         client = app.test_client()
         assert client.post("/api/command", json={}).status_code == 400
+        assert client.post("/simulation/button").status_code == 204
         for method, path in (
             ("GET", "/simulation"),
             ("GET", "/simulation/state"),
-            ("POST", "/simulation/button"),
             ("POST", "/simulation/cells/1/open"),
             ("POST", "/simulation/cells/1/close"),
         ):

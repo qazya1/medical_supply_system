@@ -18,6 +18,21 @@ public sealed class ScheduleViewModel : ViewModelBase
 
     public Schedule? Schedule { get; private set; }
 
+    public string? LogoutError { get; private set; }
+
+    public async Task LogoutAsync()
+    {
+        try
+        {
+            await _navigation.LogoutAsync();
+        }
+        catch (Exception)
+        {
+            LogoutError = "Не удалось удалить сохранённую сессию. Повторите выход.";
+            OnPropertyChanged(nameof(LogoutError));
+        }
+    }
+
     public ICommand OpenEditorCommand => throw new NotImplementedException();
 
     public ICommand InstallCommand => throw new NotImplementedException();

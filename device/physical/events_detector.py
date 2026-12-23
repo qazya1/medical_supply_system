@@ -2,6 +2,8 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING
 
+from device.models.contracts import PhysicalEvent, PhysicalEventType
+
 if TYPE_CHECKING:
     from device.controllers.device_controller import DeviceController
 
@@ -11,7 +13,9 @@ class PhysicalEventsDetector:
         self.device = device
 
     def detect_pushing_button(self) -> None:
-        raise NotImplementedError
+        self.device.receive_physical_event(
+            PhysicalEvent(PhysicalEventType.BUTTON_PRESSED)
+        )
 
     def detect_opening_unlocked_cell(self, cell_id: int) -> None:
         raise NotImplementedError
