@@ -1,1 +1,205 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="757.0" height="1190.0" viewBox="0 0 757.0 1190.0"><defs><marker id="arrow" viewBox="0 0 12 10" refX="11" refY="5.0" markerWidth="9.600000000000001" markerHeight="8.0" orient="auto-start-reverse"><path d="M0 0 L12 5 L0 10 Z" fill="#42596c" stroke="#42596c" stroke-width="1.1" /></marker><marker id="open" viewBox="0 0 12 10" refX="11" refY="5.0" markerWidth="9.600000000000001" markerHeight="8.0" orient="auto-start-reverse"><path d="M1 1 L11 5 L1 9" fill="none" stroke="#42596c" stroke-width="1.1" /></marker><marker id="triangle" viewBox="0 0 14 12" refX="13" refY="6.0" markerWidth="11.200000000000001" markerHeight="9.600000000000001" orient="auto-start-reverse"><path d="M1 1 L13 6 L1 11 Z" fill="white" stroke="#62518c" stroke-width="1.1" /></marker><marker id="diamond" viewBox="0 0 16 10" refX="15" refY="5.0" markerWidth="12.8" markerHeight="8.0" orient="auto-start-reverse"><path d="M1 5 L8 0 L15 5 L8 10 Z" fill="#376f66" stroke="#376f66" stroke-width="1.1" /></marker><marker id="diamondopen" viewBox="0 0 16 10" refX="15" refY="5.0" markerWidth="12.8" markerHeight="8.0" orient="auto-start-reverse"><path d="M1 5 L8 0 L15 5 L8 10 Z" fill="white" stroke="#376f66" stroke-width="1.1" /></marker></defs><rect width="757.0" height="1190.0" fill="white" /><g font-family="DejaVu Sans, Arial, sans-serif"><polyline points="30.00,83.00 727.00,83.00" fill="none" stroke="#bdcbd5" stroke-width="1" stroke-linejoin="round" /><polyline points="91.00,555.99 91.00,135.47 489.50,135.47" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" /><rect x="60.59912249999999" y="330.73" width="60.796875" height="17" fill="white" /><text x="90.99756" y="342.73" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445"><tspan x="90.99756" dy="0">«create»</tspan></text><polyline points="201.00,555.99 201.00,295.46 489.50,295.46" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" /><rect x="314.8515625" y="280.46" width="60.796875" height="17" fill="white" /><text x="345.25" y="292.46" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445"><tspan x="345.25" dy="0">«create»</tspan></text><polyline points="257.00,555.99 257.00,375.52 489.50,375.52" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" /><rect x="342.8515625" y="360.52" width="60.796875" height="17" fill="white" /><text x="373.25" y="372.52" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445"><tspan x="373.25" dy="0">«create»</tspan></text><polyline points="311.99,555.99 312.00,455.49 489.50,455.49" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" /><rect x="370.3515625" y="440.49" width="60.796875" height="17" fill="white" /><text x="400.75" y="452.49" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445"><tspan x="400.75" dy="0">«create»</tspan></text><polyline points="367.00,575.49 577.00,575.49 577.00,558.99" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" /><rect x="441.6015625" y="560.4920500000001" width="60.796875" height="17" fill="white" /><text x="472.0" y="572.4920500000001" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445"><tspan x="472.0" dy="0">«create»</tspan></text><polyline points="367.00,615.49 489.50,615.49" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" /><rect x="397.8515625" y="600.49" width="60.796875" height="17" fill="white" /><text x="428.25" y="612.49" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445"><tspan x="428.25" dy="0">«create»</tspan></text><polyline points="367.00,649.99 577.00,649.99 577.00,672.00" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" /><rect x="441.6015625" y="634.9908350000001" width="60.796875" height="17" fill="white" /><text x="472.0" y="646.9908350000001" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445"><tspan x="472.0" dy="0">«create»</tspan></text><polyline points="367.00,660.99 455.00,660.99 454.99,831.99" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" /><rect x="424.5988425" y="731.49" width="60.796875" height="17" fill="white" /><text x="454.99728" y="743.49" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445"><tspan x="454.99728" dy="0">«create»</tspan></text><polyline points="235.00,674.99 235.00,935.49 465.50,935.49" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" /><rect x="204.60162250000002" y="790.24" width="60.796875" height="17" fill="white" /><text x="235.00006000000002" y="802.24" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445"><tspan x="235.00006000000002" dy="0">«create»</tspan></text><polyline points="168.00,674.99 168.00,1015.49 455.00,1015.49" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" /><rect x="137.5995025" y="830.24" width="60.796875" height="17" fill="white" /><text x="167.99794" y="842.24" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445"><tspan x="167.99794" dy="0">«create»</tspan></text><polyline points="102.00,674.99 102.00,1095.49 453.50,1095.49" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" /><rect x="71.6003625" y="870.24" width="60.796875" height="17" fill="white" /><text x="101.9988" y="882.24" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445"><tspan x="101.9988" dy="0">«create»</tspan></text><polyline points="146.00,555.99 146.00,215.46 489.50,215.46" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" /><rect x="287.3515625" y="200.46" width="60.796875" height="17" fill="white" /><text x="317.75" y="212.46" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445"><tspan x="317.75" dy="0">«create»</tspan></text><text x="30.0" y="40.0" font-size="25" font-weight="bold" text-anchor="start" fill="#1f5779"><tspan x="30.0" dy="0">08 · Точка сборки и запуска</tspan></text><text x="30.0" y="68.0" font-size="14" font-weight="normal" text-anchor="start" fill="#536579"><tspan x="30.0" dy="0">main.py — модуль сборки. Фоновая отправка HTTP-событий отсутствует.</tspan></text><rect x="35.0" y="555.99" width="332.0" height="119.0" fill="white" stroke="#42596c" stroke-width="1.3" /><rect x="35.65" y="556.64" width="330.7" height="46.35" fill="#eaf3f2" /><text x="201.0" y="569.99" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="201.0" dy="0">«module»</tspan></text><text x="201.0" y="591.99" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="201.0" dy="0">main.py</tspan></text><line x1="35.0" y1="602.99" x2="367.0" y2="602.99" stroke="#d5dfe6" stroke-width="1" /><text x="43.0" y="620.99" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="43.0" dy="0">+ main()</tspan><tspan x="43.0" dy="20">+ registerClientEndpoints(app, connector)</tspan><tspan x="43.0" dy="20">+ registerPhysicalEndpoints(app, interface)</tspan></text><rect x="489.5" y="111.97" width="175.0" height="47.0" fill="white" stroke="#42596c" stroke-width="1.3" /><rect x="490.15" y="112.62" width="173.7" height="46.35" fill="#eaf2f8" /><text x="577.0" y="125.97" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="577.0" dy="0">«external»</tspan></text><text x="577.0" y="147.97" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="577.0" dy="0">RLock</tspan></text><rect x="489.5" y="191.96" width="175.0" height="47.0" fill="white" stroke="#42596c" stroke-width="1.3" /><rect x="490.15" y="192.61" width="173.7" height="46.35" fill="#eaf2f8" /><text x="577.0" y="205.96" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="577.0" dy="0">«external»</tspan></text><text x="577.0" y="227.96" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="577.0" dy="0">Flask</tspan></text><rect x="489.5" y="271.96" width="175.0" height="47.0" fill="white" stroke="#42596c" stroke-width="1.3" /><rect x="490.15" y="272.60999999999996" width="173.7" height="46.35" fill="#f1f3f5" /><text x="577.0" y="285.96" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="577.0" dy="0">«ссылка · 04»</tspan></text><text x="577.0" y="307.96" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="577.0" dy="0">MemoryDriver</tspan></text><rect x="489.5" y="352.02" width="175.0" height="47.0" fill="white" stroke="#42596c" stroke-width="1.3" /><rect x="490.15" y="352.66999999999996" width="173.7" height="46.35" fill="#f1f3f5" /><text x="577.0" y="366.02" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="577.0" dy="0">«ссылка · 03»</tspan></text><text x="577.0" y="388.02" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="577.0" dy="0">PhysicalDevice</tspan></text><rect x="489.5" y="431.99" width="175.0" height="47.0" fill="white" stroke="#42596c" stroke-width="1.3" /><rect x="490.15" y="432.64" width="173.7" height="46.35" fill="#f1f3f5" /><text x="577.0" y="445.99" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="577.0" dy="0">«ссылка · 04»</tspan></text><text x="577.0" y="467.99" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="577.0" dy="0">UsersManager</tspan></text><rect x="481.0" y="511.99" width="192.0" height="47.0" fill="white" stroke="#42596c" stroke-width="1.3" /><rect x="481.65" y="512.64" width="190.7" height="46.35" fill="#f1f3f5" /><text x="577.0" y="525.99" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="577.0" dy="0">«ссылка · 04»</tspan></text><text x="577.0" y="547.99" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="577.0" dy="0">ScheduleManager</tspan></text><rect x="489.5" y="591.99" width="175.0" height="47.0" fill="white" stroke="#42596c" stroke-width="1.3" /><rect x="490.15" y="592.64" width="173.7" height="46.35" fill="#f1f3f5" /><text x="577.0" y="605.99" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="577.0" dy="0">«ссылка · 07»</tspan></text><text x="577.0" y="627.99" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="577.0" dy="0">EventJournal</tspan></text><rect x="486.5" y="672.0" width="181.0" height="47.0" fill="white" stroke="#42596c" stroke-width="1.3" /><rect x="487.15" y="672.65" width="179.7" height="46.35" fill="#f1f3f5" /><text x="577.0" y="686.0" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="577.0" dy="0">«ссылка · 02»</tspan></text><text x="577.0" y="708.0" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="577.0" dy="0">DeviceController</tspan></text><rect x="433.0" y="831.99" width="288.0" height="47.0" fill="white" stroke="#42596c" stroke-width="1.3" /><rect x="433.65" y="832.64" width="286.7" height="46.35" fill="#f1f3f5" /><text x="577.0" y="845.99" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="577.0" dy="0">«ссылка · 01»</tspan></text><text x="577.0" y="867.99" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="577.0" dy="0">CommandMessageProcessor</tspan></text><rect x="465.5" y="911.99" width="223.0" height="47.0" fill="white" stroke="#42596c" stroke-width="1.3" /><rect x="466.15" y="912.64" width="221.7" height="46.35" fill="#f1f3f5" /><text x="577.0" y="925.99" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="577.0" dy="0">«ссылка · 01»</tspan></text><text x="577.0" y="947.99" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="577.0" dy="0">HTTPClientConnector</tspan></text><rect x="455.0" y="991.99" width="244.0" height="47.0" fill="white" stroke="#42596c" stroke-width="1.3" /><rect x="455.65" y="992.64" width="242.7" height="46.35" fill="#f1f3f5" /><text x="577.0" y="1005.99" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="577.0" dy="0">«ссылка · 03»</tspan></text><text x="577.0" y="1027.99" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="577.0" dy="0">PhysicalEventsDetector</tspan></text><rect x="453.5" y="1071.99" width="247.0" height="47.0" fill="white" stroke="#42596c" stroke-width="1.3" /><rect x="454.15" y="1072.64" width="245.7" height="46.35" fill="#f1f3f5" /><text x="577.0" y="1085.99" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="577.0" dy="0">«ссылка · 03»</tspan></text><text x="577.0" y="1107.99" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="577.0" dy="0">PhysicalDeviceInterface</tspan></text><text x="30.0" y="1165.0" font-size="12" font-weight="normal" text-anchor="start" fill="#536579"><tspan x="30.0" dy="0">Легенда: сплошная — ассоциация; пунктир — зависимость; треугольник — наследование; чёрный ромб —</tspan><tspan x="30.0" dy="15.0">композиция; пустой — агрегация.</tspan></text></g></svg>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="817" height="1248" viewBox="0 0 817 1248">
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 10" refX="11" refY="5.0" markerWidth="9.600000000000001" markerHeight="8.0" orient="auto-start-reverse">
+      <path d="M0 0 L12 5 L0 10 Z" fill="#42596c" stroke="#42596c" stroke-width="1.1" />
+    </marker>
+    <marker id="open" viewBox="0 0 12 10" refX="11" refY="5.0" markerWidth="9.600000000000001" markerHeight="8.0" orient="auto-start-reverse">
+      <path d="M1 1 L11 5 L1 9" fill="none" stroke="#42596c" stroke-width="1.1" />
+    </marker>
+    <marker id="triangle" viewBox="0 0 14 12" refX="13" refY="6.0" markerWidth="11.200000000000001" markerHeight="9.600000000000001" orient="auto-start-reverse">
+      <path d="M1 1 L13 6 L1 11 Z" fill="white" stroke="#62518c" stroke-width="1.1" />
+    </marker>
+    <marker id="diamond" viewBox="0 0 16 10" refX="15" refY="5.0" markerWidth="12.8" markerHeight="8.0" orient="auto-start-reverse">
+      <path d="M1 5 L8 0 L15 5 L8 10 Z" fill="#376f66" stroke="#376f66" stroke-width="1.1" />
+    </marker>
+    <marker id="diamondopen" viewBox="0 0 16 10" refX="15" refY="5.0" markerWidth="12.8" markerHeight="8.0" orient="auto-start-reverse">
+      <path d="M1 5 L8 0 L15 5 L8 10 Z" fill="white" stroke="#376f66" stroke-width="1.1" />
+    </marker>
+  </defs>
+  <rect width="817" height="1248" fill="white" />
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <polyline points="30,83 787,83" fill="none" stroke="#bdcbd5" stroke-width="1" stroke-linejoin="round" />
+    <polyline points="91,555.99 91,135.47 549.5,135.47" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" />
+    <rect x="60.599" y="330.73" width="60.797" height="17" fill="white" />
+    <text x="90.998" y="342.73" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445">
+      <tspan x="90.998" dy="0">«create»</tspan>
+    </text>
+    <polyline points="201,555.99 201,295.46 549.5,295.46" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" />
+    <rect x="314.852" y="280.46" width="120.797" height="17" fill="white" />
+    <text x="345.25" y="292.46" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445">
+      <tspan x="345.25" dy="0">«create»</tspan>
+    </text>
+    <polyline points="257,555.99 257,375.52 549.5,375.52" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" />
+    <rect x="342.852" y="360.52" width="120.797" height="17" fill="white" />
+    <text x="433.25" y="372.52" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445">
+      <tspan x="433.25" dy="0">«create»</tspan>
+    </text>
+    <polyline points="311.99,555.99 312,455.49 549.5,455.49" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" />
+    <rect x="430.352" y="440.49" width="60.797" height="17" fill="white" />
+    <text x="460.75" y="452.49" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445">
+      <tspan x="460.75" dy="0">«create»</tspan>
+    </text>
+    <polyline points="427,575.49 637,575.49 637,558.99" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" />
+    <rect x="501.602" y="560.492" width="60.797" height="17" fill="white" />
+    <text x="532" y="572.492" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445">
+      <tspan x="532" dy="0">«create»</tspan>
+    </text>
+    <polyline points="427,615.49 549.5,615.49" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" />
+    <rect x="457.852" y="600.49" width="60.797" height="17" fill="white" />
+    <text x="488.25" y="612.49" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445">
+      <tspan x="488.25" dy="0">«create»</tspan>
+    </text>
+    <polyline points="427,649.99 637,649.99 637,730" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" />
+    <rect x="501.602" y="634.991" width="60.797" height="17" fill="white" />
+    <text x="532" y="646.991" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445">
+      <tspan x="532" dy="0">«create»</tspan>
+    </text>
+    <polyline points="427,660.99 515,660.99 514.99,889.99" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" />
+    <rect x="484.599" y="789.49" width="60.797" height="17" fill="white" />
+    <text x="514.997" y="801.49" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445">
+      <tspan x="514.997" dy="0">«create»</tspan>
+    </text>
+    <polyline points="235,732.99 235,993.49 525.5,993.49" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" />
+    <rect x="204.602" y="848.24" width="60.797" height="17" fill="white" />
+    <text x="235" y="860.24" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445">
+      <tspan x="235" dy="0">«create»</tspan>
+    </text>
+    <polyline points="168,732.99 168,1073.49 515,1073.49" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" />
+    <rect x="137.6" y="888.24" width="60.797" height="17" fill="white" />
+    <text x="167.998" y="900.24" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445">
+      <tspan x="167.998" dy="0">«create»</tspan>
+    </text>
+    <polyline points="102,732.99 102,1153.49 513.5,1153.49" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" />
+    <rect x="71.6" y="928.24" width="60.797" height="17" fill="white" />
+    <text x="101.999" y="940.24" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445">
+      <tspan x="101.999" dy="0">«create»</tspan>
+    </text>
+    <polyline points="146,555.99 146,215.46 549.5,215.46" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="6 5" marker-end="url(#open)" />
+    <rect x="287.352" y="200.46" width="60.797" height="17" fill="white" />
+    <text x="317.75" y="212.46" font-size="12" font-weight="normal" text-anchor="middle" fill="#243445">
+      <tspan x="317.75" dy="0">«create»</tspan>
+    </text>
+    <text x="30" y="40" font-size="25" font-weight="bold" text-anchor="start" fill="#1f5779">
+      <tspan x="30" dy="0">08 · Точка сборки и запуска</tspan>
+    </text>
+    <text x="30" y="68" font-size="14" font-weight="normal" text-anchor="start" fill="#536579">
+      <tspan x="30" dy="0">create_app собирает Flask. main включает таймер и вызывает shutdown при выходе.</tspan>
+    </text>
+    <rect x="35" y="555.99" width="392" height="177" fill="white" stroke="#42596c" stroke-width="1.3" />
+    <rect x="35.65" y="556.64" width="390.7" height="46.35" fill="#eaf3f2" />
+    <text x="201" y="569.99" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="201" dy="0">«module»</tspan>
+    </text>
+    <text x="231" y="591.99" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="231" dy="0">main.py</tspan>
+    </text>
+    <line x1="35" y1="602.99" x2="427" y2="602.99" stroke="#d5dfe6" stroke-width="1" />
+    <text x="45" y="621.99" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ create_app(database_path, cell_count=7,</text>
+    <text x="53" y="641.99" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">factory_login=None, factory_password=None,</text>
+    <text x="53" y="661.99" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">*, start_timer=False) -&gt; Flask</text>
+    <text x="45" y="681.99" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ main()</text>
+    <text x="45" y="701.99" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ register_client_endpoints(app, connector)</text>
+    <text x="45" y="721.99" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ register_physical_endpoints(app, interface)</text>
+    <rect x="549.5" y="111.97" width="175" height="47" fill="white" stroke="#42596c" stroke-width="1.3" />
+    <rect x="550.15" y="112.62" width="173.7" height="46.35" fill="#eaf2f8" />
+    <text x="637" y="125.97" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="637" dy="0">«external»</tspan>
+    </text>
+    <text x="637" y="147.97" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="637" dy="0">RLock</tspan>
+    </text>
+    <rect x="549.5" y="191.96" width="175" height="47" fill="white" stroke="#42596c" stroke-width="1.3" />
+    <rect x="550.15" y="192.61" width="173.7" height="46.35" fill="#eaf2f8" />
+    <text x="637" y="205.96" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="637" dy="0">«external»</tspan>
+    </text>
+    <text x="637" y="227.96" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="637" dy="0">Flask</tspan>
+    </text>
+    <rect x="549.5" y="271.96" width="175" height="47" fill="white" stroke="#42596c" stroke-width="1.3" />
+    <rect x="550.15" y="272.61" width="173.7" height="46.35" fill="#f1f3f5" />
+    <text x="637" y="285.96" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="637" dy="0">«ссылка · 04»</tspan>
+    </text>
+    <text x="637" y="307.96" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="637" dy="0">MemoryDriver</tspan>
+    </text>
+    <rect x="549.5" y="352.02" width="175" height="47" fill="white" stroke="#42596c" stroke-width="1.3" />
+    <rect x="550.15" y="352.67" width="173.7" height="46.35" fill="#f1f3f5" />
+    <text x="637" y="366.02" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="637" dy="0">«ссылка · 03»</tspan>
+    </text>
+    <text x="637" y="388.02" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="637" dy="0">PhysicalDevice</tspan>
+    </text>
+    <rect x="549.5" y="431.99" width="175" height="47" fill="white" stroke="#42596c" stroke-width="1.3" />
+    <rect x="550.15" y="432.64" width="173.7" height="46.35" fill="#f1f3f5" />
+    <text x="637" y="445.99" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="637" dy="0">«ссылка · 04»</tspan>
+    </text>
+    <text x="637" y="467.99" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="637" dy="0">UsersManager</tspan>
+    </text>
+    <rect x="541" y="511.99" width="192" height="47" fill="white" stroke="#42596c" stroke-width="1.3" />
+    <rect x="541.65" y="512.64" width="190.7" height="46.35" fill="#f1f3f5" />
+    <text x="637" y="525.99" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="637" dy="0">«ссылка · 04»</tspan>
+    </text>
+    <text x="637" y="547.99" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="637" dy="0">ScheduleManager</tspan>
+    </text>
+    <rect x="549.5" y="591.99" width="175" height="47" fill="white" stroke="#42596c" stroke-width="1.3" />
+    <rect x="550.15" y="592.64" width="173.7" height="46.35" fill="#f1f3f5" />
+    <text x="637" y="605.99" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="637" dy="0">«ссылка · 07»</tspan>
+    </text>
+    <text x="637" y="627.99" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="637" dy="0">EventJournal</tspan>
+    </text>
+    <rect x="546.5" y="730" width="181" height="47" fill="white" stroke="#42596c" stroke-width="1.3" />
+    <rect x="547.15" y="730.65" width="179.7" height="46.35" fill="#f1f3f5" />
+    <text x="637" y="744" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="637" dy="0">«ссылка · 02»</tspan>
+    </text>
+    <text x="637" y="766" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="637" dy="0">DeviceController</tspan>
+    </text>
+    <rect x="493" y="889.99" width="288" height="47" fill="white" stroke="#42596c" stroke-width="1.3" />
+    <rect x="493.65" y="890.64" width="286.7" height="46.35" fill="#f1f3f5" />
+    <text x="637" y="903.99" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="637" dy="0">«ссылка · 01»</tspan>
+    </text>
+    <text x="637" y="925.99" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="637" dy="0">CommandMessageProcessor</tspan>
+    </text>
+    <rect x="525.5" y="969.99" width="223" height="47" fill="white" stroke="#42596c" stroke-width="1.3" />
+    <rect x="526.15" y="970.64" width="221.7" height="46.35" fill="#f1f3f5" />
+    <text x="637" y="983.99" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="637" dy="0">«ссылка · 01»</tspan>
+    </text>
+    <text x="637" y="1005.99" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="637" dy="0">HTTPClientConnector</tspan>
+    </text>
+    <rect x="515" y="1049.99" width="244" height="47" fill="white" stroke="#42596c" stroke-width="1.3" />
+    <rect x="515.65" y="1050.64" width="242.7" height="46.35" fill="#f1f3f5" />
+    <text x="637" y="1063.99" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="637" dy="0">«ссылка · 03»</tspan>
+    </text>
+    <text x="637" y="1085.99" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="637" dy="0">PhysicalEventsDetector</tspan>
+    </text>
+    <rect x="513.5" y="1129.99" width="247" height="47" fill="white" stroke="#42596c" stroke-width="1.3" />
+    <rect x="514.15" y="1130.64" width="245.7" height="46.35" fill="#f1f3f5" />
+    <text x="637" y="1143.99" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="637" dy="0">«ссылка · 03»</tspan>
+    </text>
+    <text x="637" y="1165.99" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="637" dy="0">PhysicalDeviceInterface</tspan>
+    </text>
+    <text x="30" y="1223" font-size="12" font-weight="normal" text-anchor="start" fill="#536579">
+      <tspan x="30" dy="0">Легенда: сплошная — ассоциация; пунктир — зависимость; треугольник — наследование; чёрный ромб —</tspan>
+      <tspan x="30" dy="15.0">композиция; пустой — агрегация.</tspan>
+    </text>
+  </g>
+</svg>

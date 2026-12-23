@@ -1,1 +1,232 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1804" height="1565" viewBox="0 0 1804 1565"><defs><marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L7 4 L0 8" fill="none" stroke="#526779" stroke-width="1.2" /></marker></defs><rect x="0" y="0" width="1804" height="1565" fill="#ffffff" stroke="none" rx="0" stroke-width="0" /><text x="32" y="38" fill="#243447" font-family="DejaVu Sans" font-size="24" text-anchor="start" font-weight="bold">Инициализация клиентского приложения</text><text x="32" y="65" fill="#53677a" font-family="DejaVu Sans" font-size="14" text-anchor="start" font-weight="normal">Composition Root · WPF — заменяемый модуль UI · одна SQLite-база</text><line x1="170" y1="139" x2="170" y2="1475" stroke="#a5b4c1" stroke-width="1.0" stroke-dasharray="5 4" /><rect x="62" y="91" width="216" height="48" fill="#edf3f7" stroke="#526779" rx="4" stroke-width="1.2" /><text x="170" y="116" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="middle" font-weight="bold">App</text><rect x="62" y="1475" width="216" height="48" fill="#edf3f7" stroke="#526779" rx="4" stroke-width="1.2" /><text x="170" y="1500" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="middle" font-weight="bold">App</text><line x1="414" y1="139" x2="414" y2="1475" stroke="#a5b4c1" stroke-width="1.0" stroke-dasharray="5 4" /><rect x="306" y="91" width="216" height="48" fill="#edf3f7" stroke="#526779" rx="4" stroke-width="1.2" /><text x="414" y="116" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="middle" font-weight="bold">LocalDatabase</text><rect x="306" y="1475" width="216" height="48" fill="#edf3f7" stroke="#526779" rx="4" stroke-width="1.2" /><text x="414" y="1500" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="middle" font-weight="bold">LocalDatabase</text><line x1="658" y1="139" x2="658" y2="1475" stroke="#a5b4c1" stroke-width="1.0" stroke-dasharray="5 4" /><rect x="550" y="91" width="216" height="48" fill="#edf3f7" stroke="#526779" rx="4" stroke-width="1.2" /><text x="658" y="116" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="middle" font-weight="bold">Хранилища</text><rect x="550" y="1475" width="216" height="48" fill="#edf3f7" stroke="#526779" rx="4" stroke-width="1.2" /><text x="658" y="1500" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="middle" font-weight="bold">Хранилища</text><line x1="902" y1="139" x2="902" y2="1475" stroke="#a5b4c1" stroke-width="1.0" stroke-dasharray="5 4" /><rect x="794" y="91" width="216" height="48" fill="#edf3f7" stroke="#526779" rx="4" stroke-width="1.2" /><text x="902" y="116" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="middle" font-weight="bold">SessionContext / API</text><rect x="794" y="1475" width="216" height="48" fill="#edf3f7" stroke="#526779" rx="4" stroke-width="1.2" /><text x="902" y="1500" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="middle" font-weight="bold">SessionContext / API</text><line x1="1146" y1="139" x2="1146" y2="1475" stroke="#a5b4c1" stroke-width="1.0" stroke-dasharray="5 4" /><rect x="1038" y="91" width="216" height="48" fill="#edf3f7" stroke="#526779" rx="4" stroke-width="1.2" /><text x="1146" y="116" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="middle" font-weight="bold">Менеджеры Core</text><rect x="1038" y="1475" width="216" height="48" fill="#edf3f7" stroke="#526779" rx="4" stroke-width="1.2" /><text x="1146" y="1500" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="middle" font-weight="bold">Менеджеры Core</text><line x1="1390" y1="139" x2="1390" y2="1475" stroke="#a5b4c1" stroke-width="1.0" stroke-dasharray="5 4" /><rect x="1282" y="91" width="216" height="48" fill="#edf3f7" stroke="#526779" rx="4" stroke-width="1.2" /><text x="1390" y="116" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="middle" font-weight="bold">MainViewModel / Window</text><rect x="1282" y="1475" width="216" height="48" fill="#edf3f7" stroke="#526779" rx="4" stroke-width="1.2" /><text x="1390" y="1500" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="middle" font-weight="bold">MainViewModel / Window</text><line x1="1634" y1="139" x2="1634" y2="1475" stroke="#a5b4c1" stroke-width="1.0" stroke-dasharray="5 4" /><rect x="1526" y="91" width="216" height="48" fill="#edf3f7" stroke="#526779" rx="4" stroke-width="1.2" /><text x="1634" y="116" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="middle" font-weight="bold">EventsReceiver</text><rect x="1526" y="1475" width="216" height="48" fill="#edf3f7" stroke="#526779" rx="4" stroke-width="1.2" /><text x="1634" y="1500" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="middle" font-weight="bold">EventsReceiver</text><rect x="42" y="746" width="1720" height="364" fill="none" stroke="#526779" rx="0" stroke-width="1.8" /><rect x="42" y="1163" width="1720" height="128" fill="none" stroke="#526779" rx="0" stroke-width="1.8" /><rect x="32" y="166" width="1740" height="28" fill="#edf3f7" stroke="none" rx="3" stroke-width="0" /><text x="45" y="185" fill="#243447" font-family="DejaVu Sans" font-size="15" text-anchor="start" font-weight="bold">1. Сборка приложения</text><text x="180" y="221" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="start" font-weight="normal">OnStartup() / BuildServices()</text><line x1="170" y1="231" x2="208" y2="231" stroke="#526779" stroke-width="1.4" /><line x1="208" y1="231" x2="208" y2="244" stroke="#526779" stroke-width="1.4" /><line x1="208" y1="244" x2="170" y2="244" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="292.0" y="275" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">«create»</text><text x="292.0" y="292" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">LocalDatabase(databasePath)</text><line x1="170" y1="302" x2="414" y2="302" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="292.0" y="333" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">InitializeAsync()</text><line x1="170" y1="343" x2="414" y2="343" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="292.0" y="374" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">Готово</text><line x1="414" y1="384" x2="170" y2="384" stroke="#526779" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arr)" /><text x="414.0" y="415" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">«create» DeviceStorage, ScheduleStorage, TemplateStorage,</text><text x="414.0" y="432" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">EventStorage(database)</text><line x1="170" y1="442" x2="658" y2="442" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="536.0" y="473" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">«create» SessionContext; HttpApiDeviceClient(session)</text><line x1="170" y1="483" x2="902" y2="483" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="658.0" y="514" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">«create» AuthenticationManager, ScheduleManager, LoadingManager, DeviceStateManager, StatisticsManager</text><line x1="170" y1="524" x2="1146" y2="524" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="902.0" y="555" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">«create» EventsReceiver(api, eventStorage, auth, deviceState)</text><line x1="170" y1="565" x2="1634" y2="565" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="780.0" y="596" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">«create» MainViewModel; MainWindow(DataContext)</text><line x1="170" y1="606" x2="1390" y2="606" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="658.0" y="637" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">AuthenticationManager.RestoreSessionAsync()</text><line x1="170" y1="647" x2="1146" y2="647" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="902.0" y="678" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">IDeviceStorage.GetSessionAsync()</text><line x1="1146" y1="688" x2="658" y2="688" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="902.0" y="719" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">Session / null</text><line x1="658" y1="729" x2="1146" y2="729" stroke="#526779" stroke-width="1.4" stroke-dasharray="5 4" marker-end="url(#arr)" /><rect x="42" y="746" width="60" height="24" fill="#edf3f7" stroke="#526779" rx="0" stroke-width="1.3" /><text x="50" y="762" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="start" font-weight="bold">alt</text><text x="112" y="763" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="start" font-weight="bold">[Сессия отсутствует или истекла]</text><text x="1024.0" y="797" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">Clear()</text><line x1="1146" y1="807" x2="902" y2="807" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="902.0" y="838" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">ClearSessionAsync()</text><line x1="1146" y1="848" x2="658" y2="848" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="780.0" y="879" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">ShowLogin()</text><line x1="170" y1="889" x2="1390" y2="889" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><line x1="42" y1="906" x2="1762" y2="906" stroke="#526779" stroke-width="1.4" stroke-dasharray="5 4" /><text x="54" y="924" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="start" font-weight="bold">[Сохранённая сессия не истекла]</text><text x="1024.0" y="951" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">Set(session)</text><line x1="1146" y1="961" x2="902" y2="961" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="780.0" y="992" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">ShowSchedule()</text><line x1="170" y1="1002" x2="1390" y2="1002" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="902.0" y="1033" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">StartPolling(): RunAsync(ct)</text><line x1="170" y1="1043" x2="1634" y2="1043" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><rect x="77" y="1060" width="1650" height="34" fill="#fff9e8" stroke="#d7c693" rx="5" stroke-width="1" /><text x="89" y="1078" fill="#53677a" font-family="DejaVu Sans" font-size="13" text-anchor="start" font-weight="normal">Сетевую действительность сессии проверяет устройство при запросе. При отсутствии сети локальные функции остаются доступны. При INVALID_TOKEN — аннулировать сессию, остановить опрос и показать вход.</text><rect x="32" y="1122" width="1740" height="28" fill="#edf3f7" stroke="none" rx="3" stroke-width="0" /><text x="45" y="1141" fill="#243447" font-family="DejaVu Sans" font-size="15" text-anchor="start" font-weight="bold">2. Жизненный цикл сессии и завершение</text><rect x="42" y="1163" width="60" height="24" fill="#edf3f7" stroke="#526779" rx="0" stroke-width="1.3" /><text x="50" y="1179" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="start" font-weight="bold">opt</text><text x="112" y="1180" fill="#243447" font-family="DejaVu Sans" font-size="13" text-anchor="start" font-weight="bold">[Успешная авторизация UC-01]</text><text x="902.0" y="1214" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">StartPolling(): RunAsync(ct)</text><line x1="170" y1="1224" x2="1634" y2="1224" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><rect x="77" y="1241" width="1650" height="34" fill="#fff9e8" stroke="#d7c693" rx="5" stroke-width="1" /><text x="89" y="1259" fill="#53677a" font-family="DejaVu Sans" font-size="13" text-anchor="start" font-weight="normal">Не запускать второй цикл. При выходе / аннулировании сессии остановить прежний цикл; не ожидать завершения текущего polling из самого polling-потока.</text><text x="902.0" y="1317" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">StopPollingAsync(): отмена ct и ожидание задачи</text><line x1="170" y1="1327" x2="1634" y2="1327" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="536.0" y="1358" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="middle" font-weight="normal">Освобождение сетевых ресурсов</text><line x1="170" y1="1368" x2="902" y2="1368" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="180" y="1399" fill="#243447" font-family="DejaVu Sans" font-size="14" text-anchor="start" font-weight="normal">OnExit()</text><line x1="170" y1="1409" x2="208" y2="1409" stroke="#526779" stroke-width="1.4" /><line x1="208" y1="1409" x2="208" y2="1422" stroke="#526779" stroke-width="1.4" /><line x1="208" y1="1422" x2="170" y2="1422" stroke="#526779" stroke-width="1.4" marker-end="url(#arr)" /><text x="32" y="1554" fill="#53677a" font-family="DejaVu Sans" font-size="12" text-anchor="start" font-weight="normal">MedicationSystem  •  сплошная стрелка — вызов; пунктир — результат; ref — ссылка на другую последовательность.</text></svg>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1976 3072" width="1976" height="3072">
+  <defs>
+    <marker id="call" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8 Z" fill="#526779" stroke="#526779" stroke-width="1.1" />
+    </marker>
+    <marker id="return" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto">
+      <path d="M0 0 L8 4 L0 8" fill="none" stroke="#526779" stroke-width="1.1" />
+    </marker>
+  </defs>
+  <rect fill="#ffffff" width="1976" height="3072" />
+  <text x="32" y="38" font-size="24" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">Инициализация клиентского приложения</text>
+  <text x="32" y="65" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#53677a">Состав приложения · миграции SQLite · восстановление сессии и управление polling</text>
+  <g>
+    <rect x="24" y="398" width="1928" height="1347" fill="none" stroke="#526779" stroke-width="1.2" />
+    <rect x="38" y="933" width="1900" height="586" fill="none" stroke="#526779" stroke-width="1.2" />
+    <rect x="24" y="1804" width="1928" height="519" fill="none" stroke="#526779" stroke-width="1.2" />
+    <rect x="38" y="1919" width="1900" height="390" fill="none" stroke="#526779" stroke-width="1.2" />
+    <rect x="52" y="2021" width="1872" height="112" fill="none" stroke="#526779" stroke-width="1.2" />
+    <rect x="52" y="2147" width="1872" height="67" fill="none" stroke="#526779" stroke-width="1.2" />
+    <rect x="24" y="2337" width="1928" height="564" fill="none" stroke="#526779" stroke-width="1.2" />
+    <rect x="38" y="2673" width="1900" height="214" fill="none" stroke="#526779" stroke-width="1.2" />
+  </g>
+  <g>
+    <line x1="148" y1="139" x2="148" y2="2980" stroke="#a5b4c1" stroke-dasharray="5 4" />
+    <rect x="42" y="91" width="212" height="48" rx="4" fill="#edf3f7" stroke="#526779" />
+    <text x="148" y="118" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">App</text>
+    <rect x="42" y="2980" width="212" height="48" rx="4" fill="#edf3f7" stroke="#526779" />
+    <text x="148" y="3007" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">App</text>
+    <line x1="388" y1="332" x2="388" y2="2980" stroke="#a5b4c1" stroke-dasharray="5 4" />
+    <rect x="282" y="284" width="212" height="48" rx="4" fill="#edf3f7" stroke="#526779" />
+    <text x="388" y="311" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">LocalDatabase / EF Core</text>
+    <rect x="282" y="2980" width="212" height="48" rx="4" fill="#edf3f7" stroke="#526779" />
+    <text x="388" y="3007" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">LocalDatabase / EF Core</text>
+    <line x1="628" y1="572" x2="628" y2="2980" stroke="#a5b4c1" stroke-dasharray="5 4" />
+    <rect x="522" y="524" width="212" height="48" rx="4" fill="#edf3f7" stroke="#526779" />
+    <text x="628" y="551" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">DeviceStorage</text>
+    <rect x="522" y="2980" width="212" height="48" rx="4" fill="#edf3f7" stroke="#526779" />
+    <text x="628" y="3007" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">DeviceStorage</text>
+    <line x1="868" y1="688" x2="868" y2="2980" stroke="#a5b4c1" stroke-dasharray="5 4" />
+    <rect x="762" y="640" width="212" height="48" rx="4" fill="#edf3f7" stroke="#526779" />
+    <text x="868" y="667" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">AuthenticationManager</text>
+    <rect x="762" y="2980" width="212" height="48" rx="4" fill="#edf3f7" stroke="#526779" />
+    <text x="868" y="3007" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">AuthenticationManager</text>
+    <line x1="1108" y1="630" x2="1108" y2="2980" stroke="#a5b4c1" stroke-dasharray="5 4" />
+    <rect x="1002" y="582" width="212" height="48" rx="4" fill="#edf3f7" stroke="#526779" />
+    <text x="1108" y="609" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">SessionContext</text>
+    <rect x="1002" y="2980" width="212" height="48" rx="4" fill="#edf3f7" stroke="#526779" />
+    <text x="1108" y="3007" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">SessionContext</text>
+    <line x1="1348" y1="849" x2="1348" y2="2980" stroke="#a5b4c1" stroke-dasharray="5 4" />
+    <rect x="1242" y="801" width="212" height="48" rx="4" fill="#edf3f7" stroke="#526779" />
+    <text x="1348" y="828" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">MainViewModel</text>
+    <rect x="1242" y="2980" width="212" height="48" rx="4" fill="#edf3f7" stroke="#526779" />
+    <text x="1348" y="3007" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">MainViewModel</text>
+    <line x1="1588" y1="1577" x2="1588" y2="2980" stroke="#a5b4c1" stroke-dasharray="5 4" />
+    <rect x="1482" y="1529" width="212" height="48" rx="4" fill="#edf3f7" stroke="#526779" />
+    <text x="1588" y="1556" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">MainWindow</text>
+    <rect x="1482" y="2980" width="212" height="48" rx="4" fill="#edf3f7" stroke="#526779" />
+    <text x="1588" y="3007" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">MainWindow</text>
+    <line x1="1828" y1="746" x2="1828" y2="2980" stroke="#a5b4c1" stroke-dasharray="5 4" />
+    <rect x="1722" y="698" width="212" height="48" rx="4" fill="#edf3f7" stroke="#526779" />
+    <text x="1828" y="725" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">EventsReceiver</text>
+    <rect x="1722" y="2980" width="212" height="48" rx="4" fill="#edf3f7" stroke="#526779" />
+    <text x="1828" y="3007" font-size="13" font-weight="bold" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">EventsReceiver</text>
+  </g>
+  <g>
+    <rect x="863" y="883" width="10" height="621" fill="#e8f4f2" stroke="#526779" stroke-width="1" />
+  </g>
+  <g>
+    <rect x="40" y="160" width="1896" height="32" fill="#eef3f8" stroke="#ccd8e2" rx="3" />
+    <text x="51" y="180" font-size="15" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">Запуск WPF</text>
+    <text x="161" y="220" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243447">OnStartup(e)</text>
+    <polyline stroke="#526779" stroke-width="1.2" marker-end="url(#call)" points="148,225 186,225 186,239 148,239" fill="none" />
+    <text x="215" y="269" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">«create»</text>
+    <text x="215" y="286" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">LocalDatabase(</text>
+    <text x="215" y="303" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">databasePath)</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" stroke-dasharray="6 4" x1="148" x2="282" y1="308" y2="308" />
+    <text x="268" y="361" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">InitializeAsync() →</text>
+    <text x="268" y="378" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">Database.MigrateAsync()</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="148" x2="388" y1="383" y2="383" />
+    <rect x="24" y="398" width="58" height="23" fill="#edf3f7" stroke="#526779" stroke-width="1" />
+    <text x="32" y="414" font-size="12" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">alt</text>
+    <rect x="89" y="402" width="318.781" height="16" fill="#ffffff" />
+    <text x="92" y="414" font-size="13" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">[Ошибка инициализации / чтения SQLite]</text>
+    <text x="161" y="445" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243447">Сообщение об ошибке и</text>
+    <text x="161" y="462" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243447">Shutdown(1)</text>
+    <polyline stroke="#526779" stroke-width="1.2" marker-end="url(#call)" points="148,467 186,467 186,481 148,481" fill="none" />
+    <line x1="24" y1="496" x2="1952" y2="496" stroke="#526779" stroke-dasharray="5 4" />
+    <rect x="33" y="502" width="127.266" height="16" fill="#ffffff" />
+    <text x="36" y="514" font-size="13" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">[База доступна]</text>
+    <text x="335" y="543" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">«create» DeviceStorage(database)</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" stroke-dasharray="6 4" x1="148" x2="522" y1="548" y2="548" />
+    <text x="575" y="601" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">«create» SessionContext()</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" stroke-dasharray="6 4" x1="148" x2="1002" y1="606" y2="606" />
+    <text x="455" y="659" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">«create» AuthenticationManager(api, storage, session)</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" stroke-dasharray="6 4" x1="148" x2="762" y1="664" y2="664" />
+    <text x="935" y="717" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">«create» EventsReceiver(api, storage, auth, state, session, 2 с)</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" stroke-dasharray="6 4" x1="148" x2="1722" y1="722" y2="722" />
+    <rect x="54" y="760" width="1868" height="32" fill="#fff8e6" stroke="#d9c892" rx="3" />
+    <text x="65" y="780" font-size="13" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243447">App также собирает HttpClient, HTTP-адаптер, хранилища расписаний, шаблонов и событий и прикладные менеджеры.</text>
+    <text x="695" y="820" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">«create» MainViewModel(auth, schedule, loading, statistics, eventStorage, cancellationToken)</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" stroke-dasharray="6 4" x1="148" x2="1242" y1="825" y2="825" />
+    <text x="508" y="878" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">RestoreSessionAsync()</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="148" x2="868" y1="883" y2="883" />
+    <text x="748" y="913" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">GetSessionAsync()</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="863" x2="628" y1="918" y2="918" />
+    <rect x="38" y="933" width="58" height="23" fill="#edf3f7" stroke="#526779" stroke-width="1" />
+    <text x="46" y="949" font-size="12" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">alt</text>
+    <rect x="103" y="937" width="313.594" height="16" fill="#ffffff" />
+    <text x="106" y="949" font-size="13" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">[Строки нет или токен не расшифрован]</text>
+    <text x="748" y="980" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">null</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#return)" stroke-dasharray="6 4" x1="628" x2="863" y1="985" y2="985" />
+    <text x="988" y="1015" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">Clear()</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="873" x2="1108" y1="1020" y2="1020" />
+    <text x="508" y="1050" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">InvalidToken</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#return)" stroke-dasharray="6 4" x1="863" x2="148" y1="1055" y2="1055" />
+    <text x="748" y="1085" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">ShowLogin()</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="148" x2="1348" y1="1090" y2="1090" />
+    <line x1="38" y1="1105" x2="1938" y2="1105" stroke="#526779" stroke-dasharray="5 4" />
+    <rect x="47" y="1111" width="263.516" height="16" fill="#ffffff" />
+    <text x="50" y="1123" font-size="13" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">[Прочитана просроченная сессия]</text>
+    <text x="748" y="1152" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">Session</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#return)" stroke-dasharray="6 4" x1="628" x2="863" y1="1157" y2="1157" />
+    <text x="988" y="1187" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">Clear()</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="873" x2="1108" y1="1192" y2="1192" />
+    <text x="748" y="1222" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">ClearSessionAsync()</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="863" x2="628" y1="1227" y2="1227" />
+    <text x="508" y="1257" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">InvalidToken</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#return)" stroke-dasharray="6 4" x1="863" x2="148" y1="1262" y2="1262" />
+    <text x="748" y="1292" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">ShowLogin()</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="148" x2="1348" y1="1297" y2="1297" />
+    <line x1="38" y1="1312" x2="1938" y2="1312" stroke="#526779" stroke-dasharray="5 4" />
+    <rect x="47" y="1318" width="248.219" height="16" fill="#ffffff" />
+    <text x="50" y="1330" font-size="13" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">[Прочитана неистёкшая сессия]</text>
+    <text x="748" y="1359" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">Session</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#return)" stroke-dasharray="6 4" x1="628" x2="863" y1="1364" y2="1364" />
+    <text x="748" y="1394" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">GetCellCountAsync()</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="863" x2="628" y1="1399" y2="1399" />
+    <text x="988" y="1429" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">Set(savedSession)</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="873" x2="1108" y1="1434" y2="1434" />
+    <text x="508" y="1464" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">Success</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#return)" stroke-dasharray="6 4" x1="863" x2="148" y1="1469" y2="1469" />
+    <text x="748" y="1499" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">ShowSchedule()</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="148" x2="1348" y1="1504" y2="1504" />
+    <text x="815" y="1548" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">«create» MainWindow { DataContext = viewModel }</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" stroke-dasharray="6 4" x1="148" x2="1482" y1="1553" y2="1553" />
+    <text x="868" y="1606" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">Show()</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="148" x2="1588" y1="1611" y2="1611" />
+    <text x="628" y="1641" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">Подписаться на SessionChanged</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="148" x2="1108" y1="1646" y2="1646" />
+    <text x="988" y="1676" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">Подписаться на события опроса</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="148" x2="1828" y1="1681" y2="1681" />
+    <text x="161" y="1711" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243447">ReconcilePollingAsync()</text>
+    <polyline stroke="#526779" stroke-width="1.2" marker-end="url(#call)" points="148,1716 186,1716 186,1730 148,1730" fill="none" />
+    <rect x="40" y="1759" width="1896" height="32" fill="#eef3f8" stroke="#ccd8e2" rx="3" />
+    <text x="51" y="1779" font-size="15" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">Смена сессии и закрытие</text>
+    <rect x="24" y="1804" width="58" height="23" fill="#edf3f7" stroke="#526779" stroke-width="1" />
+    <text x="32" y="1820" font-size="12" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">opt</text>
+    <rect x="89" y="1808" width="362.656" height="16" fill="#ffffff" />
+    <text x="92" y="1820" font-size="13" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">[Startup или SessionChanged через Dispatcher]</text>
+    <text x="161" y="1851" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243447">Сверить текущий</text>
+    <text x="161" y="1868" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243447">экземпляр с</text>
+    <text x="161" y="1885" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243447">_polledSession</text>
+    <polyline stroke="#526779" stroke-width="1.2" marker-end="url(#call)" points="148,1890 186,1890 186,1904 148,1904" fill="none" />
+    <rect x="38" y="1919" width="58" height="23" fill="#edf3f7" stroke="#526779" stroke-width="1" />
+    <text x="46" y="1935" font-size="12" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">alt</text>
+    <rect x="103" y="1923" width="162.016" height="16" fill="#ffffff" />
+    <text x="106" y="1935" font-size="13" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">[Сессия изменилась]</text>
+    <text x="988" y="1966" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">StopPollingAsync(): отменить токен и дождаться старой задачи</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="148" x2="1828" y1="1971" y2="1971" />
+    <text x="988" y="2001" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">Опрос завершён</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#return)" stroke-dasharray="6 4" x1="1828" x2="148" y1="2006" y2="2006" />
+    <rect x="52" y="2021" width="58" height="23" fill="#edf3f7" stroke="#526779" stroke-width="1" />
+    <text x="60" y="2037" font-size="12" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">opt</text>
+    <rect x="117" y="2025" width="297.531" height="16" fill="#ffffff" />
+    <text x="120" y="2037" font-size="13" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">[Есть действующая локальная сессия]</text>
+    <text x="988" y="2068" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">RunAsync(linkedCt)</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="148" x2="1828" y1="2073" y2="2073" />
+    <rect x="82" y="2088" width="1812" height="32" fill="#edf3f7" stroke="#6b8496" rx="3" />
+    <text x="93" y="2108" font-size="13" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">ref  SYS02B · один цикл для экземпляра сессии. Локальные данные доступны при сбое связи.</text>
+    <rect x="52" y="2147" width="58" height="23" fill="#edf3f7" stroke="#526779" stroke-width="1" />
+    <text x="60" y="2163" font-size="12" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">opt</text>
+    <rect x="117" y="2151" width="141.531" height="16" fill="#ffffff" />
+    <text x="120" y="2163" font-size="13" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">[Сессия очищена]</text>
+    <text x="748" y="2194" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">ShowLogin()</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="148" x2="1348" y1="2199" y2="2199" />
+    <line x1="38" y1="2228" x2="1938" y2="2228" stroke="#526779" stroke-dasharray="5 4" />
+    <rect x="47" y="2234" width="153.703" height="16" fill="#ffffff" />
+    <text x="50" y="2246" font-size="13" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">[Тот же экземпляр]</text>
+    <text x="161" y="2275" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243447">Оставить текущий цикл</text>
+    <polyline stroke="#526779" stroke-width="1.2" marker-end="url(#call)" points="148,2280 186,2280 186,2294 148,2294" fill="none" />
+    <rect x="24" y="2337" width="58" height="23" fill="#edf3f7" stroke="#526779" stroke-width="1" />
+    <text x="32" y="2353" font-size="12" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">alt</text>
+    <rect x="89" y="2341" width="131.266" height="16" fill="#ffffff" />
+    <text x="92" y="2353" font-size="13" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">[Закрытие окна]</text>
+    <text x="868" y="2384" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">Closing</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="1588" x2="148" y1="2389" y2="2389" />
+    <text x="161" y="2419" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243447">Отменить первое</text>
+    <text x="161" y="2436" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243447">закрытие и _shutdown</text>
+    <polyline stroke="#526779" stroke-width="1.2" marker-end="url(#call)" points="148,2441 186,2441 186,2455 148,2455" fill="none" />
+    <text x="988" y="2485" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">ReconcilePollingAsync() → StopPollingAsync()</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="148" x2="1828" y1="2490" y2="2490" />
+    <text x="988" y="2520" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">Задача завершилась</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#return)" stroke-dasharray="6 4" x1="1828" x2="148" y1="2525" y2="2525" />
+    <text x="868" y="2555" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">Повторно закрыть окно</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="148" x2="1588" y1="2560" y2="2560" />
+    <text x="161" y="2590" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243447">OnExit() → освобождение</text>
+    <text x="161" y="2607" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243447">HTTP и токенов отмены</text>
+    <polyline stroke="#526779" stroke-width="1.2" marker-end="url(#call)" points="148,2612 186,2612 186,2626 148,2626" fill="none" />
+    <line x1="24" y1="2641" x2="1952" y2="2641" stroke="#526779" stroke-dasharray="5 4" />
+    <rect x="33" y="2647" width="358.406" height="16" fill="#ffffff" />
+    <text x="36" y="2659" font-size="13" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">[Явный локальный выход или INVALID_TOKEN]</text>
+    <rect x="38" y="2673" width="58" height="23" fill="#edf3f7" stroke="#526779" stroke-width="1" />
+    <text x="46" y="2689" font-size="12" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">alt</text>
+    <rect x="103" y="2677" width="302.781" height="16" fill="#ffffff" />
+    <text x="106" y="2689" font-size="13" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">[Оператор выходит с рабочего экрана]</text>
+    <text x="1108" y="2720" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">LogoutAsync()</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="1348" x2="868" y1="2725" y2="2725" />
+    <text x="748" y="2755" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">ClearSessionAsync()</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="868" x2="628" y1="2760" y2="2760" />
+    <text x="988" y="2790" font-size="14" font-weight="normal" text-anchor="middle" font-family="DejaVu Sans" fill="#243447">Clear() → SessionChanged</text>
+    <line stroke="#526779" stroke-width="1.2" marker-end="url(#call)" x1="868" x2="1108" y1="2795" y2="2795" />
+    <line x1="38" y1="2810" x2="1938" y2="2810" stroke="#526779" stroke-dasharray="5 4" />
+    <rect x="47" y="2816" width="251.516" height="16" fill="#ffffff" />
+    <text x="50" y="2828" font-size="13" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">[Опрос получил INVALID_TOKEN]</text>
+    <rect x="68" y="2842" width="1840" height="32" fill="#edf3f7" stroke="#6b8496" rx="3" />
+    <text x="79" y="2862" font-size="13" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#243447">ref  SYS02B · аннулировать только отвергнутый экземпляр сессии.</text>
+    <rect x="40" y="2915" width="1896" height="32" fill="#fff8e6" stroke="#d9c892" rx="3" />
+    <text x="51" y="2935" font-size="13" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243447">При Shutdown в обход Closing завершение отменённого опроса предшествует освобождению HTTP. Закрытие окна сохраняет сессию для следующего запуска.</text>
+  </g>
+  <text x="32" y="3054" font-size="12" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#53677a">MedicationSystem · сплошная стрелка — вызов, пунктирная — результат или создание, ref — ссылка.</text>
+</svg>

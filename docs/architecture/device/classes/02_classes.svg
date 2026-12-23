@@ -1,1 +1,328 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1329" height="2142" viewBox="0 0 1329 2142"><defs><marker id="arrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="9" orient="auto-start-reverse"><path d="M0 0 L12 5 L0 10Z" fill="#42596c"/></marker><marker id="open" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="9" orient="auto-start-reverse"><path d="M1 1 L11 5 L1 9" fill="none" stroke="#42596c" stroke-width="1.5"/></marker><marker id="triangle" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="13" markerHeight="11" orient="auto-start-reverse"><path d="M1 1 L13 6 L1 11Z" fill="white" stroke="#62518c" stroke-width="1.1"/></marker><marker id="diamond" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse"><path d="M1 5 L8 0 L15 5 L8 10Z" fill="#376f66" stroke="#376f66"/></marker><marker id="diamondopen" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse"><path d="M1 5 L8 0 L15 5 L8 10Z" fill="white" stroke="#376f66"/></marker></defs><rect width="100%" height="100%" fill="white"/><g font-family="DejaVu Sans, Arial, sans-serif"><text x="30" y="40" font-size="25" font-weight="bold" text-anchor="start" fill="#1f5779"><tspan x="30" dy="0">02 · Управляющее ядро</tspan></text><text x="30" y="68" font-size="14" font-weight="normal" text-anchor="start" fill="#536579"><tspan x="30" dy="0">Фабрики по (тип команды, режим); один выполняющийся экземпляр; общий RLock.</tspan></text><polyline points="30.00,83.00 1299.00,83.00" fill="none" stroke="#bdcbd5" stroke-width="1" stroke-linejoin="round"/><polyline points="319.00,749.96 319.00,587.49 773.48,587.49" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round"/><polyline points="461.00,749.96 461.00,667.48 773.48,667.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round"/><polyline points="603.00,763.96 764.98,763.96" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round"/><polyline points="603.00,827.46 773.48,827.46" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round"/><polyline points="603.00,907.46 773.48,907.46" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round"/><polyline points="603.00,987.45 773.48,987.45" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round"/><polyline points="603.00,1403.48 668.99,1403.48" fill="none" stroke="#376f66" stroke-width="1.35" stroke-linejoin="round" marker-start="url(#diamond)"/><text x="640.9851999999998" y="1397.4783999999997" font-size="11" font-weight="normal" text-anchor="middle" fill="#376f66"><tspan x="640.9851999999998" dy="0">0..1 current</tspan></text><polyline points="603.00,1067.44 773.48,1067.44" fill="none" stroke="#376f66" stroke-width="1.35" stroke-linejoin="round" marker-start="url(#diamond)"/><text x="745.4823999999999" y="1061.4399999999998" font-size="11" font-weight="normal" text-anchor="middle" fill="#376f66"><tspan x="745.4823999999999" dy="0">1</tspan></text><polyline points="603.00,1147.50 742.98,1147.50" fill="none" stroke="#376f66" stroke-width="1.35" stroke-linejoin="round" marker-start="url(#diamond)"/><text x="714.9831999999999" y="1141.504" font-size="11" font-weight="normal" text-anchor="middle" fill="#376f66"><tspan x="714.9831999999999" dy="0">0..1</tspan></text><polyline points="603.00,1227.50 773.48,1227.50" fill="none" stroke="#376f66" stroke-width="1.35" stroke-linejoin="round" marker-start="url(#diamond)"/><text x="745.4823999999999" y="1221.4959999999999" font-size="11" font-weight="normal" text-anchor="middle" fill="#376f66"><tspan x="745.4823999999999" dy="0">1</tspan></text><polyline points="177.00,749.96 177.00,181.48 773.48,181.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)"/><polyline points="603.00,1307.49 773.48,1307.49" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)"/><polyline points="603.00,1350.98 1119.01,1350.98" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)"/><polyline points="603.00,1456.48 1119.01,1456.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)"/><polyline points="603.00,1567.47 744.98,1567.47" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)"/><polyline points="603.00,756.98 729.00,756.98 729.00,530.97" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)"/><polyline points="603.00,1601.98 860.98,1601.98 860.98,1623.98" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)"/><polyline points="490.00,1624.97 490.00,1727.48 773.48,1727.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)"/><polyline points="376.00,1624.97 376.00,1807.48 773.48,1807.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)"/><polyline points="263.00,1624.97 263.00,1887.48 755.48,1887.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)"/><polyline points="149.00,1624.97 149.00,1967.48 773.48,1967.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)"/><polyline points="603.00,1612.98 715.00,1612.98 715.00,2023.98" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)"/><polyline points="1052.98,1374.48 1119.01,1374.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)"/><polyline points="1052.98,1432.98 1119.01,1432.98" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)"/><rect x="34.996399999999994" y="749.9559999999999" width="568.0008" height="875.0160000000001" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="34.996399999999994" y="749.9559999999999" width="568.0008" height="31" rx="0" fill="#eaf2f8" stroke="#42596c" stroke-width="1.3"/><text x="318.9968" y="770.9559999999999" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="318.9968" dy="0">DeviceController</tspan></text><polyline points="35.00,780.96 603.00,780.96" fill="none" stroke="#42596c" stroke-width="1" stroke-linejoin="round"/><text x="44.996399999999994" y="798.9559999999999" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- state: DeviceState</tspan></text><text x="44.996399999999994" y="818.9559999999999" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- stateLock: RLock</tspan></text><text x="44.996399999999994" y="838.9559999999999" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- device: PhysicalDevice</tspan></text><text x="44.996399999999994" y="858.9559999999999" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- currentCommand: DeviceCommandExecutor | None</tspan></text><text x="44.996399999999994" y="878.9559999999999" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- commandExecutorFactories: dict[tuple[CommandType, DeviceState],</tspan></text><text x="44.996399999999994" y="898.9559999999999" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">Callable[[], DeviceCommandExecutor]]</tspan></text><text x="44.996399999999994" y="918.9559999999999" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- usersManager: UsersManager</tspan></text><text x="44.996399999999994" y="938.9559999999999" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- scheduleManager: ScheduleManager</tspan></text><text x="44.996399999999994" y="958.9559999999999" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- cellsController: CellsController</tspan></text><text x="44.996399999999994" y="978.9559999999999" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- cellsLoadingController: CellsLoadingController | None</tspan></text><text x="44.996399999999994" y="998.9559999999999" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- deviceTimer: DeviceTimer</tspan></text><text x="44.996399999999994" y="1018.9559999999999" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- memoryDriver: MemoryDriver</tspan></text><text x="44.996399999999994" y="1038.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- eventJournal: EventJournal</tspan></text><text x="44.996399999999994" y="1058.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- timeSynchronized: bool</tspan></text><text x="44.996399999999994" y="1078.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- notifiedCells: set[int]</tspan></text><text x="44.996399999999994" y="1098.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- loadingRequiredNotified: bool</tspan></text><polyline points="35.00,1112.96 603.00,1112.96" fill="none" stroke="#42596c" stroke-width="1" stroke-linejoin="round"/><text x="44.996399999999994" y="1130.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">+ __init__(device, memoryDriver, usersManager,</tspan></text><text x="44.996399999999994" y="1150.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">scheduleManager, eventJournal, stateLock)</tspan></text><text x="44.996399999999994" y="1170.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">+ initialize()</tspan></text><text x="44.996399999999994" y="1190.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">+ shutdown()</tspan></text><text x="44.996399999999994" y="1210.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">+ commandExecution(message: ClientMessage): ClientAnswer</tspan></text><text x="44.996399999999994" y="1230.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">+ receivePhysicalEvent(event: PhysicalEvent)</tspan></text><text x="44.996399999999994" y="1250.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">+ onTimerTick()</tspan></text><text x="44.996399999999994" y="1270.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">+ installSchedule(schedule: Schedule): CommandAnswerCode</tspan></text><text x="44.996399999999994" y="1290.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">+ finishSchedule(scheduleId: int): CommandAnswerCode</tspan></text><text x="44.996399999999994" y="1310.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">+ startLoading(scheduleId: int): CommandAnswerCode</tspan></text><text x="44.996399999999994" y="1330.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">+ completeLoading(scheduleId: int): CommandAnswerCode</tspan></text><text x="44.996399999999994" y="1350.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">+ cancelLoading(scheduleId: int): CommandAnswerCode</tspan></text><text x="44.996399999999994" y="1370.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">+ selectLoadingCell(scheduleId: int, cellId: int): CommandAnswerCode</tspan></text><text x="44.996399999999994" y="1390.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">+ setDeviceTime(currentTime: datetime): CommandAnswerCode</tspan></text><text x="44.996399999999994" y="1410.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">+ getState(): DeviceStateInfo</tspan></text><text x="44.996399999999994" y="1430.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- createCommandExecutor(commandType): DeviceCommandExecutor | None</tspan></text><text x="44.996399999999994" y="1450.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- releaseCommand()</tspan></text><text x="44.996399999999994" y="1470.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- registerCommandExecutorFactories()</tspan></text><text x="44.996399999999994" y="1490.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- pushingButtonProcessing()</tspan></text><text x="44.996399999999994" y="1510.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- changeState(newState: DeviceState)</tspan></text><text x="44.996399999999994" y="1530.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- createLoadingController()</tspan></text><text x="44.996399999999994" y="1550.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- destroyLoadingController()</tspan></text><text x="44.996399999999994" y="1570.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- initAllFromMemory()</tspan></text><text x="44.996399999999994" y="1590.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- saveRuntimeState(events: list[DeviceEvent])</tspan></text><text x="44.996399999999994" y="1610.956" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="44.996399999999994" dy="0">- makeEvent(type, data): DeviceEvent</tspan></text><rect x="773.4823999999999" y="111.9784" width="175.0032" height="139.0032" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="773.4823999999999" y="111.9784" width="175.0032" height="47" rx="0" fill="#e8eef5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="126.9784" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«enumeration»</tspan></text><text x="860.9839999999999" y="146.9784" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">DeviceState</tspan></text><polyline points="773.48,158.98 948.49,158.98" fill="none" stroke="#42596c" stroke-width="1" stroke-linejoin="round"/><text x="783.4823999999999" y="176.9784" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="783.4823999999999" dy="0">IDLE</tspan></text><text x="783.4823999999999" y="196.9784" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="783.4823999999999" dy="0">EXECUTION</tspan></text><text x="783.4823999999999" y="216.9784" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="783.4823999999999" dy="0">LOADING</tspan></text><text x="783.4823999999999" y="236.9784" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="783.4823999999999" dy="0">AWAITING_LOADING</tspan></text><rect x="668.9851999999998" y="1363.9791999999998" width="383.99760000000003" height="78.9984" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="668.9851999999998" y="1363.9791999999998" width="383.99760000000003" height="47" rx="0" fill="#f1edf8" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="1378.9791999999998" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«abstract»</tspan></text><text x="860.9839999999999" y="1398.9791999999998" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">DeviceCommandExecutor</tspan></text><polyline points="668.99,1410.98 1052.98,1410.98" fill="none" stroke="#42596c" stroke-width="1" stroke-linejoin="round"/><text x="678.9851999999998" y="1428.9791999999998" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="678.9851999999998" dy="0">+ execute(message: ClientMessage): ClientAnswer</tspan></text><rect x="714.9823999999999" y="351.97239999999977" width="292.0032" height="178.9992" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="714.9823999999999" y="351.97239999999977" width="292.0032" height="47" rx="0" fill="#e8eef5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="366.97239999999977" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«data»</tspan></text><text x="860.9839999999999" y="386.97239999999977" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">DeviceStateInfo</tspan></text><polyline points="714.98,398.97 1006.99,398.97" fill="none" stroke="#42596c" stroke-width="1" stroke-linejoin="round"/><text x="724.9823999999999" y="416.97239999999977" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="724.9823999999999" dy="0">+ mode: DeviceState</tspan></text><text x="724.9823999999999" y="436.97239999999977" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="724.9823999999999" dy="0">+ scheduleId: int | None</tspan></text><text x="724.9823999999999" y="456.97239999999977" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="724.9823999999999" dy="0">+ cellsStates: list[CellState]</tspan></text><text x="724.9823999999999" y="476.97239999999977" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="724.9823999999999" dy="0">+ selectedCellId: int | None</tspan></text><text x="724.9823999999999" y="496.97239999999977" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="724.9823999999999" dy="0">+ loadingOpenedCells: list[int] | None</tspan></text><text x="724.9823999999999" y="516.9723999999998" font-size="14" font-weight="normal" text-anchor="start" fill="#243445"><tspan x="724.9823999999999" dy="0">+ timeSynchronized: bool</tspan></text><rect x="773.4823999999999" y="563.9879199999999" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="773.4823999999999" y="563.9879199999999" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="578.9879199999999" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 03»</tspan></text><text x="860.9839999999999" y="598.9879199999999" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">PhysicalDevice</tspan></text><rect x="773.4823999999999" y="643.97992" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="773.4823999999999" y="643.97992" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="658.97992" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 04»</tspan></text><text x="860.9839999999999" y="678.97992" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">UsersManager</tspan></text><rect x="764.9827999999999" y="723.9719199999997" width="192.0024" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="764.9827999999999" y="723.9719199999997" width="192.0024" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="738.9719199999997" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 04»</tspan></text><text x="860.9839999999999" y="758.9719199999997" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">ScheduleManager</tspan></text><rect x="773.4823999999999" y="803.9639199999998" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="773.4823999999999" y="803.9639199999998" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="818.9639199999998" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 04»</tspan></text><text x="860.9839999999999" y="838.9639199999998" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">MemoryDriver</tspan></text><rect x="773.4823999999999" y="883.9559199999999" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="773.4823999999999" y="883.9559199999999" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="898.9559199999999" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 07»</tspan></text><text x="860.9839999999999" y="918.9559199999999" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">EventJournal</tspan></text><rect x="773.4823999999999" y="963.9479199999998" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="773.4823999999999" y="963.9479199999998" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="978.9479199999998" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 08»</tspan></text><text x="860.9839999999999" y="998.9479199999998" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">RLock</tspan></text><rect x="773.4823999999999" y="1043.9399199999998" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="773.4823999999999" y="1043.9399199999998" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="1058.9399199999998" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 03»</tspan></text><text x="860.9839999999999" y="1078.9399199999998" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">CellsController</tspan></text><rect x="742.9831999999999" y="1124.0039199999999" width="236.0016" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="742.9831999999999" y="1124.0039199999999" width="236.0016" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="1139.0039199999999" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 03»</tspan></text><text x="860.9839999999999" y="1159.0039199999999" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">CellsLoadingController</tspan></text><rect x="773.4823999999999" y="1203.9959199999998" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="773.4823999999999" y="1203.9959199999998" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="1218.9959199999998" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 03»</tspan></text><text x="860.9839999999999" y="1238.9959199999998" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">DeviceTimer</tspan></text><rect x="773.4823999999999" y="1283.9879199999998" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="773.4823999999999" y="1283.9879199999998" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="1298.9879199999998" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 01»</tspan></text><text x="860.9839999999999" y="1318.9879199999998" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">CommandType</tspan></text><rect x="1119.0104000000001" y="1337.97352" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="1119.0104000000001" y="1337.97352" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="1206.5120000000002" y="1352.97352" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="1206.5120000000002" dy="0">«ссылка · 01»</tspan></text><text x="1206.5120000000002" y="1372.97352" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="1206.5120000000002" dy="0">ClientMessage</tspan></text><rect x="1119.0104000000001" y="1422.97672" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="1119.0104000000001" y="1422.97672" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="1206.5120000000002" y="1437.97672" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="1206.5120000000002" dy="0">«ссылка · 01»</tspan></text><text x="1206.5120000000002" y="1457.97672" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="1206.5120000000002" dy="0">ClientAnswer</tspan></text><rect x="744.9848" y="1543.97272" width="231.9984" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="744.9848" y="1543.97272" width="231.9984" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="1558.97272" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 01»</tspan></text><text x="860.9839999999999" y="1578.97272" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">CommandAnswerCode</tspan></text><rect x="753.4843999999999" y="1623.9791199999997" width="214.9992" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="753.4843999999999" y="1623.9791199999997" width="214.9992" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="1638.9791199999997" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 04»</tspan></text><text x="860.9839999999999" y="1658.9791199999997" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">DeviceRuntimeState</tspan></text><rect x="773.4823999999999" y="1703.9783199999997" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="773.4823999999999" y="1703.9783199999997" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="1718.9783199999997" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 03»</tspan></text><text x="860.9839999999999" y="1738.9783199999997" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">PhysicalEvent</tspan></text><rect x="773.4823999999999" y="1783.9775199999997" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="773.4823999999999" y="1783.9775199999997" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="1798.9775199999997" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 07»</tspan></text><text x="860.9839999999999" y="1818.9775199999997" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">DeviceEvent</tspan></text><rect x="755.4823999999999" y="1863.97672" width="211.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="755.4823999999999" y="1863.97672" width="211.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="1878.97672" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 03»</tspan></text><text x="860.9839999999999" y="1898.97672" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">CellOperationResult</tspan></text><rect x="773.4823999999999" y="1943.9759199999999" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="773.4823999999999" y="1943.9759199999999" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="1958.9759199999999" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 04»</tspan></text><text x="860.9839999999999" y="1978.9759199999999" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">Schedule</tspan></text><rect x="683.9828" y="2023.9758399999998" width="354.00239999999997" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3"/><rect x="683.9828" y="2023.9758399999998" width="354.00239999999997" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3"/><text x="860.9839999999999" y="2038.9758399999998" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579"><tspan x="860.9839999999999" dy="0">«ссылка · 05»</tspan></text><text x="860.9839999999999" y="2058.97584" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445"><tspan x="860.9839999999999" dy="0">ChangePasswordCommandExecutor</tspan></text><text x="30" y="2117" font-size="12" font-weight="normal" text-anchor="start" fill="#536579"><tspan x="30" dy="0">Легенда: сплошная — ассоциация; пунктир — зависимость; треугольник — наследование; чёрный ромб — композиция; пустой — агрегация.</tspan></text></g></svg>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1329" height="2142" viewBox="0 0 1329 2142">
+  <defs>
+    <marker id="arrow" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L12 5 L0 10Z" fill="#42596c" />
+    </marker>
+    <marker id="open" viewBox="0 0 12 10" refX="11" refY="5" markerWidth="10" markerHeight="9" orient="auto-start-reverse">
+      <path d="M1 1 L11 5 L1 9" fill="none" stroke="#42596c" stroke-width="1.5" />
+    </marker>
+    <marker id="triangle" viewBox="0 0 14 12" refX="13" refY="6" markerWidth="13" markerHeight="11" orient="auto-start-reverse">
+      <path d="M1 1 L13 6 L1 11Z" fill="white" stroke="#62518c" stroke-width="1.1" />
+    </marker>
+    <marker id="diamond" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse">
+      <path d="M1 5 L8 0 L15 5 L8 10Z" fill="#376f66" stroke="#376f66" />
+    </marker>
+    <marker id="diamondopen" viewBox="0 0 16 10" refX="15" refY="5" markerWidth="14" markerHeight="9" orient="auto-start-reverse">
+      <path d="M1 5 L8 0 L15 5 L8 10Z" fill="white" stroke="#376f66" />
+    </marker>
+  </defs>
+  <rect width="100%" height="100%" fill="white" />
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <text x="30" y="40" font-size="25" font-weight="bold" text-anchor="start" fill="#1f5779">
+      <tspan x="30" dy="0">02 · Управляющее ядро</tspan>
+    </text>
+    <text x="30" y="68" font-size="14" font-weight="normal" text-anchor="start" fill="#536579">
+      <tspan x="30" dy="0">Фабрики по (команда, режим). Общий RLock, временный исполнитель и проверяемый доступ.</tspan>
+    </text>
+    <polyline points="30.00,83.00 1299.00,83.00" fill="none" stroke="#bdcbd5" stroke-width="1" stroke-linejoin="round" />
+    <polyline points="319.00,749.96 319.00,587.49 773.48,587.49" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" />
+    <polyline points="461.00,749.96 461.00,667.48 773.48,667.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" />
+    <polyline points="603.00,763.96 764.98,763.96" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" />
+    <polyline points="603.00,827.46 773.48,827.46" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" />
+    <polyline points="603.00,907.46 773.48,907.46" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" />
+    <polyline points="603.00,987.45 773.48,987.45" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" />
+    <polyline points="603.00,1403.48 668.99,1403.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" marker-end="url(#open)" />
+    <text x="640.9851999999998" y="1397.4783999999997" font-size="11" font-weight="normal" text-anchor="middle" fill="#376f66">
+      <tspan x="640.9851999999998" dy="0">0..1</tspan>
+    </text>
+    <polyline points="603.00,1067.44 773.48,1067.44" fill="none" stroke="#376f66" stroke-width="1.35" stroke-linejoin="round" marker-start="url(#diamond)" />
+    <text x="745.4823999999999" y="1061.4399999999998" font-size="11" font-weight="normal" text-anchor="middle" fill="#376f66">
+      <tspan x="745.4823999999999" dy="0">1</tspan>
+    </text>
+    <polyline points="603.00,1147.50 742.98,1147.50" fill="none" stroke="#376f66" stroke-width="1.35" stroke-linejoin="round" marker-start="url(#diamond)" />
+    <text x="714.9831999999999" y="1141.504" font-size="11" font-weight="normal" text-anchor="middle" fill="#376f66">
+      <tspan x="714.9831999999999" dy="0">0..1</tspan>
+    </text>
+    <polyline points="603.00,1227.50 773.48,1227.50" fill="none" stroke="#376f66" stroke-width="1.35" stroke-linejoin="round" marker-start="url(#diamond)" />
+    <text x="745.4823999999999" y="1221.4959999999999" font-size="11" font-weight="normal" text-anchor="middle" fill="#376f66">
+      <tspan x="745.4823999999999" dy="0">1</tspan>
+    </text>
+    <polyline points="177.00,749.96 177.00,181.48 773.48,181.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)" />
+    <polyline points="603.00,1307.49 773.48,1307.49" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)" />
+    <polyline points="603.00,1350.98 1119.01,1350.98" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)" />
+    <polyline points="603.00,1456.48 1119.01,1456.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)" />
+    <polyline points="603.00,1567.47 744.98,1567.47" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)" />
+    <polyline points="603.00,756.98 729.00,756.98 729.00,530.97" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)" />
+    <polyline points="603.00,1601.98 860.98,1601.98 860.98,1623.98" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)" />
+    <polyline points="490.00,1624.97 490.00,1727.48 773.48,1727.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)" />
+    <polyline points="376.00,1624.97 376.00,1807.48 773.48,1807.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)" />
+    <polyline points="263.00,1624.97 263.00,1887.48 755.48,1887.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)" />
+    <polyline points="149.00,1624.97 149.00,1967.48 773.48,1967.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)" />
+    <polyline points="603.00,1612.98 715.00,1612.98 715.00,2023.98" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)" />
+    <polyline points="1052.98,1374.48 1119.01,1374.48" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)" />
+    <polyline points="1052.98,1432.98 1119.01,1432.98" fill="none" stroke="#42596c" stroke-width="1.35" stroke-linejoin="round" stroke-dasharray="5 4" marker-end="url(#open)" />
+    <rect x="34.996399999999994" y="749.9559999999999" width="568.0008" height="875.0160000000001" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="34.996399999999994" y="749.9559999999999" width="568.0008" height="31" rx="0" fill="#eaf2f8" stroke="#42596c" stroke-width="1.3" />
+    <text x="318.9968" y="770.9559999999999" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="318.9968" dy="0">DeviceController</tspan>
+    </text>
+    <polyline points="35.00,780.96 603.00,780.96" fill="none" stroke="#42596c" stroke-width="1" stroke-linejoin="round" />
+    <text x="44.996" y="799.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ state_lock: RLock</text>
+    <text x="44.996" y="819.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ state: DeviceState</text>
+    <text x="44.996" y="839.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ device: PhysicalDevice</text>
+    <text x="44.996" y="859.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ memory_driver: MemoryDriver</text>
+    <text x="44.996" y="879.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ users_manager: UsersManager</text>
+    <text x="44.996" y="899.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ schedule_manager: ScheduleManager</text>
+    <text x="44.996" y="919.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ event_journal: EventJournal</text>
+    <text x="44.996" y="939.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ cells_controller: CellsController</text>
+    <text x="44.996" y="959.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ cells_loading_controller: CellsLoadingController | None</text>
+    <text x="44.996" y="979.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ device_timer: DeviceTimer</text>
+    <text x="44.996" y="999.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ current_command: DeviceCommandExecutor | None</text>
+    <text x="44.996" y="1019.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ command_executor_factories: dict[tuple[CommandType, DeviceState],</text>
+    <text x="52.996" y="1039.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">Callable[[], DeviceCommandExecutor]]</text>
+    <text x="44.996" y="1059.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ time_synchronized: bool</text>
+    <text x="44.996" y="1079.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ notified_cells: set[int]</text>
+    <text x="44.996" y="1099.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ loading_required_notified: bool</text>
+    <text x="44.996" y="1119.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">- _storage_failed: bool</text>
+    <text x="44.996" y="1139.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">- _invalid_execution_clock: bool</text>
+    <line x1="34.996" x2="602.997" y1="1148.96" y2="1148.96" stroke="#42596c" stroke-width="1" />
+    <text x="44.996" y="1167.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ initialize(factory_login=None, factory_password=None, *,</text>
+    <text x="52.996" y="1187.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">start_timer=True)</text>
+    <text x="44.996" y="1207.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ shutdown()</text>
+    <text x="44.996" y="1227.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ command_execution(message: ClientMessage) -&gt; ClientAnswer</text>
+    <text x="44.996" y="1247.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ receive_physical_event(event: PhysicalEvent) -&gt; bool</text>
+    <text x="44.996" y="1267.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ can_open_cell(cell_id: int) -&gt; bool</text>
+    <text x="44.996" y="1287.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">- _execution_ready(due_ids: set[int] | None = None) -&gt; bool</text>
+    <text x="44.996" y="1307.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ on_timer_tick()</text>
+    <text x="44.996" y="1327.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ install_schedule(schedule: Schedule) -&gt; CommandAnswerCode</text>
+    <text x="44.996" y="1347.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ start_loading(schedule_id: int) -&gt; CommandAnswerCode</text>
+    <text x="44.996" y="1367.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ select_loading_cell(schedule_id: int, cell_id: int) -&gt; CommandAnswerCode</text>
+    <text x="44.996" y="1387.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ set_device_time(current_time: datetime) -&gt; CommandAnswerCode</text>
+    <text x="44.996" y="1407.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ complete_loading(schedule_id: int) -&gt; CommandAnswerCode</text>
+    <text x="44.996" y="1427.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ cancel_loading(schedule_id: int) -&gt; CommandAnswerCode</text>
+    <text x="44.996" y="1447.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ finish_schedule(schedule_id: int) -&gt; CommandAnswerCode</text>
+    <text x="44.996" y="1467.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ get_state() -&gt; DeviceStateInfo</text>
+    <text x="44.996" y="1487.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ init_all_from_memory()</text>
+    <text x="44.996" y="1507.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ save_runtime_state(events: list[DeviceEvent])</text>
+    <text x="44.996" y="1527.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">- _persist_change(events, before=None, previous=None) -&gt; bool</text>
+    <text x="44.996" y="1547.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ create_command_executor(command_type) -&gt; DeviceCommandExecutor</text>
+    <text x="52.996" y="1567.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">| None</text>
+    <text x="44.996" y="1587.96" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243445">+ release_command()</text>
+    <rect x="773.4823999999999" y="111.9784" width="175.0032" height="139.0032" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="773.4823999999999" y="111.9784" width="175.0032" height="47" rx="0" fill="#e8eef5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="126.9784" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«enumeration»</tspan>
+    </text>
+    <text x="860.9839999999999" y="146.9784" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">DeviceState</tspan>
+    </text>
+    <polyline points="773.48,158.98 948.49,158.98" fill="none" stroke="#42596c" stroke-width="1" stroke-linejoin="round" />
+    <text x="783.4823999999999" y="176.9784" font-size="14" font-weight="normal" text-anchor="start" fill="#243445">
+      <tspan x="783.4823999999999" dy="0">IDLE</tspan>
+    </text>
+    <text x="783.4823999999999" y="196.9784" font-size="14" font-weight="normal" text-anchor="start" fill="#243445">
+      <tspan x="783.4823999999999" dy="0">EXECUTION</tspan>
+    </text>
+    <text x="783.4823999999999" y="216.9784" font-size="14" font-weight="normal" text-anchor="start" fill="#243445">
+      <tspan x="783.4823999999999" dy="0">LOADING</tspan>
+    </text>
+    <text x="783.4823999999999" y="236.9784" font-size="14" font-weight="normal" text-anchor="start" fill="#243445">
+      <tspan x="783.4823999999999" dy="0">AWAITING_LOADING</tspan>
+    </text>
+    <rect x="668.9851999999998" y="1363.9791999999998" width="383.99760000000003" height="78.9984" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="668.9851999999998" y="1363.9791999999998" width="383.99760000000003" height="47" rx="0" fill="#f1edf8" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="1378.9791999999998" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«abstract»</tspan>
+    </text>
+    <text x="860.9839999999999" y="1398.9791999999998" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">DeviceCommandExecutor</tspan>
+    </text>
+    <polyline points="668.99,1410.98 1052.98,1410.98" fill="none" stroke="#42596c" stroke-width="1" stroke-linejoin="round" />
+    <text x="678.9851999999998" y="1428.9791999999998" font-size="14" font-weight="normal" text-anchor="start" fill="#243445">
+      <tspan x="678.9851999999998" dy="0">+ execute(message: ClientMessage): ClientAnswer</tspan>
+    </text>
+    <rect x="714.9823999999999" y="351.97239999999977" width="292.0032" height="178.9992" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="714.9823999999999" y="351.97239999999977" width="292.0032" height="47" rx="0" fill="#e8eef5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="366.97239999999977" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«data»</tspan>
+    </text>
+    <text x="860.9839999999999" y="386.97239999999977" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">DeviceStateInfo</tspan>
+    </text>
+    <polyline points="714.98,398.97 1006.99,398.97" fill="none" stroke="#42596c" stroke-width="1" stroke-linejoin="round" />
+    <text x="724.9823999999999" y="416.97239999999977" font-size="14" font-weight="normal" text-anchor="start" fill="#243445">
+      <tspan x="724.9823999999999" dy="0">+ mode: DeviceState</tspan>
+    </text>
+    <text x="724.9823999999999" y="436.97239999999977" font-size="14" font-weight="normal" text-anchor="start" fill="#243445">
+      <tspan x="724.9823999999999" dy="0">+ schedule_id: int | None</tspan>
+    </text>
+    <text x="724.9823999999999" y="456.97239999999977" font-size="14" font-weight="normal" text-anchor="start" fill="#243445">
+      <tspan x="724.9823999999999" dy="0">+ cells_states: list[CellState]</tspan>
+    </text>
+    <text x="724.9823999999999" y="476.97239999999977" font-size="14" font-weight="normal" text-anchor="start" fill="#243445">
+      <tspan x="724.9823999999999" dy="0">+ selected_cell_id: int | None</tspan>
+    </text>
+    <text x="724.9823999999999" y="496.97239999999977" font-size="14" font-weight="normal" text-anchor="start" fill="#243445">
+      <tspan x="724.9823999999999" dy="0">+ loading_opened_cells: list[int] | None</tspan>
+    </text>
+    <text x="724.9823999999999" y="516.9723999999998" font-size="14" font-weight="normal" text-anchor="start" fill="#243445">
+      <tspan x="724.9823999999999" dy="0">+ time_synchronized: bool</tspan>
+    </text>
+    <rect x="773.4823999999999" y="563.9879199999999" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="773.4823999999999" y="563.9879199999999" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="578.9879199999999" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 03»</tspan>
+    </text>
+    <text x="860.9839999999999" y="598.9879199999999" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">PhysicalDevice</tspan>
+    </text>
+    <rect x="773.4823999999999" y="643.97992" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="773.4823999999999" y="643.97992" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="658.97992" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 04»</tspan>
+    </text>
+    <text x="860.9839999999999" y="678.97992" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">UsersManager</tspan>
+    </text>
+    <rect x="764.9827999999999" y="723.9719199999997" width="192.0024" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="764.9827999999999" y="723.9719199999997" width="192.0024" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="738.9719199999997" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 04»</tspan>
+    </text>
+    <text x="860.9839999999999" y="758.9719199999997" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">ScheduleManager</tspan>
+    </text>
+    <rect x="773.4823999999999" y="803.9639199999998" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="773.4823999999999" y="803.9639199999998" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="818.9639199999998" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 04»</tspan>
+    </text>
+    <text x="860.9839999999999" y="838.9639199999998" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">MemoryDriver</tspan>
+    </text>
+    <rect x="773.4823999999999" y="883.9559199999999" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="773.4823999999999" y="883.9559199999999" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="898.9559199999999" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 07»</tspan>
+    </text>
+    <text x="860.9839999999999" y="918.9559199999999" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">EventJournal</tspan>
+    </text>
+    <rect x="773.4823999999999" y="963.9479199999998" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="773.4823999999999" y="963.9479199999998" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="978.9479199999998" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 08»</tspan>
+    </text>
+    <text x="860.9839999999999" y="998.9479199999998" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">RLock</tspan>
+    </text>
+    <rect x="773.4823999999999" y="1043.9399199999998" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="773.4823999999999" y="1043.9399199999998" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="1058.9399199999998" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 03»</tspan>
+    </text>
+    <text x="860.9839999999999" y="1078.9399199999998" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">CellsController</tspan>
+    </text>
+    <rect x="742.9831999999999" y="1124.0039199999999" width="236.0016" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="742.9831999999999" y="1124.0039199999999" width="236.0016" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="1139.0039199999999" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 03»</tspan>
+    </text>
+    <text x="860.9839999999999" y="1159.0039199999999" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">CellsLoadingController</tspan>
+    </text>
+    <rect x="773.4823999999999" y="1203.9959199999998" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="773.4823999999999" y="1203.9959199999998" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="1218.9959199999998" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 03»</tspan>
+    </text>
+    <text x="860.9839999999999" y="1238.9959199999998" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">DeviceTimer</tspan>
+    </text>
+    <rect x="773.4823999999999" y="1283.9879199999998" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="773.4823999999999" y="1283.9879199999998" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="1298.9879199999998" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 01»</tspan>
+    </text>
+    <text x="860.9839999999999" y="1318.9879199999998" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">CommandType</tspan>
+    </text>
+    <rect x="1119.0104000000001" y="1337.97352" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="1119.0104000000001" y="1337.97352" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="1206.5120000000002" y="1352.97352" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="1206.5120000000002" dy="0">«ссылка · 01»</tspan>
+    </text>
+    <text x="1206.5120000000002" y="1372.97352" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="1206.5120000000002" dy="0">ClientMessage</tspan>
+    </text>
+    <rect x="1119.0104000000001" y="1422.97672" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="1119.0104000000001" y="1422.97672" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="1206.5120000000002" y="1437.97672" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="1206.5120000000002" dy="0">«ссылка · 01»</tspan>
+    </text>
+    <text x="1206.5120000000002" y="1457.97672" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="1206.5120000000002" dy="0">ClientAnswer</tspan>
+    </text>
+    <rect x="744.9848" y="1543.97272" width="231.9984" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="744.9848" y="1543.97272" width="231.9984" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="1558.97272" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 01»</tspan>
+    </text>
+    <text x="860.9839999999999" y="1578.97272" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">CommandAnswerCode</tspan>
+    </text>
+    <rect x="753.4843999999999" y="1623.9791199999997" width="214.9992" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="753.4843999999999" y="1623.9791199999997" width="214.9992" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="1638.9791199999997" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 04»</tspan>
+    </text>
+    <text x="860.9839999999999" y="1658.9791199999997" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">DeviceRuntimeState</tspan>
+    </text>
+    <rect x="773.4823999999999" y="1703.9783199999997" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="773.4823999999999" y="1703.9783199999997" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="1718.9783199999997" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 03»</tspan>
+    </text>
+    <text x="860.9839999999999" y="1738.9783199999997" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">PhysicalEvent</tspan>
+    </text>
+    <rect x="773.4823999999999" y="1783.9775199999997" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="773.4823999999999" y="1783.9775199999997" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="1798.9775199999997" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 07»</tspan>
+    </text>
+    <text x="860.9839999999999" y="1818.9775199999997" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">DeviceEvent</tspan>
+    </text>
+    <rect x="755.4823999999999" y="1863.97672" width="211.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="755.4823999999999" y="1863.97672" width="211.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="1878.97672" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 03»</tspan>
+    </text>
+    <text x="860.9839999999999" y="1898.97672" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">CellOperationResult</tspan>
+    </text>
+    <rect x="773.4823999999999" y="1943.9759199999999" width="175.0032" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="773.4823999999999" y="1943.9759199999999" width="175.0032" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="1958.9759199999999" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 04»</tspan>
+    </text>
+    <text x="860.9839999999999" y="1978.9759199999999" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">Schedule</tspan>
+    </text>
+    <rect x="683.9828" y="2023.9758399999998" width="354.00239999999997" height="47.00016" rx="0" fill="#fff" stroke="#42596c" stroke-width="1.3" />
+    <rect x="683.9828" y="2023.9758399999998" width="354.00239999999997" height="47" rx="0" fill="#f1f3f5" stroke="#42596c" stroke-width="1.3" />
+    <text x="860.9839999999999" y="2038.9758399999998" font-size="11" font-weight="normal" text-anchor="middle" fill="#536579">
+      <tspan x="860.9839999999999" dy="0">«ссылка · 05»</tspan>
+    </text>
+    <text x="860.9839999999999" y="2058.97584" font-size="16" font-weight="bold" text-anchor="middle" fill="#243445">
+      <tspan x="860.9839999999999" dy="0">ChangePasswordCommandExecutor</tspan>
+    </text>
+    <text x="30" y="2117" font-size="12" font-weight="normal" text-anchor="start" fill="#536579">
+      <tspan x="30" dy="0">Легенда: сплошная — ассоциация; пунктир — зависимость; треугольник — наследование; чёрный ромб — композиция; пустой — агрегация.</tspan>
+    </text>
+  </g>
+</svg>
