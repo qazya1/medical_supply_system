@@ -1,113 +1,94 @@
 # Классы клиента
 
-Текстовое извлечение из актуальной UML; переносы строк сохранены. Ссылочные блоки и декоративные подписи не повторяются. Для уточнений реализации см. IMPLEMENTATION.md и PROTOCOL.md. Имена Python нормализуются в snake_case; C# — PascalCase.
+Текстовое представление актуальных SVG. Серые блоки на листах отсылают к определениям на соседних листах.
 
 ## 01 · Архитектура клиента
 
+[01_client_classes.svg](client/01_client_classes.svg)
+
+```text
 01 · Архитектура клиента
-
 Модульный пользовательский интерфейс: Core не зависит от технологии представления или инфраструктуры.
-
+«package · UI module»
+Client.Wpf
+Views · ViewModels · App
+Заменяемый модуль представления
+«package»
+Client.Infrastructure
+HTTP · EF Core · SQLite
+Реализации портов хранения
+«package»
+Client.Core
+Domain · Application · Ports
+Прикладные менеджеры и контракты
+«external»
+Flask device
+12 commands · 7 event types
 • WPF — самостоятельный модуль UI. Его можно заменить без изменения прикладных менеджеров Core.
 • App (composition root) создаёт реализации портов, менеджеры и ViewModel.
 • Core объявляет интерфейсы; Infrastructure реализует транспорт и локальное хранение.
 • Flask — отдельный процесс устройства; polling инициирует клиент.
-
-```text
-«package · UI module»
-Client.Wpf
-
-Views · ViewModels · App
-Заменяемый модуль представления
-```
-
-```text
-«package»
-Client.Infrastructure
-
-HTTP · SQLite
-Реализации портов хранения
-```
-
-```text
-«package»
-Client.Core
-
-Domain · Application · Ports
-Прикладные менеджеры и контракты
-```
-
-```text
-«external»
-Flask device
-
-12 commands · 7 event types
+Ассоциация — сплошная  |  Зависимость — пунктир  |  Реализация / наследование — треугольник  |  Композиция — чёрный ромб
 ```
 
 ## 02 · Авторизация и сессия
 
-02 · Авторизация и сессия
-
-UC-01 · непрозрачный токен, временный токен только в RAM, защищённое хранение сессии.
+[02_client_classes.svg](client/02_client_classes.svg)
 
 ```text
+02 · Авторизация и сессия
+UC-01 · непрозрачный токен, временный токен только в RAM, защищённое хранение сессии.
 AuthenticationManager
-
-- api: IApiDeviceClient
-- deviceStorage: IDeviceStorage
-- session: SessionContext
-- temporaryToken: string?
-
-+ LoginAsync(login, password): Task<AuthResult>
-+ ChangePasswordAsync(password): Task<AuthResult>
+- _api: IApiDeviceClient
+- _deviceStorage: IDeviceStorage
+- _session: SessionContext
+- _sessionWrites: SemaphoreSlim
+- _temporaryToken: string?
+- _temporaryLogin: string?
++ LoginAsync(login, password, ct): Task<AuthResult>
++ ChangePasswordAsync(password, ct): Task<AuthResult>
 + RestoreSessionAsync(): Task<AuthResult>
 + InvalidateSessionAsync(): Task
++ InvalidateSessionAsync(Session rejectedSession):
+Task
++ CancelPasswordChange()
 + LogoutAsync(): Task
-```
-
-```text
 SessionContext
-
-- current: Session?
-
+- _current: Session?
 + Current: Session? { get; }
 + Set(session: Session)
 + Clear()
-+ SessionChanged: event
-```
-
-```text
++ SessionChanged: EventHandler?
 «record»
 Session
-
 + Login: string
 + Token: string
 + ExpiresAt: DateTimeOffset
-```
-
-```text
 «record»
 AuthResult
-
 + Code: CommandAnswerCode
 + CellCount: int?
 + PasswordChangeRequired: bool
+«ссылка · 03»
+IApiDeviceClient
+«ссылка · 08»
+IDeviceStorage
+0..1
+• Обычная сессия и CellCount сохраняются одним SaveSessionAsync(session, cellCount). SessionContext.Set следует за записью.
+• Временные токен и логин живут в RAM. ChangePasswordAsync получает один ответ, WPF показывает инструкцию о кнопке.
+• Серверный отказ очищает только отвергнутый экземпляр сессии. Явный выход использует перегрузку без аргумента.
+Ассоциация — сплошная  |  Зависимость — пунктир  |  Реализация / наследование — треугольник  |  Композиция — чёрный ромб
 ```
-
-• Первичный вход: временный токен в RAM; обычная сессия сохраняется через IDeviceStorage только после успешной смены пароля.
-• ChangePasswordAsync ожидает единственный HTTP-ответ; инструкция о кнопке и тайм-аут отображаются в UI.
-• Пароль не хранится. DeviceStorage отвечает за защищённое хранение токена и локальное сохранение CellCount.
 
 ## 03 · Протокол взаимодействия
 
-03 · Протокол взаимодействия
-
-12 команд устройства. Core использует типизированный API, а JSON остаётся в Infrastructure.
+[03_client_classes.svg](client/03_client_classes.svg)
 
 ```text
+03 · Протокол взаимодействия
+12 команд устройства. Core использует типизированный API, а JSON остаётся в Infrastructure.
 «interface»
 IApiDeviceClient
-
 + LoginAsync(login, password): Task<DeviceReply<AuthData>>
 + ChangePasswordAsync(tempToken, password): Task<DeviceReply<AuthData>>
 + GetDeviceStateAsync(): Task<DeviceReply<DeviceStateInfo>>
@@ -120,318 +101,269 @@ IApiDeviceClient
 + CancelLoadingAsync(scheduleId): Task<DeviceReply>
 + GetEventsAsync(limit): Task<DeviceReply<IReadOnlyList<DeviceEvent>>>
 + AcknowledgeEventsAsync(eventIds): Task<DeviceReply>
-```
-
-```text
 HttpApiDeviceClient
-
-- httpClient: HttpClient
-- session: SessionContext
-- nextMessageId: long
-
-+ «implements all IApiDeviceClient methods»
-- SendAsync(command, data, token): Task<ClientAnswer>
-- ParseAnswer<T>(answer): DeviceReply<T>
-```
-
-```text
+- _httpClient: HttpClient
+- _session: SessionContext
+- static _nextMessageId: long
++ «реализует операции IApiDeviceClient»
++ Dispose()
+- SendAsync(command, data, cancellationToken): Task<
+ClientAnswer>
+- ReadEnvelopeAsync(stream, messageId, cancellationToken):
+Task<ClientAnswer>
 «record»
 DeviceReply<T>
-
 + Code: CommandAnswerCode
 + Data: T?
-```
-
-```text
 «record»
 AuthData
-
 + Token: string?
 + ExpiresAt: DateTimeOffset?
 + CellCount: int?
-```
-
-```text
 «wire DTO»
 ClientMessage
-
 + MessageId: long
 + ClientSessionToken: string?
 + Command: CommandType
 + Data: JsonElement?
-```
-
-```text
 «wire DTO»
 ClientAnswer
-
 + MessageId: long
 + Result: CommandAnswerCode
 + Data: JsonElement?
-```
-
-```text
 «enumeration»
 CommandType
-
-LOGIN
-CHANGE_PASSWORD
-GET_DEVICE_STATE
-SET_SCHEDULE
-FINISH_SCHEDULE
-START_LOADING
-SET_DEVICE_TIME
-SELECT_LOADING_CELL
-COMPLETE_LOADING
-CANCEL_LOADING
-GET_EVENTS
-ACKNOWLEDGE_EVENTS
-```
-
-```text
+Login
+ChangePassword
+GetDeviceState
+SetSchedule
+FinishSchedule
+StartLoading
+SetDeviceTime
+SelectLoadingCell
+CompleteLoading
+CancelLoading
+GetEvents
+AcknowledgeEvents
 «enumeration»
 CommandAnswerCode
-
-SUCCESS
-PASSWORD_CHANGE_REQUIRED
-INVALID_CREDENTIALS
-INVALID_TOKEN
-CONFIRMATION_TIMEOUT
-INVALID_MODE
-INVALID_DATA
-CELL_OPEN
-BUSY
-ERROR
+Success
+PasswordChangeRequired
+InvalidCredentials
+InvalidToken
+ConfirmationTimeout
+InvalidMode
+InvalidData
+CellOpen
+Busy
+Error
+«ссылка · 02»
+SessionContext
+«ссылка · 01»
+Flask device
+«interface · .NET»
+IDisposable
+«.NET»
+HttpClient
+«record»
+DeviceReply
++ Code: CommandAnswerCode
+• Все операции порта принимают CancellationToken. DeviceReply содержит код, DeviceReply<T> также содержит типизированные данные.
+• JSON использует UPPER_SNAKE_CASE. LOGIN и CHANGE_PASSWORD отправляются без обычного токена. Временный токен передаётся в data.
+• Адаптер читает обычный токен из SessionContext, сопоставляет MessageId и освобождает HttpClient через Dispose().
+Ассоциация — сплошная  |  Зависимость — пунктир  |  Реализация / наследование — треугольник  |  Композиция — чёрный ромб
 ```
-
-• В сигнатурах async подразумевается CancellationToken; DeviceReply без T — результат без данных. Сетевые ошибки отличны от кодов устройства.
-• Wire DTO: имена и значения полей преобразуются в актуальный JSON устройства. CHANGE_PASSWORD передаёт временный токен в data, не как сессионный.
-• HTTP-адаптер подставляет сессионный токен из SessionContext, проверяет messageId ответа; MQTT сможет реализовать тот же IApiDeviceClient.
 
 ## 04 · Расписания и предметная модель
 
-04 · Расписания и предметная модель
-
-UC-02 · локальное редактирование, шаблоны, дозы и фактические статусы.
+[04_client_classes.svg](client/04_client_classes.svg)
 
 ```text
+04 · Расписания и предметная модель
+UC-02 · локальное редактирование, шаблоны, дозы и фактические статусы.
 ScheduleManager
-
-- scheduleStorage: IScheduleStorage
-- templateStorage: ITemplateStorage
-- deviceStorage: IDeviceStorage
-
+- _scheduleStorage: IScheduleStorage
+- _templateStorage: ITemplateStorage
+- _deviceStorage: IDeviceStorage
 + GetCurrentScheduleAsync(): Task<Schedule?>
 + GetDraftAsync(): Task<Schedule?>
-+ CreateDraft(sourceId?): Task<Schedule>
++ GetCellCountAsync(): Task<int?>
++ GetTemplatesAsync(): Task<IReadOnlyList<ScheduleTemplate>>
++ CreateDraft(long? sourceId = null): Task<Schedule>
 + ValidateDraftAsync(draft): Task<ValidationResult>
 + SaveScheduleAndPlanAsync(draft): Task<long>
-+ UpdateActualStatusAsync(entryId, status): Task
++ UpdateActualStatusAsync(entryId, status, scheduleId = null): Task
 + ApplyTemplateAsync(templateId, startDate): Task<Schedule>
 + SaveTemplateAsync(name, scheduleId): Task
 + DeleteTemplateAsync(templateId): Task
-```
-
-```text
 «entity»
 Schedule
-
 + Id: long
 + Status: ScheduleLifecycle
++ InstallationPending: bool
 + Entries: List<ScheduleEntry>
-```
-
-```text
 «entity»
 ScheduleEntry
-
 + Id: long
 + ScheduleId: long
 + AppointmentTime: DateTime
 + CellId: int?
 + Doses: List<MedicationDose>
 + ActualStatus: ActualIntakeStatus
-```
-
-```text
 «value object»
 MedicationDose
-
 + Name: string
 + TabletCount: int
-```
-
-```text
 «entity»
 ScheduleTemplate
-
 + Id: long
 + Name: string
 + Entries: List<TemplateEntry>
-```
-
-```text
 «value object»
 TemplateEntry
-
 + DayOffset: int
 + Time: TimeOnly
 + Doses: List<MedicationDose>
-```
-
-```text
 «enumeration»
 ActualIntakeStatus
-
 Unknown
 Taken
 NotTaken
 Cancelled
-```
-
-```text
 «enumeration»
 ScheduleLifecycle
-
 Draft
 Active
 Finished
 Replaced
+«ссылка · 08»
+IScheduleStorage
+«ссылка · 08»
+ITemplateStorage
+«ссылка · 08»
+IDeviceStorage
+• Черновик может быть пуст в редакторе. Сохранение требует порций и доз, упорядоченных дат, первой даты не раньше now + 5 мин и вместимости CellCount.
+• Хранилище назначает ID новому черновику. Редактирование сохраняет прежний ID. InstallationPending защищает отправленную версию.
+• В редакторе коллекции порций и доз допускают 0..*. Сохранённый шаблон содержит порции и копии доз без ячеек и статусов.
+• Параметр scheduleId имеет тип long?. Если ID передан, ручной статус можно записать лишь после хотя бы одного подтверждения загрузки.
+Ассоциация — сплошная  |  Зависимость — пунктир  |  Реализация / наследование — треугольник  |  Композиция — чёрный ромб
 ```
-
-• Один пункт — одна порция; первая дата ≥ now + 5 мин на этапе редактирования; число пунктов ≤ локально сохранённому CellCount.
-• Черновик не меняет активный план. При сохранении присваиваются уникальные cellId и новый scheduleId; шаблоны не содержат статусов или
-ячеек.
-• MedicationDose — значение: при применении шаблона создаются копии, а не общие экземпляры. ValidationResult — простой список ошибок (детали
-не показаны).
 
 ## 05 · Установка и загрузка
 
+[05_client_classes.svg](client/05_client_classes.svg)
+
+```text
 05 · Установка и загрузка
-
 UC-03 · команды устройства, восстановление после потери ответа и наблюдаемое состояние.
-
-```text
 LoadingManager
-
-- api: IApiDeviceClient
-- scheduleStorage: IScheduleStorage
-- deviceState: DeviceStateManager
-
-+ PrepareLoadingAsync(scheduleId): Task<OperationResult>
-+ BeginLoadingAsync(scheduleId): Task<OperationResult>
-+ SynchronizeTimeAsync(currentTime): Task<OperationResult>
-+ SelectEntryAsync(entryId): Task<OperationResult>
-+ ConfirmLoadedAsync(entryId): Task
-+ GetLoadingProgressAsync(scheduleId): Task<LoadingProgress>
-+ CompleteLoadingAsync(scheduleId, allowIncomplete): Task<OperationResult>
-+ CancelLoadingAsync(scheduleId): Task<OperationResult>
-+ FinishScheduleAsync(scheduleId): Task<OperationResult>
-```
-
-```text
+- _api: IApiDeviceClient
+- _scheduleStorage: IScheduleStorage
+- _deviceState: DeviceStateManager
+- _auth: AuthenticationManager
+- _session: SessionContext
++ Snapshot: DeviceStateInfo?
++ IsStale: bool
++ RefreshDeviceAsync(ct): Task<OperationResult>
++ PrepareLoadingAsync(scheduleId, ct): Task<OperationResult>
++ RetryInstallationAsync(long scheduleId, DeviceStateInfo observed,
+CancellationToken ct): Task<OperationResult>
++ BeginLoadingAsync(scheduleId, ct): Task<OperationResult>
++ SynchronizeTimeAsync(currentTime, ct): Task<OperationResult>
++ SelectEntryAsync(entryId, ct): Task<OperationResult>
++ ConfirmLoadedAsync(entryId, ct): Task
++ GetLoadingProgressAsync(scheduleId, ct): Task<LoadingProgress>
++ CompleteLoadingAsync(scheduleId, allowIncomplete, ct): Task<OperationResult>
++ CancelLoadingAsync(scheduleId, ct): Task<OperationResult>
++ FinishScheduleAsync(scheduleId, ct): Task<OperationResult>
 DeviceStateManager
-
-- api: IApiDeviceClient
-- snapshot: DeviceStateInfo?
-- isStale: bool
-
-+ Snapshot: DeviceStateInfo? { get; }
-+ IsStale: bool { get; }
-+ RefreshAsync(): Task<DeviceReply<DeviceStateInfo>>
+- _api: IApiDeviceClient
+- _snapshot: DeviceStateInfo?
+- _isStale: bool
+- _generation: long
+- _refresh: SemaphoreSlim
++ Snapshot: DeviceStateInfo?
++ IsStale: bool
++ StateChanged: EventHandler?
++ RefreshAsync(cancellationToken): Task<DeviceReply<
+DeviceStateInfo>>
 + MarkStale()
-+ StateChanged: event
-```
-
-```text
 «record»
 DeviceStateInfo
-
 + Mode: DeviceState
 + ScheduleId: long?
 + CellsStates: IReadOnlyList<CellState>
 + SelectedCellId: int?
 + LoadingOpenedCells: IReadOnlyList<int>?
 + TimeSynchronized: bool
-```
-
-```text
 «enumeration»
 DeviceState
-
-IDLE
-EXECUTION
-LOADING
-AWAITING_LOADING
-```
-
-```text
+Idle
+Execution
+Loading
+AwaitingLoading
 «enumeration»
 CellState
-
-LOCKED
-UNLOCKED
-OPENED
-```
-
-```text
+Locked
+Unlocked
+Opened
 «record»
 DeviceScheduleEntry
-
 + CellId: int
 + AppointmentTime: DateTime
-```
-
-```text
 «record»
 LoadingProgress
-
 + ScheduleId: long
 + SelectedCellId: int?
 + OpenedCellIds: IReadOnlyList<int>
 + ConfirmedEntryIds: IReadOnlyList<long>
 + TimeSynchronized: bool
-```
-
-```text
 «record»
 OperationResult
-
 + Code: CommandAnswerCode?
 + IsSuccess: bool
 + IsStateUncertain: bool
 + Error: string?
+«ссылка · 03»
+IApiDeviceClient
+«ссылка · 08»
+IScheduleStorage
+«ссылка · 04»
+Schedule
+«ссылка · 02»
+AuthenticationManager
+«ссылка · 02»
+SessionContext
+• LoadingManager сверяет снимок и сессию. Первая отправка защищает черновик; повтор той же версии требует подтверждения и сверки mode/ID.
+• RefreshAsync сериализован. MarkStale увеличивает поколение, поэтому поздний ответ может сохранить IsStale.
+• Клиент активирует только подтверждённый план. При замене или закрытии ClosedAt может остаться NULL. AllowIncomplete относится к клиенту.
+Ассоциация — сплошная  |  Зависимость — пунктир  |  Реализация / наследование — треугольник  |  Композиция — чёрный ромб
 ```
-
-• SetSchedule передаёт только id и пары cellId / appointmentTime. Локальная активация — после подтверждения устройства; отменённые будущие порции старого плана сохраняются в истории.
-• При неопределённом результате GetDeviceState используется для сверки; повторно изменяющая команда не отправляется вслепую. Snapshot помечается устаревшим при потере связи или новом событии.
-• BeginLoading → SetDeviceTime → выбор ячейки → CompleteLoading. AllowIncomplete — подтверждение оператора в клиенте; устройство проверяет режим, часы и замки.
 
 ## 06 · Получение событий
 
+[06_client_classes.svg](client/06_client_classes.svg)
+
+```text
 06 · Получение событий
-
 SYS-02 · polling выполняется в клиенте, после локального commit отправляется ACK.
-
-```text
 EventsReceiver
-
-- api: IApiDeviceClient
-- eventStorage: IEventStorage
-- auth: AuthenticationManager
-- deviceState: DeviceStateManager
-- interval: TimeSpan
-
+- _api: IApiDeviceClient
+- _eventStorage: IEventStorage
+- _auth: AuthenticationManager
+- _deviceState: DeviceStateManager
+- _session: SessionContext
+- _intervalTicks: long
+- _running: int
++ EventsReceived: EventHandler<IReadOnlyList<
+DeviceEvent>>?
++ SynchronizationStatusChanged: EventHandler<bool>?
 + RunAsync(ct: CancellationToken): Task
-+ SetInterval(interval: TimeSpan)
-+ EventsReceived: event IReadOnlyList<DeviceEvent>
-- PollOnceAsync(ct): Task
-```
-
-```text
++ SetInterval(value: TimeSpan)
+- PollOnceAsync(session: Session, ct:
+CancellationToken): Task<CommandAnswerCode>
 «record»
 DeviceEvent
-
 + EventId: long
 + EventType: DeviceEventType
 + OccurredAt: DateTime
@@ -439,367 +371,347 @@ DeviceEvent
 + DeviceMode: DeviceState
 + CellId: int?
 + ErrorCode: string?
-```
-
-```text
 «enumeration»
 DeviceEventType
-
-CELL_UNLOCKED
-CELL_OPENED
-CELL_CLOSED
-CELL_LOCKED
-INTAKE_DUE
-LOADING_REQUIRED
-DEVICE_ERROR
+CellUnlocked
+CellOpened
+CellClosed
+CellLocked
+IntakeDue
+LoadingRequired
+DeviceError
+«ссылка · 03»
+IApiDeviceClient
+«ссылка · 08»
+IEventStorage
+«ссылка · 02»
+AuthenticationManager
+«ссылка · 05»
+DeviceStateManager
+«ссылка · 05»
+DeviceState
+«ссылка · 02»
+SessionContext
+• App владеет задачей и отменой. RunAsync следит за одним циклом и захваченным экземпляром Session.
+• Непустой пакет: commit → MarkStale даже при дубликатах → EventsReceived только для новых записей → ACK ID пакета.
+• При INVALID_TOKEN аннулируется отвергнутая сессия. При сбое цикл применяет задержку 5 с, штатный интервал WPF составляет 2 с.
+• Из wire data извлекаются CellId и ErrorCode. Текущий режим приходит из снимка устройства.
+Ассоциация — сплошная  |  Зависимость — пунктир  |  Реализация / наследование — треугольник  |  Композиция — чёрный ромб
 ```
-
-• RunAsync: один опрос за раз; GetEvents → транзакция сохранения (дедупликация по eventId) → AcknowledgeEvents для всех сохранённых ID.
-• EventsReceived публикуется только для новых записей после commit. Повторный пакет безопасен; ACK не отправляется при ошибке записи.
-• BUSY / сеть: повторить позже; INVALID_TOKEN: остановить polling и аннулировать сессию. При загрузке интервал можно уменьшить.
-• DeviceEvent.CellId и ErrorCode извлекаются из wire data; mode и scheduleId относятся к моменту события. События прошлого цикла не перезаписывают текущий snapshot.
 
 ## 07 · История и статистика
 
-07 · История и статистика
-
-UC-05 · исключительно локальные данные; факты доступа отделены от подтверждённого приёма.
+[07_client_classes.svg](client/07_client_classes.svg)
 
 ```text
+07 · История и статистика
+UC-05 · исключительно локальные данные; факты доступа отделены от подтверждённого приёма.
 StatisticsManager
-
 - scheduleStorage: IScheduleStorage
 - eventStorage: IEventStorage
-
 + GetStatisticsAsync(filter): Task<StatisticsResult>
 + GetIntakeDetailsAsync(entryId): Task<IntakeDetails>
-```
-
-```text
 «record»
 StatisticsFilter
-
 + From: DateTime?
 + To: DateTime?
 + ScheduleId: long?
 + MedicationName: string?
-```
-
-```text
 «record»
 StatisticsResult
-
 + Summary: IntakeTotals
 + Daily: IReadOnlyList<DailyStats>
 + ByMedication: IReadOnlyList<MedicationStats>
 + History: IReadOnlyList<IntakeDetails>
-```
-
-```text
 «record»
 IntakeDetails
-
 + Entry: ScheduleEntry
 + ScheduleId: long
 + FirstOpenedAt: DateTime?
 + Deviation: TimeSpan?
 + AccessEvidence: AccessEvidence
 + Events: IReadOnlyList<DeviceEvent>
-```
-
-```text
++ OpeningCount: int
++ RepeatedOpeningCount: int { get; }
++ IsUpcoming: bool
 «enumeration»
 AccessEvidence
-
 AccessRegistered
 NoOpeningRegistered
 Unknown
-```
-
+«ссылка · 04»
+ScheduleEntry
+«ссылка · 06»
+DeviceEvent
+«ссылка · 08»
+IScheduleStorage
+«ссылка · 08»
+IEventStorage
 • Расчёт на основе scheduleId + cellId и событий Execution. Первое открытие — свидетельство доступа, не приёма лекарства.
 • Учитываются подтверждённые оператором статусы; будущие и отменённые пункты исключаются из показателей исполнения.
 Отсутствие открытия не доказывает пропуск.
-• IntakeTotals, DailyStats, MedicationStats — вспомогательные DTO статистических представлений; поля будут уточнены при
-проектировании экрана.
+• IntakeDetails входит в History. Выбор строки использует готовые детали, отдельное обновление читает события этой порции.
+Ассоциация — сплошная  |  Зависимость — пунктир  |  Реализация / наследование — треугольник  |  Композиция — чёрный ромб
+IntakeTotals
++ Planned: int
++ Taken: int
++ NotTaken: int
++ UnknownWithAccess: int
++ UnknownWithoutConfirmedAccess: int
+DailyStats
++ Date: DateOnly
++ Planned: int
++ Taken: int
++ NotTaken: int
+MedicationStats
++ MedicationName: string
++ Planned: long
++ Taken: long
++ NotTaken: long
++ Unknown: long
+```
 
 ## 08 · Локальное хранение
 
-08 · Локальное хранение
-
-Четыре специализированных порта Core, четыре реализации Infrastructure и одна общая SQLite БД.
-
-• Все реализации используют один LocalDatabase. Соединения открываются на операцию; общая транзакция — для связанных изменений.
-• DeviceStorage хранит сессию (токен в защищённом виде) и CellCount; конкретный механизм защиты — деталь реализации.
-• SaveEventsAsync: пакет и связанные изменения сохраняются атомарно; уникальный индекс eventId; возвращаются только новые записи.
-• ActivateScheduleAsync: активация нового плана и завершение старого в одной транзакции. История и подтверждения оператора сохраняются.
+[08_client_classes.svg](client/08_client_classes.svg)
 
 ```text
+08 · Локальное хранение
+Четыре специализированных порта Core, четыре реализации Infrastructure и одна общая SQLite БД.
 «interface · Core»
 IDeviceStorage
-
-+ SaveSessionAsync(session): Task
++ SaveSessionAsync(Session session, int?
+cellCount = null): Task
 + GetSessionAsync(): Task<Session?>
 + ClearSessionAsync(): Task
 + GetCellCountAsync(): Task<int?>
-+ SaveCellCountAsync(count): Task
-```
-
-```text
++ SaveCellCountAsync(int count): Task
 «Infrastructure»
 DeviceStorage
-
 - database: LocalDatabase
-
 + «implements IDeviceStorage»
 - ProtectToken(token): byte[]
 - UnprotectToken(data): string
-```
-
-```text
 «interface · Core»
 IScheduleStorage
-
 + GetCurrentScheduleAsync(): Task<Schedule?>
 + GetDraftAsync(): Task<Schedule?>
 + GetScheduleAsync(id): Task<Schedule?>
 + SaveDraftAsync(draft): Task<long>
-+ ActivateScheduleAsync(id, replacedAt): Task
-+ FinishScheduleAsync(id): Task
++ SetInstallationPendingAsync(long id, bool pending): Task
++ ActivateScheduleAsync(long id, DateTime? replacedAt): Task
++ FinishScheduleAsync(long id, DateTime? closedAt): Task
 + UpdateActualStatusAsync(entryId, status): Task
 + ConfirmLoadedAsync(entryId): Task
 + GetLoadingConfirmationsAsync(id): Task<IReadOnlyList<long>>
 + ReadHistoryAsync(filter): Task<IReadOnlyList<ScheduleEntry>>
 + GetIntakeEntryAsync(entryId): Task<ScheduleEntry?>
-```
-
-```text
 «Infrastructure»
 ScheduleStorage
-
 - database: LocalDatabase
-
 + «implements IScheduleStorage»
-```
-
-```text
 «interface · Core»
 ITemplateStorage
-
 + GetTemplateAsync(id): Task<ScheduleTemplate?>
 + GetTemplatesAsync():
   Task<IReadOnlyList<ScheduleTemplate>>
 + SaveTemplateAsync(template): Task
 + DeleteTemplateAsync(id): Task
-```
-
-```text
 «Infrastructure»
 TemplateStorage
-
 - database: LocalDatabase
-
 + «implements ITemplateStorage»
-```
-
-```text
 «interface · Core»
 IEventStorage
-
 + SaveEventsAsync(events):
   Task<IReadOnlyList<DeviceEvent>>
 + ReadEventsAsync(scheduleId, cellId):
   Task<IReadOnlyList<DeviceEvent>>
-```
-
-```text
 «Infrastructure»
 EventStorage
-
 - database: LocalDatabase
-
 + «implements IEventStorage»
-```
-
-```text
+«ссылка · 02»
+Session
+«ссылка · 04»
+Schedule
+«ссылка · 04»
+ScheduleEntry
+«ссылка · 07»
+StatisticsFilter
+«ссылка · 04»
+ScheduleTemplate
+«ссылка · 06»
+DeviceEvent
 «Infrastructure»
 LocalDatabase
-
-- databasePath: string
-
+- _databasePath: string
+- _options: DbContextOptions<ClientDbContext>
 + InitializeAsync(): Task
-+ OpenConnection(): SqliteConnection
++ CreateContext(): ClientDbContext
+• Один LocalDatabase на приложение. Каждый вызов хранилища получает короткоживущий ClientDbContext. InitializeAsync вызывает MigrateAsync.
+• DeviceStorage сохраняет защищённый токен и CellCount одним SaveChangesAsync. EventStorage дедуплицирует по PK DeviceEvents.EventId.
+• Активация нового плана и закрытие предыдущего входят в одну транзакцию. Параметр ClosedAt допускает null.
+Ассоциация — сплошная  |  Зависимость — пунктир  |  Реализация / наследование — треугольник  |  Композиция — чёрный ромб
+«Infrastructure»
+ClientDbContext
++ ClientDbContext(options)
+# OnModelCreating(builder)
+«EF Core»
+DbContext
 ```
 
 ## 09 · WPF: запуск, навигация и вход
 
-09 · WPF: запуск, навигация и вход
-
-MVVM · App собирает зависимости, MainViewModel управляет навигацией, View отображает данные.
+[09_client_classes.svg](client/09_client_classes.svg)
 
 ```text
+09 · WPF: запуск, навигация и вход
+MVVM · App собирает зависимости, MainViewModel управляет навигацией, View отображает данные.
 «WPF · composition root»
 App
-
-- pollingCancellation: CancellationTokenSource?
-- pollingTask: Task?
-
-+ OnStartup(e)
-+ OnExit(e)
-- BuildServices()
-- StartPolling()
+- _pollingCancellation: CancellationTokenSource?
+- _pollingTask: Task?
+- _polledSession: Session?
+- _session: SessionContext?
+# OnStartup(e)
+# OnExit(e)
+- OnSessionChanged(sender, e)
+- ReconcilePollingAsync(): Task
 - StopPollingAsync(): Task
-```
-
-```text
+- OnMainWindowClosing(sender, e)
 «WPF View»
 MainWindow
-
 + DataContext: MainViewModel
-```
-
-```text
 MainViewModel
-
-+ CurrentViewModel: ViewModelBase
-- auth: AuthenticationManager
-
++ CurrentViewModel: ViewModelBase?
+- _auth: AuthenticationManager
+- _schedule: ScheduleManager
+- _loading: LoadingManager
+- _statistics: StatisticsManager
+- _eventStorage: IEventStorage
 + ShowLogin()
 + ShowChangePassword()
 + ShowSchedule()
-+ ShowLoading()
++ ShowScheduleEditor(draft,
+hasSavedDraft)
++ ShowLoading(schedule, message =
+null)
 + ShowStatistics()
 + NavigateTo(viewModel)
-```
-
-```text
 «abstract»
 ViewModelBase
-
-+ PropertyChanged: event
-
-# OnPropertyChanged(name)
-```
-
-```text
++ PropertyChanged:
+PropertyChangedEventHandler?
+# OnPropertyChanged(name =
+null)
 «WPF View»
 LoginView
-
 + DataContext: LoginViewModel
-```
-
-```text
 «WPF View»
 ChangePasswordView
-
 + DataContext: ChangePasswordViewModel
-```
-
-```text
 LoginViewModel
-
 + Login: string
 + Error: string?
 + IsBusy: bool
 + LoginCommand: ICommand
-
 - LoginAsync(password): Task
-```
-
-```text
 ChangePasswordViewModel
-
 + IsBusy: bool
++ Error: string?
 + Instruction: string
++ CanSubmit: bool
 + ChangePasswordCommand: ICommand
-
++ BackToLogin()
 - ChangePasswordAsync(password): Task
+«ссылка · 02»
+AuthenticationManager
+«ссылка · 06»
+EventsReceiver
+«WPF»
+Application
+«interface · .NET»
+INotifyPropertyChanged
+• App собирает LocalDatabase, хранилища, транспорт, Core и MainViewModel. MainWindow использует WPF DataTemplates для CurrentViewModel.
+• SessionChanged ставит сверку в Dispatcher. App отменяет и дожидается polling до запуска новой задачи или освобождения HTTP.
+• LoginViewModel и ChangePasswordViewModel принимают пароль через AsyncPasswordCommand. Core не зависит от WPF.
+Ассоциация — сплошная  |  Зависимость — пунктир  |  Реализация / наследование — треугольник  |  Композиция — чёрный ромб
 ```
-
-• App создаёт LocalDatabase, DeviceStorage, ScheduleStorage, TemplateStorage, EventStorage и IApiDeviceClient, затем менеджеры Core и ViewModel.
-• MainWindow отображает CurrentViewModel через DataTemplates. MainViewModel переключает экраны; LoginViewModel и ChangePasswordViewModel передают результат
-навигации.
-• App управляет polling по жизненному циклу сессии: отменяет цикл при выходе, не ожидает завершения этого же цикла из его собственного обработчика.
-• ICommand и INotifyPropertyChanged относятся только к представлению. Core не вызывает Dispatcher или MessageBox.
 
 ## 10 · WPF: рабочие экраны
 
-10 · WPF: рабочие экраны
-
-MVVM · тонкие ViewModel используют менеджеры Core; Views связываются через DataContext.
+[10_client_classes.svg](client/10_client_classes.svg)
 
 ```text
+10 · WPF: рабочие экраны
+MVVM · тонкие ViewModel используют менеджеры Core; Views связываются через DataContext.
 «WPF View»
 ScheduleView
-
 + DataContext: ScheduleViewModel
-```
-
-```text
 «WPF View»
 ScheduleEditorView
-
 + DataContext: ScheduleEditorViewModel
-```
-
-```text
 «WPF View»
 LoadingView
-
 + DataContext: LoadingViewModel
-```
-
-```text
 «WPF View»
 StatisticsView
-
 + DataContext: StatisticsViewModel
-```
-
-```text
 ScheduleViewModel
-
 + Schedule: Schedule?
++ Draft: Schedule?
 + OpenEditorCommand: ICommand
 + InstallCommand: ICommand
-
++ StartLoadingCommand: ICommand
++ UpdateResultCommand: ICommand
 + RefreshAsync(): Task
-- UpdateActualStatusAsync(entryId, status): Task
-```
-
-```text
+- InstallAsync(): Task
 ScheduleEditorViewModel
-
-+ Draft: Schedule
++ Items: ObservableCollection<
+EditableScheduleEntry>
++ Templates: IReadOnlyList<
+ScheduleTemplate>
 + SaveCommand: ICommand
 + ApplyTemplateCommand: ICommand
-
++ InitializeAsync(): Task
 - SaveAsync(): Task
 - ApplyTemplateAsync(): Task
-```
-
-```text
 LoadingViewModel
-
 + Progress: LoadingProgress?
-+ IsBusy: bool
++ Rows: IReadOnlyList<LoadingRow>
++ SelectedEntryId: long?
++ SelectCommand: ICommand
++ ConfirmCommand: ICommand
 + CompleteCommand: ICommand
 + CancelCommand: ICommand
-
++ SynchronizeCommand: ICommand
 + RefreshAsync(): Task
-- SelectEntryAsync(entryId): Task
-- ConfirmLoadedAsync(entryId): Task
-```
-
-```text
++ RequestRefresh()
 StatisticsViewModel
-
-+ Filter: StatisticsFilter
 + Result: StatisticsResult?
-
++ History: IReadOnlyList<HistoryRow>
++ SelectedRow: HistoryRow?
++ Details: HistoryRow?
++ RefreshDetailsCommand: ICommand
++ UpdateStatusCommand: ICommand
 + RefreshAsync(): Task
 + ShowDetailsAsync(entryId): Task
+«ссылка · 09»
+ViewModelBase
+«ссылка · 04»
+ScheduleManager
+«ссылка · 05»
+LoadingManager
+«ссылка · 07»
+StatisticsManager
+«ссылка · 09»
+MainViewModel
+«ссылка · 08»
+IEventStorage
+• ScheduleViewModel использует ScheduleManager, LoadingManager и IEventStorage. ScheduleEditorViewModel сохраняет черновик через ScheduleManager.
+• EventsReceiver → App → MainViewModel → LoadingViewModel.RequestRefresh(). Управляющие команды загрузки вызывает LoadingManager.
+• StatisticsViewModel читает через StatisticsManager и сохраняет ручное уточнение через ScheduleManager. Views используют DataContext.
+• ScheduleViewModel передаёт Schedule.Id при сохранении статуса. StatisticsViewModel вызывает ту же операцию без ID расписания.
+Ассоциация — сплошная  |  Зависимость — пунктир  |  Реализация / наследование — треугольник  |  Композиция — чёрный ромб
 ```
-
-• ScheduleViewModel отображает актуальное расписание и статусы; ScheduleEditorViewModel редактирует черновик и вызывает прикладную валидацию.
-• LoadingViewModel реагирует на EventsReceived, обновляет состояние через LoadingManager и запрашивает подтверждение неполной загрузки.
-• Dispatcher, ICommand, диалоги и навигация используются только в WPF. Модуль UI заменяем; Core и Infrastructure не зависят от WPF.

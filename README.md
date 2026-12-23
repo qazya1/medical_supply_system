@@ -88,8 +88,9 @@ dotnet test client/MedicationSystem.sln --no-build
 ## Проектная документация
 
 - [Сценарии и предметные правила](docs/USE_CASES.md), [HTTP/JSON-контракт](docs/PROTOCOL.md), [технические соглашения](docs/IMPLEMENTATION.md)
-- [UML устройства](docs/architecture/device_classes_reference.md), [UML клиента](docs/architecture/client_classes_reference.md), [ER клиентской SQLite](docs/architecture/local_db_ER.svg)
-- [Диаграммы последовательностей](docs/sequences/SEQUENCE_REFERENCE.md), [тестирование](docs/TESTING.md), [ход реализации](docs/PROGRESS.md), [итоговый аудит](docs/FINAL_REVIEW.md)
+- Актуальные графические материалы хранятся в SVG. [Реестр технических диаграмм](docs/GRAPHICS_REGISTER.md) содержит ссылки на отдельные листы и общие сборки.
+- [Текстовое представление классов устройства](docs/architecture/device_classes_reference.md), [классов клиента](docs/architecture/client_classes_reference.md) и [полных последовательностей](docs/sequences/SEQUENCE_REFERENCE.md). [ER клиентской SQLite](docs/architecture/local_db_ER.svg).
+- [Тестирование](docs/TESTING.md), [ход реализации](docs/PROGRESS.md), [итоговый обзор реализации](docs/FINAL_REVIEW.md).
 - [Каталог существующих и планируемых тестов](docs/TEST_CATALOG.md)
 - [Задания этапов](docs/tasks/README.md) и [правила работы с репозиторием](AGENTS.md). В `docs/reference/` находятся упрощённые диаграммы для пояснительной записки.
 

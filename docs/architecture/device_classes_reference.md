@@ -1,31 +1,25 @@
 # Классы устройства
 
-Текстовое извлечение из актуальной UML; переносы строк сохранены. Ссылочные блоки и декоративные подписи не повторяются. Для уточнений реализации см. IMPLEMENTATION.md и PROTOCOL.md. Имена Python нормализуются в snake_case; C# — PascalCase.
+Текстовое представление актуальных SVG. Серые блоки на листах отсылают к определениям на соседних листах.
 
 ## 01 · Транспорт и контракты
 
-01 · Транспорт и контракты
-
-Независимые сообщения, проверка сессионной авторизации, адаптер Flask.
+[01_classes.svg](device/classes/01_classes.svg)
 
 ```text
+01 · Транспорт и контракты
+Python DTO и адаптер Flask. JSON сохраняет wire-имена messageId и clientSessionToken.
 ClientMessage
-+ messageId: int
-+ clientSessionToken: str | None
++ message_id: int
++ client_session_token: str | None
 + command: CommandType
 + data: dict | None
-+ __init__(messageId, clientSessionToken, command, data)
-```
-
-```text
++ __init__(message_id, client_session_token, command, data)
 ClientAnswer
-+ messageId: int
++ message_id: int
 + result: CommandAnswerCode
 + data: dict | None
-+ __init__(messageId, result, data)
-```
-
-```text
++ __init__(message_id, result, data)
 «enumeration»
 CommandType
 LOGIN
@@ -40,9 +34,6 @@ COMPLETE_LOADING
 CANCEL_LOADING
 GET_EVENTS
 ACKNOWLEDGE_EVENTS
-```
-
-```text
 «enumeration»
 CommandAnswerCode
 SUCCESS
@@ -55,470 +46,470 @@ INVALID_DATA
 CELL_OPEN
 BUSY
 ERROR
-```
-
-```text
 «abstract»
 ClientConnector
-- messageProcessor: CommandMessageProcessor
-+ messageProcessSession(request): response
-```
-
-```text
-HTTPClientConnector
-+ __init__(messageProcessor: CommandMessageProcessor)
-+ messageProcessSession(request): response
-- parseMessage(request): ClientMessage
-- makeResponse(answer: ClientAnswer): response
-```
-
-```text
++ message_processor:
 CommandMessageProcessor
-- device: DeviceController
-- usersManager: UsersManager
-+ __init__(device, usersManager)
-+ processMessage(message: ClientMessage): ClientAnswer
-- checkAuthorization(sessionToken: str): bool
++ message_process_session(request: Request)
+-> Response
+HTTPClientConnector
++ message_process_session(request: Request) ->
+Response
++ parse_message(request: Request) -> ClientMessage |
+ClientAnswer
++ make_response(answer: ClientAnswer) -> Response
+CommandMessageProcessor
++ device: DeviceController
++ users_manager: UsersManager
++ process_message(message: ClientMessage) ->
+ClientAnswer
++ check_authorization(session_token: str | None) -> bool
+«ссылка · 02»
+DeviceController
+«ссылка · 04»
+UsersManager
+Легенда: сплошная — ассоциация; пунктир — зависимость; треугольник — наследование; чёрный ромб — композиция; пустой — агрегация.
 ```
 
 ## 02 · Управляющее ядро
 
+[02_classes.svg](device/classes/02_classes.svg)
+
+```text
 02 · Управляющее ядро
-
-Фабрики по (тип команды, режим); один выполняющийся экземпляр; общий RLock.
-
-```text
+Фабрики по (команда, режим). Общий RLock, временный исполнитель и проверяемый доступ.
+0..1
+1
+0..1
+1
 DeviceController
-- state: DeviceState
-- stateLock: RLock
-- device: PhysicalDevice
-- currentCommand: DeviceCommandExecutor | None
-- commandExecutorFactories: dict[tuple[CommandType, DeviceState],
++ state_lock: RLock
++ state: DeviceState
++ device: PhysicalDevice
++ memory_driver: MemoryDriver
++ users_manager: UsersManager
++ schedule_manager: ScheduleManager
++ event_journal: EventJournal
++ cells_controller: CellsController
++ cells_loading_controller: CellsLoadingController | None
++ device_timer: DeviceTimer
++ current_command: DeviceCommandExecutor | None
++ command_executor_factories: dict[tuple[CommandType, DeviceState],
 Callable[[], DeviceCommandExecutor]]
-- usersManager: UsersManager
-- scheduleManager: ScheduleManager
-- cellsController: CellsController
-- cellsLoadingController: CellsLoadingController | None
-- deviceTimer: DeviceTimer
-- memoryDriver: MemoryDriver
-- eventJournal: EventJournal
-- timeSynchronized: bool
-- notifiedCells: set[int]
-- loadingRequiredNotified: bool
-+ __init__(device, memoryDriver, usersManager,
-scheduleManager, eventJournal, stateLock)
-+ initialize()
++ time_synchronized: bool
++ notified_cells: set[int]
++ loading_required_notified: bool
+- _storage_failed: bool
+- _invalid_execution_clock: bool
++ initialize(factory_login=None, factory_password=None, *,
+start_timer=True)
 + shutdown()
-+ commandExecution(message: ClientMessage): ClientAnswer
-+ receivePhysicalEvent(event: PhysicalEvent)
-+ onTimerTick()
-+ installSchedule(schedule: Schedule): CommandAnswerCode
-+ finishSchedule(scheduleId: int): CommandAnswerCode
-+ startLoading(scheduleId: int): CommandAnswerCode
-+ completeLoading(scheduleId: int): CommandAnswerCode
-+ cancelLoading(scheduleId: int): CommandAnswerCode
-+ selectLoadingCell(scheduleId: int, cellId: int): CommandAnswerCode
-+ setDeviceTime(currentTime: datetime): CommandAnswerCode
-+ getState(): DeviceStateInfo
-- createCommandExecutor(commandType): DeviceCommandExecutor | None
-- releaseCommand()
-- registerCommandExecutorFactories()
-- pushingButtonProcessing()
-- changeState(newState: DeviceState)
-- createLoadingController()
-- destroyLoadingController()
-- initAllFromMemory()
-- saveRuntimeState(events: list[DeviceEvent])
-- makeEvent(type, data): DeviceEvent
-```
-
-```text
++ command_execution(message: ClientMessage) -> ClientAnswer
++ receive_physical_event(event: PhysicalEvent) -> bool
++ can_open_cell(cell_id: int) -> bool
+- _execution_ready(due_ids: set[int] | None = None) -> bool
++ on_timer_tick()
++ install_schedule(schedule: Schedule) -> CommandAnswerCode
++ start_loading(schedule_id: int) -> CommandAnswerCode
++ select_loading_cell(schedule_id: int, cell_id: int) -> CommandAnswerCode
++ set_device_time(current_time: datetime) -> CommandAnswerCode
++ complete_loading(schedule_id: int) -> CommandAnswerCode
++ cancel_loading(schedule_id: int) -> CommandAnswerCode
++ finish_schedule(schedule_id: int) -> CommandAnswerCode
++ get_state() -> DeviceStateInfo
++ init_all_from_memory()
++ save_runtime_state(events: list[DeviceEvent])
+- _persist_change(events, before=None, previous=None) -> bool
++ create_command_executor(command_type) -> DeviceCommandExecutor
+| None
++ release_command()
 «enumeration»
 DeviceState
 IDLE
 EXECUTION
 LOADING
 AWAITING_LOADING
-```
-
-```text
 «abstract»
 DeviceCommandExecutor
 + execute(message: ClientMessage): ClientAnswer
-```
-
-```text
 «data»
 DeviceStateInfo
 + mode: DeviceState
-+ scheduleId: int | None
-+ cellsStates: list[CellState]
-+ selectedCellId: int | None
-+ loadingOpenedCells: list[int] | None
-+ timeSynchronized: bool
++ schedule_id: int | None
++ cells_states: list[CellState]
++ selected_cell_id: int | None
++ loading_opened_cells: list[int] | None
++ time_synchronized: bool
+«ссылка · 03»
+PhysicalDevice
+«ссылка · 04»
+UsersManager
+«ссылка · 04»
+ScheduleManager
+«ссылка · 04»
+MemoryDriver
+«ссылка · 07»
+EventJournal
+«ссылка · 08»
+RLock
+«ссылка · 03»
+CellsController
+«ссылка · 03»
+CellsLoadingController
+«ссылка · 03»
+DeviceTimer
+«ссылка · 01»
+CommandType
+«ссылка · 01»
+ClientMessage
+«ссылка · 01»
+ClientAnswer
+«ссылка · 01»
+CommandAnswerCode
+«ссылка · 04»
+DeviceRuntimeState
+«ссылка · 03»
+PhysicalEvent
+«ссылка · 07»
+DeviceEvent
+«ссылка · 03»
+CellOperationResult
+«ссылка · 04»
+Schedule
+«ссылка · 05»
+ChangePasswordCommandExecutor
+Легенда: сплошная — ассоциация; пунктир — зависимость; треугольник — наследование; чёрный ромб — композиция; пустой — агрегация.
 ```
 
 ## 03 · Физическая модель и таймер
 
+[03_classes.svg](device/classes/03_classes.svg)
+
+```text
 03 · Физическая модель и таймер
-
-Замки и физические действия; выбранная ячейка и очередь в CellsController.
-
-```text
+Допуск до открытия. Разрешение и отказ светятся 1 с, сигнал приёма 2 с.
 PhysicalDevice
-- allowLEDstate: bool
-- disableLEDstate: bool
-- cellsRealStates: list[CellState]
-+ __init__(cellCount: int)
-+ flashingAllowLED()
-+ flashingDisableLED()
-+ signalIntakeDue()
-+ seeAllowLEDState(): bool
-+ seeDisableLEDState(): bool
-+ unlockCell(cellId: int): bool
-+ lockCell(cellId: int): bool
-+ lockAllCells(): bool
-+ getCellState(cellId: int): CellState
-+ getCellsStates(): list[CellState]
-+ getCellCount(): int
-+ simulateCellOpening(cellId: int): bool
-+ simulateCellClosing(cellId: int): bool
-```
-
-```text
++ cells_real_states: list[CellState]
+- _allow_until: float
+- _deny_until: float
+- _intake_until: float
++ flashing_allow_led()
++ flashing_disable_led()
++ signal_intake_due()
++ see_allow_led_state() -> bool
++ see_disable_led_state() -> bool
++ see_intake_signal() -> bool
++ is_valid_cell(cell_id: int) -> bool
++ lock_cell(cell_id: int) -> bool
++ unlock_cell(cell_id: int) -> bool
++ lock_all_cells() -> bool
++ get_cell_state(cell_id: int) ->
+CellState
++ get_cells_states() -> list[CellState]
++ get_cell_count() -> int
++ simulate_cell_opening(cell_id: int)
+-> bool
++ simulate_cell_closing(cell_id: int) ->
+bool
++ restore_cell_states(states: list[
+CellState])
 PhysicalEventsDetector
-- device: DeviceController
-+ __init__(device: DeviceController)
-+ detectPushingButton()
-+ detectOpeningUnlockedCell(cellId: int)
-+ detectClosingUnlockedCell(cellId: int)
-```
-
-```text
++ device: DeviceController
++ can_open_cell(cell_id: int) -> bool
++ detect_pushing_button() -> bool
++ detect_opening_unlocked_cell(cell_id:
+int) -> bool
++ detect_closing_unlocked_cell(cell_id:
+int) -> bool
 PhysicalDeviceInterface
-- device: PhysicalDevice
-- detector: PhysicalEventsDetector
-- stateLock: RLock
-+ __init__(device, detector, stateLock)
-+ pushButton()
-+ seeAllowLEDState(): bool
-+ seeDisableLEDState(): bool
-+ openUnlockedCell(cellId: int): bool
-+ closeUnlockedCell(cellId: int): bool
-+ getCellsStates(): list[CellState]
-```
-
-```text
++ device: PhysicalDevice
++ detector: PhysicalEventsDetector
++ state_lock: RLock
++ push_button() -> bool
++ see_allow_led_state() -> bool
++ see_disable_led_state() -> bool
++ see_intake_signal() -> bool
++ open_unlocked_cell(cell_id: int) ->
+bool
++ close_unlocked_cell(cell_id: int) ->
+bool
++ get_cells_states() -> list[CellState]
 «enumeration»
 PhysicalEventType
 BUTTON_PRESSED
 OPENED_UNLOCKED_CELL
 CLOSED_UNLOCKED_CELL
-```
-
-```text
 «data»
 PhysicalEvent
 + event: PhysicalEventType
-+ cellId: int | None
-+ __init__(event, cellId)
-```
-
-```text
++ cell_id: int | None
++ __init__(event, cell_id)
 «enumeration»
 CellState
 LOCKED
 UNLOCKED
 OPENED
-```
-
-```text
 DeviceTimer
-- onTick: Callable[[], None]
-- baseTime: datetime
-- baseMonotonicTime: float
-- stopEvent: Event
-- thread: Thread | None
-+ __init__(onTick)
-+ getTime(): datetime
-+ setTime(newTime: datetime)
-+ restoreClock(offset: float | None)
-+ getClockOffset(): float | None
++ on_tick: Callable[[], None] |
+None
+- _base_time: datetime
+- _base_monotonic_time: float
+- _has_offset: bool
+- _stop_event: Event
+- _thread: Thread | None
++ get_time() -> datetime
++ set_time(new_time: datetime)
++ restore_clock(offset: float |
+None)
++ get_clock_offset() -> float |
+None
 + start()
 + run()
 + stop()
-```
-
-```text
 CellsController
-- device: PhysicalDevice
-- cellsStates: list[CellState]
-- availableCells: list[int]
-- openedCells: set[int]
-- selectedCellId: int | None
-+ __init__(device: PhysicalDevice)
-+ addAvailableCell(cellId: int): bool
-+ selectLoadingCell(cellId: int): CellOperationResult
-+ unlockSelectedCell(): CellOperationResult
-+ unlockNextAvailableCell(): CellOperationResult
-+ lockCell(cellId: int): CellOperationResult
-+ unlockCell(cellId: int): CellOperationResult
-+ lockAllCells(): CellOperationResult
-+ onCellOpened(cellId: int, execution: bool)
-+ onCellClosed(cellId: int): CellOperationResult
-+ hasOpenCells(): bool
-+ getCellsStates(): list[CellState]
-+ getSelectedCell(): int | None
-+ clearSelection()
-+ resetAccess()
-+ restoreAccess(availableCells, openedCells, selectedCellId)
-+ reconcilePhysicalStates()
-```
-
-```text
++ device: PhysicalDevice
++ cells_states: list[CellState]
++ available_cells: list[int]
++ opened_cells: set[int]
++ selected_cell_id: int | None
++ add_available_cell(cell_id: int) -> bool
++ select_loading_cell(cell_id: int) -> CellOperationResult
++ unlock_selected_cell() -> CellOperationResult
++ unlock_next_available_cell() -> CellOperationResult
++ lock_cell(cell_id: int) -> CellOperationResult
++ unlock_cell(cell_id: int) -> CellOperationResult
++ lock_all_cells() -> CellOperationResult
++ on_cell_opened(cell_id: int, execution: bool) -> bool
++ on_cell_closed(cell_id: int, execution: bool = False) ->
+CellOperationResult
++ restore_execution_selection()
++ has_open_cells() -> bool
++ get_cells_states() -> list[CellState]
++ get_selected_cell() -> int | None
++ clear_selection()
++ reset_access()
++ restore_access(available_cells, opened_cells,
+selected_cell_id)
++ reconcile_physical_states()
 CellsLoadingController
-- cellsWasOpened: list[bool]
-+ __init__(cellCount: int)
-+ cellOpenRegister(cellId: int)
-+ getCellsOpenedInfo(): list[int]
-+ restoreOpenedCells(cellIds: list[int])
-```
-
-```text
++ cells_was_opened: list[bool]
++ cell_open_register(cell_id: int)
++ get_cells_opened_info() -> list[int]
++ restore_opened_cells(cell_ids: list[
+int])
 «data»
 CellOperationResult
 + success: bool
-+ changes: list[tuple[int, CellState]]
++ changes: list[tuple[int,
+CellState]]
 + error: str | None
++ failed_cell_id: int | None
+«ссылка · 08»
+RLock
+«ссылка · 02»
+DeviceController
+Легенда: сплошная — ассоциация; пунктир — зависимость; треугольник — наследование; чёрный ромб — композиция; пустой — агрегация.
 ```
 
 ## 04 · Менеджеры и память
 
+[04_classes.svg](device/classes/04_classes.svg)
+
+```text
 04 · Менеджеры и память
-
-Данные расписания, хеширование, атомарное сохранение снимка и журнала.
-
-```text
+SQLite: единая транзакция на операцию. Снимок хранит выбор загрузки, выбор EXECUTION выводится из замка.
+0..1
+1..*
 UsersManager
-- memoryDriver: MemoryDriver
-- temporaryTokenHash: str | None
-- temporaryTokenExpiresAt: float | None
-+ __init__(memoryDriver: MemoryDriver)
-+ login(login: str, password: str): tuple[CommandAnswerCode, str | None,
++ memory_driver: MemoryDriver
++ temporary_token_hash: str | None
++ temporary_token_expires_at: float | None
++ login(login: str, password: str) -> tuple[CommandAnswerCode, str | None,
 datetime | None]
-+ validateSession(token: str): bool
-+ validateTemporaryToken(token: str): bool
-+ preparePassword(newPassword: str): dict
-+ changePassword(token: str, credentials: dict): tuple[CommandAnswerCode,
-str | None, datetime | None]
-+ ensureFactoryCredentials()
-- hashPassword(password: str, salt: bytes): bytes
-- createSessionToken(): tuple[str, datetime]
-- createTemporaryToken(): str
-- revokeSessionToken()
-- revokeTemporaryToken()
-```
-
-```text
++ validate_session(token: str) -> bool
++ validate_temporary_token(token: str) -> bool
++ prepare_password_change(password: str) -> dict[str, Any] | None
++ change_password(token: str, credentials: dict[str, Any]) -> tuple[
+CommandAnswerCode, str | None, datetime | None]
++ ensure_factory_credentials(login: str | None, password: str | None)
 MemoryDriver
-- databasePath: str
-+ __init__(databasePath: str)
-+ transaction(): ContextManager
-+ readCredentials(): dict | None
-+ writeCredentials(credentials: dict)
-+ readSessionToken(): tuple[str, datetime] | None
-+ writeSessionToken(tokenHash: str, expiresAt: datetime)
-+ deleteSessionToken()
-+ readSchedule(): Schedule | None
-+ writeSchedule(schedule: Schedule)
-+ deleteSchedule()
-+ readRuntimeState(): DeviceRuntimeState | None
-+ writeRuntimeState(state: DeviceRuntimeState)
-+ appendEvent(event: DeviceEvent): int
-+ readPendingEvents(limit: int): list[DeviceEvent]
-+ acknowledgeEvent(eventId: int)
++ database_path: str
++ initialize()
++ transaction() -> Iterator[None]
++ read_credentials() -> dict[str, Any] | None
++ write_credentials(credentials: dict[str, Any])
++ read_session_token() -> tuple[str, datetime] | None
++ write_session_token(token_hash: str, expires_at:
+datetime)
++ delete_session_token()
++ read_schedule() -> Schedule | None
++ write_schedule(schedule: Schedule)
++ delete_schedule()
++ read_runtime_state() -> DeviceRuntimeState | None
++ write_runtime_state(state: DeviceRuntimeState)
++ append_event(event: DeviceEvent) -> int
++ read_pending_events(limit: int) -> list[DeviceEvent]
++ acknowledge_event(event_id: int)
 + close()
-```
-
-```text
 ScheduleManager
-- memoryDriver: MemoryDriver
-- cellCount: int
-- schedule: Schedule | None
-+ __init__(memoryDriver: MemoryDriver, cellCount: int)
-+ getSchedule(): Schedule | None
-+ setSchedule(schedule: Schedule)
-+ finishSchedule(scheduleId: int)
-+ validateSchedule(schedule: Schedule): bool
-+ restoreSchedule()
-+ getDueEntries(currentTime: datetime): list[ScheduleEntry]
-```
-
-```text
++ memory_driver: MemoryDriver
++ cell_count: int
++ schedule: Schedule | None
++ get_schedule() -> Schedule | None
++ set_schedule(schedule: Schedule)
++ finish_schedule(schedule_id: int)
++ validate_schedule(schedule: Schedule) -> bool
++ write_schedule()
++ restore_schedule()
++ get_due_entries(current_time: datetime) -> list[
+ScheduleEntry]
 Schedule
 + id: int
 + entries: list[ScheduleEntry]
 + __init__(id: int, entries: list[ScheduleEntry])
-```
-
-```text
 ScheduleEntry
-+ appointmentTime: datetime
-+ cellId: int
-+ __init__(appointmentTime: datetime, cellId: int)
-```
-
-```text
++ appointment_time: datetime
++ cell_id: int
++ __init__(appointment_time: datetime, cell_id: int)
 «data»
 DeviceRuntimeState
 + mode: DeviceState
-+ scheduleId: int | None
-+ availableCells: list[int]
-+ openedCells: list[int]
-+ selectedLoadingCellId: int | None
-+ loadingOpenedCells: list[int]
-+ notifiedCells: list[int]
-+ loadingRequiredNotified: bool
-+ timeSynchronized: bool
-+ clockOffset: float | None
++ schedule_id: int | None
++ available_cells: list[int]
++ opened_cells: list[int]
++ selected_loading_cell_id: int | None
++ loading_opened_cells: list[int]
++ notified_cells: list[int]
++ loading_required_notified: bool
++ time_synchronized: bool
++ clock_offset: float | None
++ physical_cell_states: list[CellState]
+«ссылка · 07»
+DeviceEvent
+«ссылка · 02»
+DeviceState
+Легенда: сплошная — ассоциация; пунктир — зависимость; треугольник — наследование; чёрный ромб — композиция; пустой — агрегация.
 ```
 
 ## 05 · Исполнители: вход и состояние
 
+[05_classes.svg](device/classes/05_classes.svg)
+
+```text
 05 · Исполнители: вход и состояние
-
 Смена пароля — один блокирующий HTTP-запрос; ожидание Event без RLock.
-
-```text
 LoginCommandExecutor
-- usersManager: UsersManager
-- cellCount: int
-+ __init__(usersManager, cellCount)
++ users_manager: UsersManager
++ cell_count: int
++ __init__(users_manager, cell_count)
 + execute(message: ClientMessage): ClientAnswer
-- login(token, expiresAt): ClientAnswer
-- firstLogin(temporaryToken): ClientAnswer
-```
-
-```text
+- _login(token, expires_at): ClientAnswer
+- _first_login(temporary_token): ClientAnswer
 ChangePasswordCommandExecutor
-- usersManager: UsersManager
-- cellCount: int
-- stateLock: RLock
-- hardwareAccepted: Event
-- awaitingConfirmation: bool
-- confirmationDeadline: float
-- temporaryToken: str | None
-- pendingCredentials: dict | None
-+ __init__(usersManager, cellCount, stateLock)
-+ execute(message: ClientMessage): ClientAnswer
-+ isAwaitingConfirmation(): bool
-+ ackHardwareAccept()
-- changePassword(token, newPassword): ClientAnswer
-```
-
-```text
++ users_manager: UsersManager
++ cell_count: int
++ state_lock: RLock
++ hardware_accepted: Event
++ awaiting_confirmation: bool
++ confirmation_deadline: float
++ confirmed_at: float | None
++ temporary_token: str | None
++ pending_credentials: dict[str, Any] | None
++ execute(message: ClientMessage) -> ClientAnswer
++ is_awaiting_confirmation() -> bool
++ ack_hardware_accept()
 GetDeviceStateCommandExecutor
-- device: DeviceController
++ device: DeviceController
 + __init__(device: DeviceController)
 + execute(message: ClientMessage): ClientAnswer
-```
-
-```text
 SetDeviceTimeCommandExecutor
-- device: DeviceController
++ device: DeviceController
 + __init__(device: DeviceController)
 + execute(message: ClientMessage): ClientAnswer
+«ссылка · 02»
+DeviceCommandExecutor
+«ссылка · 04»
+UsersManager
+«ссылка · 08»
+RLock
+«ссылка · 02»
+DeviceController
+Легенда: сплошная — ассоциация; пунктир — зависимость; треугольник — наследование; чёрный ромб — композиция; пустой — агрегация.
 ```
 
 ## 06 · Исполнители: расписание и загрузка
 
+[06_classes.svg](device/classes/06_classes.svg)
+
+```text
 06 · Исполнители: расписание и загрузка
-
-Каждая команда создаёт новый объект; переходы выполняет DeviceController.
-
-```text
+Фабрика создаёт исполнителя на каждый запрос. SetSchedule строит Schedule из данных команды.
 SetScheduleCommandExecutor
-- device: DeviceController
++ device: DeviceController
 + __init__(device: DeviceController)
 + execute(message: ClientMessage): ClientAnswer
-```
-
-```text
 FinishScheduleCommandExecutor
-- device: DeviceController
++ device: DeviceController
 + __init__(device: DeviceController)
 + execute(message: ClientMessage): ClientAnswer
-```
-
-```text
 StartLoadingCommandExecutor
-- device: DeviceController
++ device: DeviceController
 + __init__(device: DeviceController)
 + execute(message: ClientMessage): ClientAnswer
-```
-
-```text
 SelectLoadingCellCommandExecutor
-- device: DeviceController
++ device: DeviceController
 + __init__(device: DeviceController)
 + execute(message: ClientMessage): ClientAnswer
-```
-
-```text
 CompleteLoadingCommandExecutor
-- device: DeviceController
++ device: DeviceController
 + __init__(device: DeviceController)
 + execute(message: ClientMessage): ClientAnswer
-```
-
-```text
 CancelLoadingCommandExecutor
-- device: DeviceController
++ device: DeviceController
 + __init__(device: DeviceController)
 + execute(message: ClientMessage): ClientAnswer
+«ссылка · 02»
+DeviceCommandExecutor
+«ссылка · 02»
+DeviceController
+«ссылка · 04»
+Schedule
+«ссылка · 04»
+ScheduleEntry
+Легенда: сплошная — ассоциация; пунктир — зависимость; треугольник — наследование; чёрный ромб — композиция; пустой — агрегация.
 ```
 
-## 07 · Регистрация и доставка событий
+## 07 · Регистрация и получение событий
 
+[07_classes.svg](device/classes/07_classes.svg)
+
+```text
 07 · Регистрация и получение событий
-
 HTTP polling: два защищённых исполнителя; события хранятся до прикладного ACK.
-
-```text
+«ссылка · 02»
+DeviceCommandExecutor
 GetEventsCommandExecutor
-- journal: EventJournal
++ journal: EventJournal
 + __init__(journal)
 + execute(message: ClientMessage): ClientAnswer
-```
-
-```text
 AcknowledgeEventsCommandExecutor
-- journal: EventJournal
++ journal: EventJournal
 + __init__(journal)
 + execute(message: ClientMessage): ClientAnswer
-```
-
-```text
 EventJournal
-- memoryDriver: MemoryDriver
-+ __init__(memoryDriver: MemoryDriver)
-+ registerEvent(event: DeviceEvent): int
-+ getPendingEvents(limit: int): list[DeviceEvent]
-+ acknowledgeEvents(eventIds: list[int])
-```
-
-```text
++ memory_driver: MemoryDriver
++ __init__(memory_driver: MemoryDriver)
++ register_event(event: DeviceEvent): int
++ get_pending_events(limit: int): list[DeviceEvent]
++ acknowledge_events(event_ids: list[int])
 «data»
 DeviceEvent
-+ eventId: int | None
-+ eventType: DeviceEventType
-+ occurredAt: datetime
-+ scheduleId: int | None
-+ deviceMode: DeviceState
++ event_id: int | None
++ event_type: DeviceEventType
++ occurred_at: datetime
++ schedule_id: int | None
++ device_mode: DeviceState
 + data: dict | None
-```
-
-```text
 «enumeration»
 DeviceEventType
 CELL_UNLOCKED
@@ -528,30 +519,66 @@ CELL_LOCKED
 INTAKE_DUE
 LOADING_REQUIRED
 DEVICE_ERROR
+«ссылка · 02»
+DeviceState
+«ссылка · 04»
+MemoryDriver
+Оба запроса проходят CMD и доступны во всех четырёх режимах при действительной сессии. GetEvents не удаляет записи. AcknowledgeEvents удаляет сохранённые event_id идемпотентно. EventJournal вызывает
+MemoryDriver.acknowledge_event() для каждого ID в одной транзакции.
+Сплошная — ассоциация; пунктир — зависимость; треугольник — наследование. Серые блоки — ссылки на определения.
 ```
-
-Оба запроса проходят CMD и доступны во всех четырёх режимах при действительной сессии. GetEvents не удаляет записи. AcknowledgeEvents подтверждает сохранённые eventId идемпотентно; EventJournal вызывает MemoryDriver.acknowledgeEvent() для каждого ID в одной транзакции.
 
 ## 08 · Точка сборки и запуска
 
-08 · Точка сборки и запуска
-
-main.py — модуль сборки. Фоновая отправка HTTP-событий отсутствует.
+[08_classes.svg](device/classes/08_classes.svg)
 
 ```text
+«create»
+«create»
+«create»
+«create»
+«create»
+«create»
+«create»
+«create»
+«create»
+«create»
+«create»
+«create»
+08 · Точка сборки и запуска
+create_app собирает Flask. main включает таймер и вызывает shutdown при выходе.
 «module»
 main.py
++ create_app(database_path, cell_count=7,
+factory_login=None, factory_password=None,
+*, start_timer=False) -> Flask
 + main()
-+ registerClientEndpoints(app, connector)
-+ registerPhysicalEndpoints(app, interface)
-```
-
-```text
++ register_client_endpoints(app, connector)
++ register_physical_endpoints(app, interface)
 «external»
 RLock
-```
-
-```text
 «external»
 Flask
+«ссылка · 04»
+MemoryDriver
+«ссылка · 03»
+PhysicalDevice
+«ссылка · 04»
+UsersManager
+«ссылка · 04»
+ScheduleManager
+«ссылка · 07»
+EventJournal
+«ссылка · 02»
+DeviceController
+«ссылка · 01»
+CommandMessageProcessor
+«ссылка · 01»
+HTTPClientConnector
+«ссылка · 03»
+PhysicalEventsDetector
+«ссылка · 03»
+PhysicalDeviceInterface
+Легенда: сплошная — ассоциация; пунктир — зависимость; треугольник — наследование; чёрный ромб —
+композиция; пустой — агрегация.
 ```

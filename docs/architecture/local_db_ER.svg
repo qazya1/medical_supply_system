@@ -1,215 +1,234 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="1110" viewBox="0 0 1460 1110" font-family="DejaVu Sans, Arial, sans-serif">
-<rect x="0" y="0" width="1460" height="1110" rx="0" fill="#ffffff" stroke="none"/>
-<text x="50" y="43" font-size="27" fill="#243447" font-weight="600" text-anchor="start">MedicationSystem · ER-модель локальной БД</text>
-<text x="50" y="70" font-size="15" fill="#526579" font-weight="400" text-anchor="start">Клиентское приложение  /  SQLite  /  логическая схема с типами хранения</text>
-<text x="50" y="108" font-size="15" fill="#315c82" font-weight="600" text-anchor="start">РАСПИСАНИЯ  ·  ScheduleStorage</text>
-<text x="50" y="452" font-size="12" fill="#3d756a" font-weight="600" text-anchor="start">СОБЫТИЯ  ·  EventStorage</text>
-<text x="535" y="452" font-size="15" fill="#625b87" font-weight="600" text-anchor="start">УСТРОЙСТВО И СЕССИЯ  ·  DeviceStorage</text>
-<text x="50" y="782" font-size="15" fill="#926c37" font-weight="600" text-anchor="start">ШАБЛОНЫ  ·  TemplateStorage</text>
-<polyline points="440,186 535,186" fill="none" stroke="#526579" stroke-width="1.7" />
-<text x="452" y="176" font-size="12" fill="#405267" font-weight="600" text-anchor="start">1</text>
-<text x="521" y="176" font-size="12" fill="#405267" font-weight="600" text-anchor="end">0..*</text>
-<polyline points="925,186 1020,186" fill="none" stroke="#526579" stroke-width="1.7" />
-<text x="937" y="176" font-size="12" fill="#405267" font-weight="600" text-anchor="start">1</text>
-<text x="1006" y="176" font-size="12" fill="#405267" font-weight="600" text-anchor="end">0..*</text>
-<polyline points="440,860 535,860" fill="none" stroke="#526579" stroke-width="1.7" />
-<text x="452" y="850" font-size="12" fill="#405267" font-weight="600" text-anchor="start">1</text>
-<text x="521" y="850" font-size="12" fill="#405267" font-weight="600" text-anchor="end">1..*</text>
-<polyline points="925,860 1020,860" fill="none" stroke="#526579" stroke-width="1.7" />
-<text x="937" y="850" font-size="12" fill="#405267" font-weight="600" text-anchor="start">1</text>
-<text x="1006" y="850" font-size="12" fill="#405267" font-weight="600" text-anchor="end">1..*</text>
-<polyline points="925,531 1020,531" fill="none" stroke="#526579" stroke-width="1.7" />
-<text x="937" y="521" font-size="12" fill="#405267" font-weight="600" text-anchor="start">1</text>
-<text x="1006" y="521" font-size="12" fill="#405267" font-weight="600" text-anchor="end">0..1</text>
-<polyline points="245,266 245,475" fill="none" stroke="#3d756a" stroke-width="1.7" stroke-dasharray="6 4"/>
-<text x="255" y="283" font-size="12" fill="#405267" font-weight="600" text-anchor="start">0..1</text>
-<text x="255" y="464" font-size="12" fill="#405267" font-weight="600" text-anchor="start">0..*</text>
-<polyline points="730,389 730,430 375,430 375,475" fill="none" stroke="#3d756a" stroke-width="1.7" stroke-dasharray="6 4"/>
-<text x="742" y="404" font-size="12" fill="#405267" font-weight="600" text-anchor="start">0..1</text>
-<text x="386" y="463" font-size="12" fill="#405267" font-weight="600" text-anchor="start">0..*</text>
-<text x="260" y="340" font-size="12" fill="#3d756a" font-weight="400" text-anchor="start">по ScheduleId</text>
-<text x="510" y="421" font-size="12" fill="#3d756a" font-weight="400" text-anchor="start">по (ScheduleId, CellId)</text>
-<rect x="50" y="130" width="390" height="136" rx="5" fill="#ffffff" stroke="#315c82"/>
-<rect x="51" y="131" width="388" height="37" rx="0" fill="#315c82" stroke="4"/>
-<text x="64" y="155" font-size="17" fill="white" font-weight="600" text-anchor="start">Schedules</text>
-<rect x="51" y="168" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="62" y="185" font-size="11" fill="#315c82" font-weight="600" text-anchor="start">PK</text>
-<text x="126" y="185" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Id</text>
-<text x="428" y="185" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<text x="62" y="210" font-size="11" fill="#315c82" font-weight="600" text-anchor="start"></text>
-<text x="126" y="210" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Status</text>
-<text x="428" y="210" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
-<rect x="51" y="218" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="62" y="235" font-size="11" fill="#315c82" font-weight="600" text-anchor="start"></text>
-<text x="126" y="235" font-size="14" fill="#243447" font-weight="400" text-anchor="start">ClosedAt</text>
-<text x="428" y="235" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT?</text>
-<rect x="51" y="243" width="388" height="23" rx="0" fill="#eef2f6" stroke="none"/>
-<text x="62" y="259" font-size="11" fill="#405267" font-weight="400" text-anchor="start">UQ partial: один Active, один Draft</text>
-<rect x="535" y="130" width="390" height="259" rx="5" fill="#ffffff" stroke="#315c82"/>
-<rect x="536" y="131" width="388" height="37" rx="0" fill="#315c82" stroke="4"/>
-<text x="549" y="155" font-size="17" fill="white" font-weight="600" text-anchor="start">ScheduleEntries</text>
-<rect x="536" y="168" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="547" y="185" font-size="11" fill="#315c82" font-weight="600" text-anchor="start">PK</text>
-<text x="611" y="185" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Id</text>
-<text x="913" y="185" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<text x="547" y="210" font-size="11" fill="#315c82" font-weight="600" text-anchor="start">FK</text>
-<text x="611" y="210" font-size="14" fill="#243447" font-weight="400" text-anchor="start">ScheduleId</text>
-<text x="913" y="210" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<rect x="536" y="218" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="547" y="235" font-size="11" fill="#315c82" font-weight="600" text-anchor="start"></text>
-<text x="611" y="235" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Position</text>
-<text x="913" y="235" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<text x="547" y="260" font-size="11" fill="#315c82" font-weight="600" text-anchor="start"></text>
-<text x="611" y="260" font-size="14" fill="#243447" font-weight="400" text-anchor="start">AppointmentTime</text>
-<text x="913" y="260" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
-<rect x="536" y="268" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="547" y="285" font-size="11" fill="#315c82" font-weight="600" text-anchor="start"></text>
-<text x="611" y="285" font-size="14" fill="#243447" font-weight="400" text-anchor="start">CellId</text>
-<text x="913" y="285" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER?</text>
-<text x="547" y="310" font-size="11" fill="#315c82" font-weight="600" text-anchor="start"></text>
-<text x="611" y="310" font-size="14" fill="#243447" font-weight="400" text-anchor="start">ActualStatus</text>
-<text x="913" y="310" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
-<rect x="536" y="318" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="547" y="335" font-size="11" fill="#315c82" font-weight="600" text-anchor="start"></text>
-<text x="611" y="335" font-size="14" fill="#243447" font-weight="400" text-anchor="start">LoadingConfirmed</text>
-<text x="913" y="335" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<rect x="536" y="343" width="388" height="23" rx="0" fill="#eef2f6" stroke="none"/>
-<text x="547" y="359" font-size="11" fill="#405267" font-weight="400" text-anchor="start">UQ (ScheduleId, Position)</text>
-<rect x="536" y="366" width="388" height="23" rx="0" fill="#eef2f6" stroke="none"/>
-<text x="547" y="382" font-size="11" fill="#405267" font-weight="400" text-anchor="start">UQ (ScheduleId, CellId)</text>
-<rect x="1020" y="130" width="390" height="161" rx="5" fill="#ffffff" stroke="#315c82"/>
-<rect x="1021" y="131" width="388" height="37" rx="0" fill="#315c82" stroke="4"/>
-<text x="1034" y="155" font-size="17" fill="white" font-weight="600" text-anchor="start">ScheduleDoses</text>
-<rect x="1021" y="168" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="1032" y="185" font-size="11" fill="#315c82" font-weight="600" text-anchor="start">PK/FK</text>
-<text x="1096" y="185" font-size="14" fill="#243447" font-weight="400" text-anchor="start">EntryId</text>
-<text x="1398" y="185" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<text x="1032" y="210" font-size="11" fill="#315c82" font-weight="600" text-anchor="start">PK</text>
-<text x="1096" y="210" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Position</text>
-<text x="1398" y="210" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<rect x="1021" y="218" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="1032" y="235" font-size="11" fill="#315c82" font-weight="600" text-anchor="start"></text>
-<text x="1096" y="235" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Name</text>
-<text x="1398" y="235" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
-<text x="1032" y="260" font-size="11" fill="#315c82" font-weight="600" text-anchor="start"></text>
-<text x="1096" y="260" font-size="14" fill="#243447" font-weight="400" text-anchor="start">TabletCount</text>
-<text x="1398" y="260" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<rect x="1021" y="268" width="388" height="23" rx="0" fill="#eef2f6" stroke="none"/>
-<text x="1032" y="284" font-size="11" fill="#405267" font-weight="400" text-anchor="start">CHECK TabletCount &gt; 0</text>
-<rect x="50" y="475" width="390" height="236" rx="5" fill="#ffffff" stroke="#3d756a"/>
-<rect x="51" y="476" width="388" height="37" rx="0" fill="#3d756a" stroke="4"/>
-<text x="64" y="500" font-size="17" fill="white" font-weight="600" text-anchor="start">DeviceEvents</text>
-<rect x="51" y="513" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="62" y="530" font-size="11" fill="#3d756a" font-weight="600" text-anchor="start">PK</text>
-<text x="126" y="530" font-size="14" fill="#243447" font-weight="400" text-anchor="start">EventId</text>
-<text x="428" y="530" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<text x="62" y="555" font-size="11" fill="#3d756a" font-weight="600" text-anchor="start"></text>
-<text x="126" y="555" font-size="14" fill="#243447" font-weight="400" text-anchor="start">EventType</text>
-<text x="428" y="555" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
-<rect x="51" y="563" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="62" y="580" font-size="11" fill="#3d756a" font-weight="600" text-anchor="start"></text>
-<text x="126" y="580" font-size="14" fill="#243447" font-weight="400" text-anchor="start">OccurredAt</text>
-<text x="428" y="580" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
-<text x="62" y="605" font-size="11" fill="#3d756a" font-weight="600" text-anchor="start">REF</text>
-<text x="126" y="605" font-size="14" fill="#243447" font-weight="400" text-anchor="start">ScheduleId</text>
-<text x="428" y="605" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER?</text>
-<rect x="51" y="613" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="62" y="630" font-size="11" fill="#3d756a" font-weight="600" text-anchor="start"></text>
-<text x="126" y="630" font-size="14" fill="#243447" font-weight="400" text-anchor="start">DeviceMode</text>
-<text x="428" y="630" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
-<text x="62" y="655" font-size="11" fill="#3d756a" font-weight="600" text-anchor="start">REF</text>
-<text x="126" y="655" font-size="14" fill="#243447" font-weight="400" text-anchor="start">CellId</text>
-<text x="428" y="655" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER?</text>
-<rect x="51" y="663" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="62" y="680" font-size="11" fill="#3d756a" font-weight="600" text-anchor="start"></text>
-<text x="126" y="680" font-size="14" fill="#243447" font-weight="400" text-anchor="start">ErrorCode</text>
-<text x="428" y="680" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT?</text>
-<rect x="51" y="688" width="388" height="23" rx="0" fill="#eef2f6" stroke="none"/>
-<text x="62" y="704" font-size="11" fill="#405267" font-weight="400" text-anchor="start">IX (ScheduleId, CellId, OccurredAt)</text>
-<rect x="535" y="475" width="390" height="111" rx="5" fill="#ffffff" stroke="#625b87"/>
-<rect x="536" y="476" width="388" height="37" rx="0" fill="#625b87" stroke="4"/>
-<text x="549" y="500" font-size="17" fill="white" font-weight="600" text-anchor="start">DeviceSettings</text>
-<rect x="536" y="513" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="547" y="530" font-size="11" fill="#625b87" font-weight="600" text-anchor="start">PK</text>
-<text x="611" y="530" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Id</text>
-<text x="913" y="530" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<text x="547" y="555" font-size="11" fill="#625b87" font-weight="600" text-anchor="start"></text>
-<text x="611" y="555" font-size="14" fill="#243447" font-weight="400" text-anchor="start">CellCount</text>
-<text x="913" y="555" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER?</text>
-<rect x="536" y="563" width="388" height="23" rx="0" fill="#eef2f6" stroke="none"/>
-<text x="547" y="579" font-size="11" fill="#405267" font-weight="400" text-anchor="start">CHECK Id = 1; CellCount &gt; 0 (если задан)</text>
-<rect x="1020" y="475" width="390" height="161" rx="5" fill="#ffffff" stroke="#625b87"/>
-<rect x="1021" y="476" width="388" height="37" rx="0" fill="#625b87" stroke="4"/>
-<text x="1034" y="500" font-size="17" fill="white" font-weight="600" text-anchor="start">Session</text>
-<rect x="1021" y="513" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="1032" y="530" font-size="11" fill="#625b87" font-weight="600" text-anchor="start">PK/FK</text>
-<text x="1096" y="530" font-size="14" fill="#243447" font-weight="400" text-anchor="start">SettingsId</text>
-<text x="1398" y="530" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<text x="1032" y="555" font-size="11" fill="#625b87" font-weight="600" text-anchor="start"></text>
-<text x="1096" y="555" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Login</text>
-<text x="1398" y="555" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
-<rect x="1021" y="563" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="1032" y="580" font-size="11" fill="#625b87" font-weight="600" text-anchor="start"></text>
-<text x="1096" y="580" font-size="14" fill="#243447" font-weight="400" text-anchor="start">ProtectedToken</text>
-<text x="1398" y="580" font-size="13" fill="#526579" font-weight="400" text-anchor="end">BLOB</text>
-<text x="1032" y="605" font-size="11" fill="#625b87" font-weight="600" text-anchor="start"></text>
-<text x="1096" y="605" font-size="14" fill="#243447" font-weight="400" text-anchor="start">ExpiresAt</text>
-<text x="1398" y="605" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
-<rect x="1021" y="613" width="388" height="23" rx="0" fill="#eef2f6" stroke="none"/>
-<text x="1032" y="629" font-size="11" fill="#405267" font-weight="400" text-anchor="start">SettingsId = 1; максимум одна сессия</text>
-<rect x="50" y="805" width="390" height="88" rx="5" fill="#ffffff" stroke="#926c37"/>
-<rect x="51" y="806" width="388" height="37" rx="0" fill="#926c37" stroke="4"/>
-<text x="64" y="830" font-size="17" fill="white" font-weight="600" text-anchor="start">ScheduleTemplates</text>
-<rect x="51" y="843" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="62" y="860" font-size="11" fill="#926c37" font-weight="600" text-anchor="start">PK</text>
-<text x="126" y="860" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Id</text>
-<text x="428" y="860" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<text x="62" y="885" font-size="11" fill="#926c37" font-weight="600" text-anchor="start"></text>
-<text x="126" y="885" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Name</text>
-<text x="428" y="885" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
-<rect x="535" y="805" width="390" height="186" rx="5" fill="#ffffff" stroke="#926c37"/>
-<rect x="536" y="806" width="388" height="37" rx="0" fill="#926c37" stroke="4"/>
-<text x="549" y="830" font-size="17" fill="white" font-weight="600" text-anchor="start">TemplateEntries</text>
-<rect x="536" y="843" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="547" y="860" font-size="11" fill="#926c37" font-weight="600" text-anchor="start">PK</text>
-<text x="611" y="860" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Id</text>
-<text x="913" y="860" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<text x="547" y="885" font-size="11" fill="#926c37" font-weight="600" text-anchor="start">FK</text>
-<text x="611" y="885" font-size="14" fill="#243447" font-weight="400" text-anchor="start">TemplateId</text>
-<text x="913" y="885" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<rect x="536" y="893" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="547" y="910" font-size="11" fill="#926c37" font-weight="600" text-anchor="start"></text>
-<text x="611" y="910" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Position</text>
-<text x="913" y="910" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<text x="547" y="935" font-size="11" fill="#926c37" font-weight="600" text-anchor="start"></text>
-<text x="611" y="935" font-size="14" fill="#243447" font-weight="400" text-anchor="start">DayOffset</text>
-<text x="913" y="935" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<rect x="536" y="943" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="547" y="960" font-size="11" fill="#926c37" font-weight="600" text-anchor="start"></text>
-<text x="611" y="960" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Time</text>
-<text x="913" y="960" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
-<rect x="536" y="968" width="388" height="23" rx="0" fill="#eef2f6" stroke="none"/>
-<text x="547" y="984" font-size="11" fill="#405267" font-weight="400" text-anchor="start">UQ (TemplateId, Position)</text>
-<rect x="1020" y="805" width="390" height="161" rx="5" fill="#ffffff" stroke="#926c37"/>
-<rect x="1021" y="806" width="388" height="37" rx="0" fill="#926c37" stroke="4"/>
-<text x="1034" y="830" font-size="17" fill="white" font-weight="600" text-anchor="start">TemplateDoses</text>
-<rect x="1021" y="843" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="1032" y="860" font-size="11" fill="#926c37" font-weight="600" text-anchor="start">PK/FK</text>
-<text x="1096" y="860" font-size="14" fill="#243447" font-weight="400" text-anchor="start">TemplateEntryId</text>
-<text x="1398" y="860" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<text x="1032" y="885" font-size="11" fill="#926c37" font-weight="600" text-anchor="start">PK</text>
-<text x="1096" y="885" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Position</text>
-<text x="1398" y="885" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<rect x="1021" y="893" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none"/>
-<text x="1032" y="910" font-size="11" fill="#926c37" font-weight="600" text-anchor="start"></text>
-<text x="1096" y="910" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Name</text>
-<text x="1398" y="910" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
-<text x="1032" y="935" font-size="11" fill="#926c37" font-weight="600" text-anchor="start"></text>
-<text x="1096" y="935" font-size="14" fill="#243447" font-weight="400" text-anchor="start">TabletCount</text>
-<text x="1398" y="935" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
-<rect x="1021" y="943" width="388" height="23" rx="0" fill="#eef2f6" stroke="none"/>
-<text x="1032" y="959" font-size="11" fill="#405267" font-weight="400" text-anchor="start">CHECK TabletCount &gt; 0</text>
-<text x="50" y="1040" font-size="13" fill="#526579" font-weight="400" text-anchor="start">PK — первичный ключ   FK — внешний ключ   UQ — уникальность   IX — индекс   ? — допускается NULL</text>
-<text x="50" y="1063" font-size="13" fill="#526579" font-weight="400" text-anchor="start">Пунктир (REF) — логическая связь событий; исходное событие сохраняется даже при отсутствии локального расписания.</text>
-<text x="50" y="1086" font-size="13" fill="#526579" font-weight="400" text-anchor="start">1..* — требование к сохранённому шаблону; для готового расписания минимум одна порция и одна доза проверяются приложением.</text>
+<?xml version='1.0' encoding='utf-8'?>
+<svg xmlns="http://www.w3.org/2000/svg" width="1460" height="1272" viewBox="0 0 1460 1272" font-family="DejaVu Sans, Arial, sans-serif">
+  <rect x="0" y="0" width="1460" height="1272" rx="0" fill="#ffffff" stroke="none" />
+  <text x="50" y="43" font-size="27" fill="#243447" font-weight="600" text-anchor="start">MedicationSystem · ER-модель локальной БД</text>
+  <text x="50" y="70" font-size="15" fill="#526579" font-weight="400" text-anchor="start">Клиентское приложение  /  SQLite  /  логическая схема с типами хранения</text>
+  <text x="50" y="108" font-size="15" fill="#315c82" font-weight="600" text-anchor="start">РАСПИСАНИЯ  ·  ScheduleStorage</text>
+  <text x="50" y="528" font-size="12" fill="#3d756a" font-weight="600" text-anchor="start">СОБЫТИЯ  ·  EventStorage</text>
+  <text x="535" y="528" font-size="15" fill="#625b87" font-weight="600" text-anchor="start">УСТРОЙСТВО И СЕССИЯ  ·  DeviceStorage</text>
+  <text x="50" y="944" font-size="15" fill="#926c37" font-weight="600" text-anchor="start">ШАБЛОНЫ  ·  TemplateStorage</text>
+  <polyline points="440,186 535,186" fill="none" stroke="#526579" stroke-width="1.7" />
+  <text x="452" y="176" font-size="12" fill="#405267" font-weight="600" text-anchor="start">1</text>
+  <text x="521" y="176" font-size="12" fill="#405267" font-weight="600" text-anchor="end">0..*</text>
+  <polyline points="925,186 1020,186" fill="none" stroke="#526579" stroke-width="1.7" />
+  <text x="937" y="176" font-size="12" fill="#405267" font-weight="600" text-anchor="start">1</text>
+  <text x="1006" y="176" font-size="12" fill="#405267" font-weight="600" text-anchor="end">0..*</text>
+  <polyline points="440,1022 535,1022" fill="none" stroke="#526579" stroke-width="1.7" />
+  <text x="452" y="1012" font-size="12" fill="#405267" font-weight="600" text-anchor="start">1</text>
+  <text x="521" y="1012" font-size="12" fill="#405267" font-weight="600" text-anchor="end">0..*</text>
+  <polyline points="925,1022 1020,1022" fill="none" stroke="#526579" stroke-width="1.7" />
+  <text x="937" y="1012" font-size="12" fill="#405267" font-weight="600" text-anchor="start">1</text>
+  <text x="1006" y="1012" font-size="12" fill="#405267" font-weight="600" text-anchor="end">0..*</text>
+  <polyline points="925,607 1020,607" fill="none" stroke="#526579" stroke-width="1.7" />
+  <text x="937" y="597" font-size="12" fill="#405267" font-weight="600" text-anchor="start">1</text>
+  <text x="1006" y="597" font-size="12" fill="#405267" font-weight="600" text-anchor="end">0..1</text>
+  <polyline points="245,356 245,551" fill="none" stroke="#3d756a" stroke-width="1.7" stroke-dasharray="6 4" />
+  <text x="255" y="373" font-size="12" fill="#405267" font-weight="600" text-anchor="start">0..1</text>
+  <text x="255" y="540" font-size="12" fill="#405267" font-weight="600" text-anchor="start">0..*</text>
+  <polyline points="730,431 730,465 375,465 375,551" fill="none" stroke="#3d756a" stroke-width="1.7" stroke-dasharray="6 4" />
+  <text x="742" y="448" font-size="12" fill="#405267" font-weight="600" text-anchor="start">0..1</text>
+  <text x="386" y="539" font-size="12" fill="#405267" font-weight="600" text-anchor="start">0..*</text>
+  <text x="260" y="403" font-size="12" fill="#3d756a" font-weight="400" text-anchor="start">по ScheduleId</text>
+  <text x="510" y="455" font-size="12" fill="#3d756a" font-weight="400" text-anchor="start">по (ScheduleId, CellId)</text>
+  <rect x="50" y="130" width="390" height="226" rx="5" fill="#ffffff" stroke="#315c82" />
+  <rect x="51" y="131" width="388" height="37" rx="0" fill="#315c82" stroke="4" />
+  <text x="64" y="155" font-size="17" fill="white" font-weight="600" text-anchor="start">Schedules</text>
+  <rect x="51" y="168" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="62" y="185" font-size="11" fill="#315c82" font-weight="600" text-anchor="start">PK AI</text>
+  <text x="126" y="185" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Id</text>
+  <text x="428" y="185" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <text x="62" y="210" font-size="11" fill="#315c82" font-weight="600" text-anchor="start" />
+  <text x="126" y="210" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Status</text>
+  <text x="428" y="210" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
+  <rect x="51" y="218" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="62" y="235" font-size="11" fill="#315c82" font-weight="600" text-anchor="start" />
+  <text x="126" y="235" font-size="14" fill="#243447" font-weight="400" text-anchor="start">ClosedAt</text>
+  <text x="428" y="235" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT?</text>
+  <rect x="51" y="243" width="388" height="23" rx="0" fill="#eef2f6" stroke="none" />
+  <rect x="51.0" y="243.0" width="388" height="25" fill="#ffffff" />
+  <text x="62" y="260" font-size="11" font-weight="bold" text-anchor="start" font-family="DejaVu Sans" fill="#315c82" />
+  <text x="126" y="260" font-size="14" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#243447">InstallationPending</text>
+  <text x="428" y="260" font-size="13" font-weight="normal" text-anchor="end" font-family="DejaVu Sans" fill="#526579">INTEGER</text>
+  <rect x="51.0" y="268.0" width="388" height="87" fill="#eaf0f4" />
+  <text x="61" y="283" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">DEFAULT InstallationPending = 0</text>
+  <text x="61" y="305" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">UNIQUE Status WHERE Status = 'Active'</text>
+  <text x="61" y="327" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">UNIQUE Status WHERE Status = 'Draft'</text>
+  <text x="61" y="349" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">CHECK Status IN (Draft, Active, Finished, Replaced)</text>
+  <rect x="535" y="130" width="390" height="301" rx="5" fill="#ffffff" stroke="#315c82" />
+  <rect x="536" y="131" width="388" height="37" rx="0" fill="#315c82" stroke="4" />
+  <text x="549" y="155" font-size="17" fill="white" font-weight="600" text-anchor="start">ScheduleEntries</text>
+  <rect x="536" y="168" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="547" y="185" font-size="11" fill="#315c82" font-weight="600" text-anchor="start">PK AI</text>
+  <text x="611" y="185" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Id</text>
+  <text x="913" y="185" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <text x="547" y="210" font-size="11" fill="#315c82" font-weight="600" text-anchor="start">FK</text>
+  <text x="611" y="210" font-size="14" fill="#243447" font-weight="400" text-anchor="start">ScheduleId</text>
+  <text x="913" y="210" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <rect x="536" y="218" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="547" y="235" font-size="11" fill="#315c82" font-weight="600" text-anchor="start" />
+  <text x="611" y="235" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Position</text>
+  <text x="913" y="235" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <text x="547" y="260" font-size="11" fill="#315c82" font-weight="600" text-anchor="start" />
+  <text x="611" y="260" font-size="14" fill="#243447" font-weight="400" text-anchor="start">AppointmentTime</text>
+  <text x="913" y="260" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
+  <rect x="536" y="268" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="547" y="285" font-size="11" fill="#315c82" font-weight="600" text-anchor="start" />
+  <text x="611" y="285" font-size="14" fill="#243447" font-weight="400" text-anchor="start">CellId</text>
+  <text x="913" y="285" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER?</text>
+  <text x="547" y="310" font-size="11" fill="#315c82" font-weight="600" text-anchor="start" />
+  <text x="611" y="310" font-size="14" fill="#243447" font-weight="400" text-anchor="start">ActualStatus</text>
+  <text x="913" y="310" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
+  <rect x="536" y="318" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="547" y="335" font-size="11" fill="#315c82" font-weight="600" text-anchor="start" />
+  <text x="611" y="335" font-size="14" fill="#243447" font-weight="400" text-anchor="start">LoadingConfirmed</text>
+  <text x="913" y="335" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <rect x="536.0" y="343.0" width="388" height="87" fill="#eaf0f4" />
+  <text x="546" y="358" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">UNIQUE (ScheduleId, Position)</text>
+  <text x="546" y="380" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">UNIQUE (ScheduleId, CellId) WHERE CellId IS NOT NULL</text>
+  <text x="546" y="402" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">CHECK ActualStatus IN (Unknown, Taken, NotTaken, Cancelled)</text>
+  <text x="546" y="424" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">REFERENCES Schedules(Id) ON DELETE CASCADE</text>
+  <rect x="1020" y="130" width="390" height="182" rx="5" fill="#ffffff" stroke="#315c82" />
+  <rect x="1021" y="131" width="388" height="37" rx="0" fill="#315c82" stroke="4" />
+  <text x="1034" y="155" font-size="17" fill="white" font-weight="600" text-anchor="start">ScheduleDoses</text>
+  <rect x="1021" y="168" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="1032" y="185" font-size="11" fill="#315c82" font-weight="600" text-anchor="start">PK/FK</text>
+  <text x="1096" y="185" font-size="14" fill="#243447" font-weight="400" text-anchor="start">EntryId</text>
+  <text x="1398" y="185" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <text x="1032" y="210" font-size="11" fill="#315c82" font-weight="600" text-anchor="start">PK</text>
+  <text x="1096" y="210" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Position</text>
+  <text x="1398" y="210" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <rect x="1021" y="218" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="1032" y="235" font-size="11" fill="#315c82" font-weight="600" text-anchor="start" />
+  <text x="1096" y="235" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Name</text>
+  <text x="1398" y="235" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
+  <text x="1032" y="260" font-size="11" fill="#315c82" font-weight="600" text-anchor="start" />
+  <text x="1096" y="260" font-size="14" fill="#243447" font-weight="400" text-anchor="start">TabletCount</text>
+  <text x="1398" y="260" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <rect x="1021.0" y="268.0" width="388" height="43" fill="#eaf0f4" />
+  <text x="1031" y="283" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">CHECK TabletCount &gt; 0</text>
+  <text x="1031" y="305" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">REFERENCES ScheduleEntries(Id) ON DELETE CASCADE</text>
+  <rect x="50" y="551" width="390" height="345" rx="5" fill="#ffffff" stroke="#3d756a" />
+  <rect x="51" y="552" width="388" height="37" rx="0" fill="#3d756a" stroke="4" />
+  <text x="64" y="576" font-size="17" fill="white" font-weight="600" text-anchor="start">DeviceEvents</text>
+  <rect x="51" y="589" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="62" y="606" font-size="11" fill="#3d756a" font-weight="600" text-anchor="start">PK</text>
+  <text x="126" y="606" font-size="14" fill="#243447" font-weight="400" text-anchor="start">EventId</text>
+  <text x="428" y="606" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <text x="62" y="631" font-size="11" fill="#3d756a" font-weight="600" text-anchor="start" />
+  <text x="126" y="631" font-size="14" fill="#243447" font-weight="400" text-anchor="start">EventType</text>
+  <text x="428" y="631" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
+  <rect x="51" y="639" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="62" y="656" font-size="11" fill="#3d756a" font-weight="600" text-anchor="start" />
+  <text x="126" y="656" font-size="14" fill="#243447" font-weight="400" text-anchor="start">OccurredAt</text>
+  <text x="428" y="656" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
+  <text x="62" y="681" font-size="11" fill="#3d756a" font-weight="600" text-anchor="start">REF</text>
+  <text x="126" y="681" font-size="14" fill="#243447" font-weight="400" text-anchor="start">ScheduleId</text>
+  <text x="428" y="681" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER?</text>
+  <rect x="51" y="689" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="62" y="706" font-size="11" fill="#3d756a" font-weight="600" text-anchor="start" />
+  <text x="126" y="706" font-size="14" fill="#243447" font-weight="400" text-anchor="start">DeviceMode</text>
+  <text x="428" y="706" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
+  <text x="62" y="731" font-size="11" fill="#3d756a" font-weight="600" text-anchor="start">REF</text>
+  <text x="126" y="731" font-size="14" fill="#243447" font-weight="400" text-anchor="start">CellId</text>
+  <text x="428" y="731" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER?</text>
+  <rect x="51" y="739" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="62" y="756" font-size="11" fill="#3d756a" font-weight="600" text-anchor="start" />
+  <text x="126" y="756" font-size="14" fill="#243447" font-weight="400" text-anchor="start">ErrorCode</text>
+  <text x="428" y="756" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT?</text>
+  <rect x="51.0" y="764.0" width="388" height="131" fill="#eaf0f4" />
+  <text x="61" y="779" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">INDEX (ScheduleId, CellId, OccurredAt)</text>
+  <text x="61" y="801" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">CHECK DeviceMode IN (IDLE, AWAITING_LOADING,</text>
+  <text x="61" y="823" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">  LOADING, EXECUTION)</text>
+  <text x="61" y="845" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">CHECK EventType IN (CELL_UNLOCKED, CELL_OPENED,</text>
+  <text x="61" y="867" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">  CELL_CLOSED, CELL_LOCKED, INTAKE_DUE,</text>
+  <text x="61" y="889" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">  LOADING_REQUIRED, DEVICE_ERROR)</text>
+  <rect x="535" y="551" width="390" height="111" rx="5" fill="#ffffff" stroke="#625b87" />
+  <rect x="536" y="552" width="388" height="37" rx="0" fill="#625b87" stroke="4" />
+  <text x="549" y="576" font-size="17" fill="white" font-weight="600" text-anchor="start">DeviceSettings</text>
+  <rect x="536" y="589" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="547" y="606" font-size="11" fill="#625b87" font-weight="600" text-anchor="start">PK</text>
+  <text x="611" y="606" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Id</text>
+  <text x="913" y="606" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <text x="547" y="631" font-size="11" fill="#625b87" font-weight="600" text-anchor="start" />
+  <text x="611" y="631" font-size="14" fill="#243447" font-weight="400" text-anchor="start">CellCount</text>
+  <text x="913" y="631" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER?</text>
+  <rect x="536" y="639" width="388" height="23" rx="0" fill="#eef2f6" stroke="none" />
+  <text x="547" y="655" font-size="11" fill="#405267" font-weight="400" text-anchor="start">CHECK Id = 1; CellCount &gt; 0 (если задан)</text>
+  <rect x="1020" y="551" width="390" height="182" rx="5" fill="#ffffff" stroke="#625b87" />
+  <rect x="1021" y="552" width="388" height="37" rx="0" fill="#625b87" stroke="4" />
+  <text x="1034" y="576" font-size="17" fill="white" font-weight="600" text-anchor="start">Session</text>
+  <rect x="1021" y="589" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="1032" y="606" font-size="11" fill="#625b87" font-weight="600" text-anchor="start">PK/FK</text>
+  <text x="1096" y="606" font-size="14" fill="#243447" font-weight="400" text-anchor="start">SettingsId</text>
+  <text x="1398" y="606" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <text x="1032" y="631" font-size="11" fill="#625b87" font-weight="600" text-anchor="start" />
+  <text x="1096" y="631" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Login</text>
+  <text x="1398" y="631" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
+  <rect x="1021" y="639" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="1032" y="656" font-size="11" fill="#625b87" font-weight="600" text-anchor="start" />
+  <text x="1096" y="656" font-size="14" fill="#243447" font-weight="400" text-anchor="start">ProtectedToken</text>
+  <text x="1398" y="656" font-size="13" fill="#526579" font-weight="400" text-anchor="end">BLOB</text>
+  <text x="1032" y="681" font-size="11" fill="#625b87" font-weight="600" text-anchor="start" />
+  <text x="1096" y="681" font-size="14" fill="#243447" font-weight="400" text-anchor="start">ExpiresAt</text>
+  <text x="1398" y="681" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
+  <rect x="1021.0" y="689.0" width="388" height="43" fill="#eaf0f4" />
+  <text x="1031" y="704" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">CHECK SettingsId = 1</text>
+  <text x="1031" y="726" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">REFERENCES DeviceSettings(Id) ON DELETE CASCADE</text>
+  <rect x="50" y="967" width="390" height="88" rx="5" fill="#ffffff" stroke="#926c37" />
+  <rect x="51" y="968" width="388" height="37" rx="0" fill="#926c37" stroke="4" />
+  <text x="64" y="992" font-size="17" fill="white" font-weight="600" text-anchor="start">ScheduleTemplates</text>
+  <rect x="51" y="1005" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="62" y="1022" font-size="11" fill="#926c37" font-weight="600" text-anchor="start">PK AI</text>
+  <text x="126" y="1022" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Id</text>
+  <text x="428" y="1022" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <text x="62" y="1047" font-size="11" fill="#926c37" font-weight="600" text-anchor="start" />
+  <text x="126" y="1047" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Name</text>
+  <text x="428" y="1047" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
+  <rect x="535" y="967" width="390" height="207" rx="5" fill="#ffffff" stroke="#926c37" />
+  <rect x="536" y="968" width="388" height="37" rx="0" fill="#926c37" stroke="4" />
+  <text x="549" y="992" font-size="17" fill="white" font-weight="600" text-anchor="start">TemplateEntries</text>
+  <rect x="536" y="1005" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="547" y="1022" font-size="11" fill="#926c37" font-weight="600" text-anchor="start">PK AI</text>
+  <text x="611" y="1022" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Id</text>
+  <text x="913" y="1022" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <text x="547" y="1047" font-size="11" fill="#926c37" font-weight="600" text-anchor="start">FK</text>
+  <text x="611" y="1047" font-size="14" fill="#243447" font-weight="400" text-anchor="start">TemplateId</text>
+  <text x="913" y="1047" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <rect x="536" y="1055" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="547" y="1072" font-size="11" fill="#926c37" font-weight="600" text-anchor="start" />
+  <text x="611" y="1072" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Position</text>
+  <text x="913" y="1072" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <text x="547" y="1097" font-size="11" fill="#926c37" font-weight="600" text-anchor="start" />
+  <text x="611" y="1097" font-size="14" fill="#243447" font-weight="400" text-anchor="start">DayOffset</text>
+  <text x="913" y="1097" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <rect x="536" y="1105" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="547" y="1122" font-size="11" fill="#926c37" font-weight="600" text-anchor="start" />
+  <text x="611" y="1122" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Time</text>
+  <text x="913" y="1122" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
+  <rect x="536.0" y="1130.0" width="388" height="43" fill="#eaf0f4" />
+  <text x="546" y="1145" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">UNIQUE (TemplateId, Position)</text>
+  <text x="546" y="1167" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">REFERENCES ScheduleTemplates(Id) ON DELETE CASCADE</text>
+  <rect x="1020" y="967" width="390" height="182" rx="5" fill="#ffffff" stroke="#926c37" />
+  <rect x="1021" y="968" width="388" height="37" rx="0" fill="#926c37" stroke="4" />
+  <text x="1034" y="992" font-size="17" fill="white" font-weight="600" text-anchor="start">TemplateDoses</text>
+  <rect x="1021" y="1005" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="1032" y="1022" font-size="11" fill="#926c37" font-weight="600" text-anchor="start">PK/FK</text>
+  <text x="1096" y="1022" font-size="14" fill="#243447" font-weight="400" text-anchor="start">TemplateEntryId</text>
+  <text x="1398" y="1022" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <text x="1032" y="1047" font-size="11" fill="#926c37" font-weight="600" text-anchor="start">PK</text>
+  <text x="1096" y="1047" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Position</text>
+  <text x="1398" y="1047" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <rect x="1021" y="1055" width="388" height="25" rx="0" fill="#f3f6f9" stroke="none" />
+  <text x="1032" y="1072" font-size="11" fill="#926c37" font-weight="600" text-anchor="start" />
+  <text x="1096" y="1072" font-size="14" fill="#243447" font-weight="400" text-anchor="start">Name</text>
+  <text x="1398" y="1072" font-size="13" fill="#526579" font-weight="400" text-anchor="end">TEXT</text>
+  <text x="1032" y="1097" font-size="11" fill="#926c37" font-weight="600" text-anchor="start" />
+  <text x="1096" y="1097" font-size="14" fill="#243447" font-weight="400" text-anchor="start">TabletCount</text>
+  <text x="1398" y="1097" font-size="13" fill="#526579" font-weight="400" text-anchor="end">INTEGER</text>
+  <rect x="1021.0" y="1105.0" width="388" height="43" fill="#eaf0f4" />
+  <text x="1031" y="1120" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">CHECK TabletCount &gt; 0</text>
+  <text x="1031" y="1142" font-size="11" font-weight="normal" text-anchor="start" font-family="DejaVu Sans" fill="#405267">REFERENCES TemplateEntries(Id) ON DELETE CASCADE</text>
+  <text x="50" y="1202" font-size="13" fill="#526579" font-weight="400" text-anchor="start">PK — первичный ключ, AI — AUTOINCREMENT, FK — внешний ключ, ? — допускается NULL Остальные поля обязательны.</text>
+  <text x="50" y="1225" font-size="13" fill="#526579" font-weight="400" text-anchor="start">Пунктир (REF) — логическая связь событий; исходное событие сохраняется даже при отсутствии локального расписания.</text>
+  <text x="50" y="1248" font-size="13" fill="#526579" font-weight="400" text-anchor="start">Минимум одна порция и одна доза при сохранении проверяются приложением.</text>
 </svg>
