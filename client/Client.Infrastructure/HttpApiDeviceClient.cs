@@ -1,8 +1,0 @@
-using Client.Core;
-namespace Client.Infrastructure;
-public sealed class HttpApiDeviceClient(HttpClient httpClient,SessionContext session) : IApiDeviceClient, IDisposable
-{
- public Task<DeviceReply<AuthData>> LoginAsync(string login,string password)=>throw new NotImplementedException(); public Task<DeviceReply<AuthData>> ChangePasswordAsync(string tempToken,string password)=>throw new NotImplementedException(); public Task<DeviceReply<DeviceStateInfo>> GetDeviceStateAsync()=>throw new NotImplementedException(); public Task<DeviceReply> SetScheduleAsync(long scheduleId,IReadOnlyList<DeviceScheduleEntry> entries)=>throw new NotImplementedException(); public Task<DeviceReply> FinishScheduleAsync(long scheduleId)=>throw new NotImplementedException(); public Task<DeviceReply> StartLoadingAsync(long scheduleId)=>throw new NotImplementedException(); public Task<DeviceReply> SetDeviceTimeAsync(DateTime currentTime)=>throw new NotImplementedException(); public Task<DeviceReply> SelectLoadingCellAsync(long scheduleId,int cellId)=>throw new NotImplementedException(); public Task<DeviceReply> CompleteLoadingAsync(long scheduleId)=>throw new NotImplementedException(); public Task<DeviceReply> CancelLoadingAsync(long scheduleId)=>throw new NotImplementedException(); public Task<DeviceReply<IReadOnlyList<DeviceEvent>>> GetEventsAsync(int limit)=>throw new NotImplementedException(); public Task<DeviceReply> AcknowledgeEventsAsync(IReadOnlyList<long> eventIds)=>throw new NotImplementedException(); private Task<ClientAnswer> SendAsync(CommandType command,object? data,string? token)=>throw new NotImplementedException();
- private DeviceReply<T> ParseAnswer<T>(ClientAnswer answer)=>throw new NotImplementedException();
- public void Dispose()=>httpClient.Dispose();
-}
