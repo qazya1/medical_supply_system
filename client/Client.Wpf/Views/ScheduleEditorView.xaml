@@ -1,0 +1,70 @@
+<UserControl x:Class="Client.Wpf.Views.ScheduleEditorView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             Loaded="LoadEditor">
+    <ScrollViewer VerticalScrollBarVisibility="Auto">
+        <StackPanel Margin="24" IsEnabled="{Binding IsIdle}">
+            <TextBlock Text="Редактор черновика" FontSize="20" />
+            <TextBlock Text="{Binding Capacity}" Margin="0,4,0,8" />
+            <WrapPanel Margin="0,0,0,8">
+                <Button Content="Добавить порцию" Command="{Binding AddEntryCommand}" Margin="0,0,8,0" />
+                <Button Content="Удалить порцию" Command="{Binding RemoveEntryCommand}" Margin="0,0,8,0" />
+                <Button Content="Очистить редактор" Command="{Binding ClearCommand}" />
+            </WrapPanel>
+            <Grid>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="220" />
+                    <ColumnDefinition Width="*" />
+                </Grid.ColumnDefinitions>
+                <ListBox ItemsSource="{Binding Items}" DisplayMemberPath="Caption"
+                         SelectedItem="{Binding SelectedEntry}" MinHeight="140" MaxHeight="260" />
+                <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                    <StackPanel.Style>
+                        <Style TargetType="StackPanel">
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding SelectedEntry}" Value="{x:Null}">
+                                    <Setter Property="IsEnabled" Value="False" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </StackPanel.Style>
+                    <WrapPanel>
+                        <Label Content="_Дата" Target="{Binding ElementName=AppointmentDate}" />
+                        <DatePicker x:Name="AppointmentDate" SelectedDate="{Binding SelectedEntry.Date}" Width="130" />
+                        <Label Content="_Время (ЧЧ:ММ)" Target="{Binding ElementName=AppointmentTime}" />
+                        <TextBox x:Name="AppointmentTime" Width="90"
+                                 Text="{Binding SelectedEntry.Time, UpdateSourceTrigger=PropertyChanged}" />
+                    </WrapPanel>
+                    <DataGrid ItemsSource="{Binding SelectedEntry.Doses}" SelectedItem="{Binding SelectedDose}"
+                              AutoGenerateColumns="False" CanUserAddRows="False" CanUserDeleteRows="False"
+                              SelectionMode="Single" MinHeight="80" MaxHeight="200" Margin="0,8,0,0">
+                        <DataGrid.Columns>
+                            <DataGridTextColumn Header="Препарат" Binding="{Binding Name, UpdateSourceTrigger=PropertyChanged}" Width="*" />
+                            <DataGridTextColumn Header="Таблеток" Binding="{Binding Quantity, UpdateSourceTrigger=PropertyChanged}" />
+                        </DataGrid.Columns>
+                    </DataGrid>
+                    <WrapPanel Margin="0,8,0,0">
+                        <Button Content="Добавить препарат" Command="{Binding AddDoseCommand}" Margin="0,0,8,0" />
+                        <Button Content="Удалить препарат" Command="{Binding RemoveDoseCommand}" />
+                    </WrapPanel>
+                </StackPanel>
+            </Grid>
+            <TextBlock Text="Шаблоны" FontWeight="SemiBold" Margin="0,16,0,4" />
+            <WrapPanel>
+                <ComboBox ItemsSource="{Binding Templates}" SelectedItem="{Binding SelectedTemplate}"
+                          DisplayMemberPath="Name" Width="150" />
+                <Label Content="_Дата начала" Target="{Binding ElementName=TemplateDate}" />
+                <DatePicker x:Name="TemplateDate" SelectedDate="{Binding StartDate}" Width="130" />
+                <Button Content="Применить" Command="{Binding ApplyTemplateCommand}" Margin="8,0,0,0" />
+                <Button Content="Удалить шаблон" Command="{Binding DeleteTemplateCommand}" Margin="8,0,0,0" />
+            </WrapPanel>
+            <WrapPanel Margin="0,16,0,0">
+                <Button Content="Сохранить черновик" Command="{Binding SaveCommand}" Margin="0,0,8,0" />
+                <Button Content="Вернуться без сохранения изменений" Command="{Binding BackCommand}" />
+            </WrapPanel>
+            <TextBlock Text="{Binding Message}" TextWrapping="Wrap" Margin="0,8,0,0" />
+            <TextBlock Text="Последний сохранённый план в редакторе" FontWeight="SemiBold" Margin="0,10,0,0" />
+            <ItemsControl ItemsSource="{Binding SavedPlan}" />
+        </StackPanel>
+    </ScrollViewer>
+</UserControl>

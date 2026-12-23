@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Симулятор устройства</title>
+  <style>
+    body { font: 1rem system-ui, sans-serif; max-width: 46rem; margin: 2rem auto; padding: 0 1rem; }
+    button { font: inherit; margin: .25rem; padding: .4rem .8rem; }
+    li { padding: .25rem 0; }
+    .light { display: inline-block; padding: .4rem .65rem; border: 1px solid #888; border-radius: .35rem; }
+    #allow.on { background: #d3f0d7; color: #174622; }
+    #deny.on { background: #f9d6d3; color: #791d1d; }
+    #intake.on { background: #fcf1cc; color: #654800; }
+  </style>
+</head>
+<body>
+  <h1>Симулятор устройства</h1>
+  <button type="button" id="physical">Физическая кнопка</button>
+  <p>
+    <span class="light" id="allow">Доступ разрешён</span>
+    <span class="light" id="deny">Доступ запрещён</span>
+    <span class="light" id="intake">Время приёма</span>
+  </p>
+  <ol id="cells"></ol>
+  <p id="message" role="status"></p>
+  <script>
+    const cells = document.querySelector('#cells');
+    const message = document.querySelector('#message');
+    const labels = { LOCKED: 'Заблокирована', UNLOCKED: 'Разблокирована', OPENED: 'Открыта' };
+
+    async function act(path) {
+      try {
+        const response = await fetch(path, { method: 'POST' });
+        message.textContent = response.ok ? '' : 'Действие недоступно в текущем состоянии.';
+      } catch {
+        message.textContent = 'Нет связи с симулятором.';
+      }
+    }
+
+    function makeCell(index) {
+      const row = document.createElement('li');
+      const label = document.createElement('span');
+      const open = document.createElement('button');
+      const close = document.createElement('button');
+      open.type = close.type = 'button';
+      open.textContent = 'Открыть';
+      close.textContent = 'Закрыть';
+      open.onclick = () => act('/simulation/cells/' + (index + 1) + '/open');
+      close.onclick = () => act('/simulation/cells/' + (index + 1) + '/close');
+      row.append(label, open, close);
+      cells.append(row);
+      return row;
+    }
+
+    function indicate(id, active) {
+      const light = document.querySelector('#' + id);
+      light.classList.toggle('on', active);
+      light.setAttribute('aria-label', light.textContent + (active ? ' — включён' : ' — выключен'));
+    }
+
+    async function refresh() {
+      try {
+        const response = await fetch('/simulation/state', { cache: 'no-store' });
+        if (!response.ok) throw new Error('Состояние недоступно');
+        const state = await response.json();
+        if (cells.children.length !== state.cellsStates.length) cells.replaceChildren();
+        state.cellsStates.forEach((value, index) => {
+          const row = cells.children[index] || makeCell(index);
+          row.children[0].textContent = labels[value];
+          row.children[1].disabled = value !== 'UNLOCKED';
+          row.children[2].disabled = value !== 'OPENED';
+        });
+        indicate('allow', state.allowLed);
+        indicate('deny', state.denyLed);
+        indicate('intake', state.intakeSignal);
+      } catch {
+        message.textContent = 'Состояние симулятора недоступно.';
+      } finally {
+        window.setTimeout(refresh, 400);
+      }
+    }
+
+    document.querySelector('#physical').onclick = () => act('/simulation/button');
+    refresh();
+  </script>
+</body>
+</html>
