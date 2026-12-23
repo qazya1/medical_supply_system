@@ -36,7 +36,10 @@ public partial class App : Application
             var deviceAddress = Environment.GetEnvironmentVariable("CLIENT_DEVICE_URL")
                 ?? "http://127.0.0.1:5000/";
             var address = new Uri(deviceAddress);
-            var httpClient = new HttpClient { BaseAddress = address };
+            var httpClient = new HttpClient(new HttpClientHandler { AllowAutoRedirect = false })
+            {
+                BaseAddress = address
+            };
             var api = new HttpApiDeviceClient(httpClient, session);
             _api = api;
             var auth = new AuthenticationManager(api, deviceStorage, session);

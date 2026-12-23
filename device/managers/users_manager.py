@@ -1,6 +1,7 @@
-from hashlib import pbkdf2_hmac
+from datetime import datetime, timezone
+from hashlib import pbkdf2_hmac, sha256
+from hmac import compare_digest
 from secrets import token_bytes
-from datetime import datetime
 from typing import Any
 
 from device.models.contracts import CommandAnswerCode
@@ -21,7 +22,24 @@ class UsersManager:
         raise NotImplementedError
 
     def validate_session(self, token: str) -> bool:
-        raise NotImplementedError
+        if not token:
+            return False
+
+        try:
+            stored = self.memory_driver.read_session_token()
+            if stored is None:
+                return False
+            token_hash, expires_at = stored
+            if expires_at.utcoffset() is None:
+                return False
+            if expires_at <= datetime.now(timezone.utc):
+                return False
+            expected_hash = bytes.fromhex(token_hash)
+            actual_hash = sha256(token.encode("utf-8")).digest()
+        except (ValueError, TypeError, OverflowError):
+            return False
+
+        return compare_digest(expected_hash, actual_hash)
 
     def validate_temporary_token(self, token: str) -> bool:
         raise NotImplementedError

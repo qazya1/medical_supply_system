@@ -1,9 +1,23 @@
-from math import isfinite
 from datetime import datetime
+from math import isfinite
 from threading import RLock
 from typing import Any, Callable
 
 from device.commands.base import DeviceCommandExecutor
+from device.commands.executors import (
+    AcknowledgeEventsCommandExecutor,
+    CancelLoadingCommandExecutor,
+    ChangePasswordCommandExecutor,
+    CompleteLoadingCommandExecutor,
+    FinishScheduleCommandExecutor,
+    GetDeviceStateCommandExecutor,
+    GetEventsCommandExecutor,
+    LoginCommandExecutor,
+    SelectLoadingCellCommandExecutor,
+    SetDeviceTimeCommandExecutor,
+    SetScheduleCommandExecutor,
+    StartLoadingCommandExecutor,
+)
 from device.controllers.cells_controller import CellsController
 from device.controllers.cells_loading_controller import CellsLoadingController
 from device.controllers.device_timer import DeviceTimer
@@ -72,6 +86,7 @@ class DeviceController:
                         factory_login, factory_password
                     )
                     self.init_all_from_memory()
+                self.register_command_executor_factories()
                 if start_timer:
                     self.device_timer.start()
         except BaseException:
@@ -85,7 +100,38 @@ class DeviceController:
             self.memory_driver.close()
 
     def command_execution(self, message: ClientMessage) -> ClientAnswer:
-        raise NotImplementedError
+        with self.state_lock:
+            if self.current_command is not None:
+                return ClientAnswer(message.message_id, CommandAnswerCode.BUSY)
+
+            executor = self.create_command_executor(message.command)
+            if executor is None:
+                return ClientAnswer(
+                    message.message_id, CommandAnswerCode.INVALID_MODE
+                )
+
+            self.current_command = executor
+            if message.command != CommandType.CHANGE_PASSWORD:
+                try:
+                    return self._execute(executor, message)
+                finally:
+                    self.release_command()
+
+        # The password executor owns its lock around preparation and completion.
+        try:
+            return self._execute(executor, message)
+        finally:
+            with self.state_lock:
+                self.release_command()
+
+    @staticmethod
+    def _execute(
+        executor: DeviceCommandExecutor, message: ClientMessage
+    ) -> ClientAnswer:
+        try:
+            return executor.execute(message)
+        except NotImplementedError:
+            return ClientAnswer(message.message_id, CommandAnswerCode.ERROR)
 
     def receive_physical_event(self, event: PhysicalEvent) -> None:
         raise NotImplementedError
@@ -122,13 +168,89 @@ class DeviceController:
     def create_command_executor(
         self, command_type: CommandType
     ) -> DeviceCommandExecutor | None:
-        raise NotImplementedError
+        factory = self.command_executor_factories.get(
+            (command_type, self.state)
+        )
+        return factory() if factory is not None else None
 
     def release_command(self) -> None:
-        raise NotImplementedError
+        self.current_command = None
 
     def register_command_executor_factories(self) -> None:
-        raise NotImplementedError
+        all_modes = tuple(DeviceState)
+        awaiting = DeviceState.AWAITING_LOADING
+        loading = DeviceState.LOADING
+        execution = DeviceState.EXECUTION
+        cell_count = self.device.get_cell_count()
+        registrations = (
+            (
+                CommandType.LOGIN,
+                all_modes,
+                lambda: LoginCommandExecutor(self.users_manager, cell_count),
+            ),
+            (
+                CommandType.CHANGE_PASSWORD,
+                all_modes,
+                lambda: ChangePasswordCommandExecutor(
+                    self.users_manager, cell_count, self.state_lock
+                ),
+            ),
+            (
+                CommandType.GET_DEVICE_STATE,
+                all_modes,
+                lambda: GetDeviceStateCommandExecutor(self),
+            ),
+            (
+                CommandType.SET_SCHEDULE,
+                (DeviceState.IDLE, awaiting, execution),
+                lambda: SetScheduleCommandExecutor(self),
+            ),
+            (
+                CommandType.FINISH_SCHEDULE,
+                (awaiting, execution),
+                lambda: FinishScheduleCommandExecutor(self),
+            ),
+            (
+                CommandType.START_LOADING,
+                (awaiting,),
+                lambda: StartLoadingCommandExecutor(self),
+            ),
+            (
+                CommandType.SET_DEVICE_TIME,
+                (loading,),
+                lambda: SetDeviceTimeCommandExecutor(self),
+            ),
+            (
+                CommandType.SELECT_LOADING_CELL,
+                (loading,),
+                lambda: SelectLoadingCellCommandExecutor(self),
+            ),
+            (
+                CommandType.COMPLETE_LOADING,
+                (loading,),
+                lambda: CompleteLoadingCommandExecutor(self),
+            ),
+            (
+                CommandType.CANCEL_LOADING,
+                (loading,),
+                lambda: CancelLoadingCommandExecutor(self),
+            ),
+            (
+                CommandType.GET_EVENTS,
+                all_modes,
+                lambda: GetEventsCommandExecutor(self.event_journal),
+            ),
+            (
+                CommandType.ACKNOWLEDGE_EVENTS,
+                all_modes,
+                lambda: AcknowledgeEventsCommandExecutor(self.event_journal),
+            ),
+        )
+        self.command_executor_factories = {
+            (command, mode): factory
+            for command, modes, factory in registrations
+            for mode in modes
+        }
 
     def pushing_button_processing(self) -> None:
         raise NotImplementedError

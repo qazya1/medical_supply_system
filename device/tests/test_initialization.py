@@ -1,4 +1,4 @@
-from datetime import datetime
+from datetime import datetime, timezone
 from threading import Event
 
 import pytest
@@ -34,8 +34,8 @@ def test_empty_database_starts_in_idle(database_path: str) -> None:
         assert credentials["iterations"] >= 600_000
 
         client = app.test_client()
+        assert client.post("/api/command", json={}).status_code == 400
         for method, path in (
-            ("POST", "/api/command"),
             ("GET", "/simulation"),
             ("GET", "/simulation/state"),
             ("POST", "/simulation/button"),
@@ -76,7 +76,9 @@ def test_restart_restores_loading_snapshot_and_credentials(
         with memory.transaction():
             memory.write_schedule(schedule)
             memory.write_runtime_state(snapshot)
-            memory.write_session_token("test-hash", datetime(2027, 1, 1))
+            memory.write_session_token(
+                "test-hash", datetime(2027, 1, 1, tzinfo=timezone.utc)
+            )
     finally:
         controller.shutdown()
 
@@ -88,7 +90,7 @@ def test_restart_restores_loading_snapshot_and_credentials(
         )
         assert controller.memory_driver.read_session_token() == (
             "test-hash",
-            datetime(2027, 1, 1),
+            datetime(2027, 1, 1, tzinfo=timezone.utc),
         )
         assert controller.memory_driver.read_runtime_state() == snapshot
         assert controller.schedule_manager.get_schedule() == schedule
@@ -125,7 +127,9 @@ def test_transaction_rolls_back_related_writes(database_path: str) -> None:
     try:
         with pytest.raises(RuntimeError, match="rollback"):
             with memory.transaction():
-                memory.write_session_token("test-hash", datetime(2027, 1, 1))
+                memory.write_session_token(
+                    "test-hash", datetime(2027, 1, 1, tzinfo=timezone.utc)
+                )
                 memory.write_schedule(Schedule(1, []))
                 assert memory.read_session_token() is not None
                 raise RuntimeError("rollback")
