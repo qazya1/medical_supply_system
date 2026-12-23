@@ -119,6 +119,7 @@ class CellOperationResult:
     success: bool
     changes: list[tuple[int, CellState]]
     error: str | None = None
+    failed_cell_id: int | None = None
 
 
 @dataclass

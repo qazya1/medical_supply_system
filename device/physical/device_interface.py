@@ -18,9 +18,9 @@ class PhysicalDeviceInterface:
         self.detector = detector
         self.state_lock = state_lock
 
-    def push_button(self) -> None:
+    def push_button(self) -> bool:
         with self.state_lock:
-            self.detector.detect_pushing_button()
+            return self.detector.detect_pushing_button()
 
     def see_allow_led_state(self) -> bool:
         with self.state_lock:
@@ -37,7 +37,7 @@ class PhysicalDeviceInterface:
     def open_unlocked_cell(self, cell_id: int) -> bool:
         with self.state_lock:
             if (
-                not self.detector.can_open_cell()
+                not self.detector.can_open_cell(cell_id)
                 or not self.device.simulate_cell_opening(cell_id)
             ):
                 return False

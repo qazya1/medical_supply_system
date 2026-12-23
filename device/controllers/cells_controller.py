@@ -45,7 +45,34 @@ class CellsController:
         return self.unlock_cell(self.selected_cell_id)
 
     def unlock_next_available_cell(self) -> CellOperationResult:
-        raise NotImplementedError
+        if self.has_open_cells():
+            return CellOperationResult(False, [], "CELL_OPEN")
+        if not self.available_cells:
+            return CellOperationResult(False, [], "INVALID_DATA")
+
+        previous = self.selected_cell_id
+        index = 0
+        if previous in self.available_cells:
+            index = (self.available_cells.index(previous) + 1) % len(
+                self.available_cells
+            )
+        target = self.available_cells[index]
+        changes = []
+        if previous is not None and previous != target:
+            locked = self.lock_cell(previous)
+            if not locked.success:
+                self.restore_execution_selection()
+                return locked
+            changes.extend(locked.changes)
+
+        unlocked = self.unlock_cell(target)
+        self.restore_execution_selection()
+        return CellOperationResult(
+            unlocked.success,
+            changes + unlocked.changes,
+            unlocked.error,
+            unlocked.failed_cell_id,
+        )
 
     def lock_cell(self, cell_id: int) -> CellOperationResult:
         if not self.device.is_valid_cell(cell_id):
@@ -60,7 +87,7 @@ class CellsController:
         locked = self.device.lock_cell(cell_id) and (
             self.device.get_cell_state(cell_id) == CellState.LOCKED
         )
-        return self._lock_result(before, locked)
+        return self._lock_result(before, locked, cell_id)
 
     def unlock_cell(self, cell_id: int) -> CellOperationResult:
         if not self.device.is_valid_cell(cell_id):
@@ -78,7 +105,10 @@ class CellsController:
             and self.device.get_cell_state(cell_id) == CellState.UNLOCKED
         )
         return CellOperationResult(
-            success, changes, None if success else "UNLOCK_FAILED"
+            success,
+            changes,
+            None if success else "UNLOCK_FAILED",
+            None if success else cell_id,
         )
 
     def lock_all_cells(self) -> CellOperationResult:
@@ -93,11 +123,17 @@ class CellsController:
         return self._lock_result(before, success)
 
     def _lock_result(
-        self, before: list[CellState], success: bool
+        self,
+        before: list[CellState],
+        success: bool,
+        cell_id: int | None = None,
     ) -> CellOperationResult:
         changes = self._reconcile_changes(before)
         return CellOperationResult(
-            success, changes, None if success else "LOCK_FAILED"
+            success,
+            changes,
+            None if success else "LOCK_FAILED",
+            None if success else cell_id,
         )
 
     def _reconcile_changes(
@@ -112,17 +148,36 @@ class CellsController:
             if previous != state
         ]
 
-    def on_cell_opened(self, cell_id: int, execution: bool) -> None:
+    def on_cell_opened(self, cell_id: int, execution: bool) -> bool:
         self.reconcile_physical_states()
-        if (
-            execution
-            and self.device.get_cell_state(cell_id) == CellState.OPENED
-        ):
+        if self.device.get_cell_state(cell_id) != CellState.OPENED:
+            return False
+        if execution:
+            if cell_id not in self.available_cells:
+                return False
             self.opened_cells.add(cell_id)
+            self.available_cells.remove(cell_id)
+            self.available_cells.append(cell_id)
+        return True
 
-    def on_cell_closed(self, cell_id: int) -> CellOperationResult:
+    def on_cell_closed(
+        self, cell_id: int, execution: bool = False
+    ) -> CellOperationResult:
         self.reconcile_physical_states()
-        return self.lock_cell(cell_id)
+        result = self.lock_cell(cell_id)
+        if execution:
+            self.restore_execution_selection()
+        return result
+
+    def restore_execution_selection(self) -> None:
+        self.selected_cell_id = next(
+            (
+                cell
+                for cell, state in enumerate(self.device.get_cells_states(), 1)
+                if state != CellState.LOCKED
+            ),
+            None,
+        )
 
     def has_open_cells(self) -> bool:
         return CellState.OPENED in self.device.get_cells_states()

@@ -96,6 +96,8 @@ class DeviceController:
                         factory_login, factory_password
                     )
                     self.init_all_from_memory()
+                if self.state == DeviceState.EXECUTION:
+                    self._execution_ready()
                 self.register_command_executor_factories()
                 if start_timer:
                     self.device_timer.start()
@@ -146,14 +148,16 @@ class DeviceController:
     def receive_physical_event(self, event: PhysicalEvent) -> bool:
         with self.state_lock:
             if event.event == PhysicalEventType.BUTTON_PRESSED:
-                self.pushing_button_processing()
-                return True
+                return self.pushing_button_processing()
 
             cell = event.cell_id
             if cell is None:
                 return False
+            execution = self.state == DeviceState.EXECUTION
             if event.event == PhysicalEventType.OPENED_UNLOCKED_CELL:
-                self.cells_controller.on_cell_opened(cell, execution=False)
+                opened = self.cells_controller.on_cell_opened(cell, execution)
+                if self.device.get_cell_state(cell) != CellState.OPENED:
+                    return False
                 if (
                     self.cells_loading_controller is not None
                     and self.state == DeviceState.LOADING
@@ -164,20 +168,116 @@ class DeviceController:
                         DeviceEventType.CELL_OPENED, {"cellId": cell}
                     )
                 ]
-                return self._persist_change(events)
+                if not opened:
+                    self._invalid_execution_clock = True
+                    events.append(
+                        self.make_event(
+                            DeviceEventType.DEVICE_ERROR,
+                            {
+                                "errorCode": "STATE_MISMATCH",
+                                "cellId": cell,
+                            },
+                        )
+                    )
+                    self.device.flashing_disable_led()
+                saved = self._persist_change(events)
+                if not saved:
+                    self.device.flashing_disable_led()
+                return saved and opened
 
             events = [
                 self.make_event(DeviceEventType.CELL_CLOSED, {"cellId": cell})
             ]
-            result = self.cells_controller.on_cell_closed(cell)
+            result = self.cells_controller.on_cell_closed(cell, execution)
             events.extend(self._cell_events(result, cell))
             saved = self._persist_change(events)
             if not saved or not result.success:
                 self.device.flashing_disable_led()
             return saved and result.success
 
-    def can_open_loading_cell(self) -> bool:
-        return self.state == DeviceState.LOADING and not self._storage_failed
+    def can_open_cell(self, cell_id: int) -> bool:
+        if (
+            self._storage_failed
+            or not self.device.is_valid_cell(cell_id)
+            or self.device.get_cell_state(cell_id) != CellState.UNLOCKED
+            or self.cells_controller.get_selected_cell() != cell_id
+        ):
+            return False
+
+        schedule = self.schedule_manager.get_schedule()
+        if schedule is None or not any(
+            entry.cell_id == cell_id for entry in schedule.entries
+        ):
+            return False
+        if self.state == DeviceState.LOADING:
+            return True
+
+        return (
+            self.state == DeviceState.EXECUTION
+            and self._execution_ready()
+            and cell_id in self.cells_controller.available_cells
+        )
+
+    def _execution_ready(self, due_ids: set[int] | None = None) -> bool:
+        if (
+            self._storage_failed
+            or self._invalid_execution_clock
+            or not self.time_synchronized
+            or self.schedule_manager.get_schedule() is None
+        ):
+            return False
+
+        if due_ids is None:
+            due_ids = {
+                entry.cell_id
+                for entry in self.schedule_manager.get_due_entries(
+                    self.device_timer.get_time()
+                )
+            }
+
+        cells = self.cells_controller
+        available = set(cells.available_cells)
+        states = self.device.get_cells_states()
+        accessible = [
+            cell
+            for cell, state in enumerate(states, 1)
+            if state != CellState.LOCKED
+        ]
+        open_covers = {
+            cell
+            for cell, state in enumerate(states, 1)
+            if state == CellState.OPENED
+        }
+        seen_opened = False
+        partitioned = True
+        for cell in cells.available_cells:
+            if cell in cells.opened_cells:
+                seen_opened = True
+            elif seen_opened:
+                partitioned = False
+                break
+
+        if (
+            len(available) == len(cells.available_cells)
+            and partitioned
+            and open_covers <= cells.opened_cells <= available
+            and (available | self.notified_cells) <= due_ids
+            and (
+                not accessible
+                or (
+                    accessible == [cells.selected_cell_id]
+                    and accessible[0] in available
+                )
+            )
+        ):
+            return True
+
+        self._invalid_execution_clock = True
+        _logger.error(
+            "Execution clock, queue or physical state disagrees; access disabled."
+        )
+        self._record_device_error("STATE_MISMATCH")
+        return False
 
     def on_timer_tick(self) -> None:
         with self.state_lock:
@@ -207,23 +307,10 @@ class DeviceController:
                             self.loading_required_notified = False
                 return
 
-            if not self.time_synchronized or self._invalid_execution_clock:
+            if not self._execution_ready({entry.cell_id for entry in due}):
                 return
 
             cells = self.cells_controller
-            due_ids = {entry.cell_id for entry in due}
-            if not due_ids.issuperset(
-                cells.available_cells
-                + list(cells.opened_cells | self.notified_cells)
-            ):
-                # A restored wall clock may have moved behind already processed portions.
-                self._invalid_execution_clock = True
-                _logger.error(
-                    "Virtual time precedes processed portions; schedule execution paused."
-                )
-                self._record_tick_error("STATE_MISMATCH")
-                return
-
             previous_queue = cells.available_cells.copy()
             previous_notified = self.notified_cells.copy()
             events = []
@@ -263,13 +350,13 @@ class DeviceController:
             if not self._tick_write_failed:
                 self._tick_write_failed = True
                 _logger.error("Could not save schedule tick.")
-                self._record_tick_error("STORAGE_ERROR")
+                self._record_device_error("STORAGE_ERROR")
             return False
 
         self._tick_write_failed = False
         return True
 
-    def _record_tick_error(self, code: str) -> None:
+    def _record_device_error(self, code: str) -> None:
         try:
             self.event_journal.register_event(
                 self.make_event(
@@ -442,7 +529,11 @@ class DeviceController:
                     DeviceEventType.DEVICE_ERROR,
                     {
                         "errorCode": result.error,
-                        "cellId": cell,
+                        "cellId": (
+                            result.failed_cell_id
+                            if result.failed_cell_id is not None
+                            else cell
+                        ),
                     },
                 )
             )
@@ -511,6 +602,7 @@ class DeviceController:
                 _logger.error(
                     "Device storage unavailable; physical access disabled until restart."
                 )
+                self._record_device_error("STORAGE_ERROR")
             return False
 
     def create_command_executor(
@@ -600,26 +692,32 @@ class DeviceController:
             for mode in modes
         }
 
-    def pushing_button_processing(self) -> None:
+    def pushing_button_processing(self) -> bool:
         executor = self.current_command
         if (
             isinstance(executor, ChangePasswordCommandExecutor)
             and executor.is_awaiting_confirmation()
         ):
             executor.ack_hardware_accept()
-            return
-        if not self.can_open_loading_cell():
-            self.device.flashing_disable_led()
-            return
+            return True
 
-        result = self.cells_controller.unlock_selected_cell()
+        if self.state == DeviceState.LOADING and not self._storage_failed:
+            result = self.cells_controller.unlock_selected_cell()
+        elif self.state == DeviceState.EXECUTION and self._execution_ready():
+            result = self.cells_controller.unlock_next_available_cell()
+        else:
+            self.device.flashing_disable_led()
+            return True
+
         events = self._cell_events(
             result, self.cells_controller.get_selected_cell()
         )
-        if self._save_cell_result(result, events) == CommandAnswerCode.SUCCESS:
+        code = self._save_cell_result(result, events)
+        if code == CommandAnswerCode.SUCCESS:
             self.device.flashing_allow_led()
         else:
             self.device.flashing_disable_led()
+        return code != CommandAnswerCode.ERROR
 
     def _change_state(self, new_state: DeviceState) -> None:
         self.state = new_state
@@ -666,6 +764,8 @@ class DeviceController:
             snapshot.selected_loading_cell_id,
         )
         self.cells_controller.reconcile_physical_states()
+        if snapshot.mode == DeviceState.EXECUTION:
+            self.cells_controller.restore_execution_selection()
         if snapshot.mode in (
             DeviceState.LOADING,
             DeviceState.AWAITING_LOADING,

@@ -120,8 +120,7 @@ def register_physical_endpoints(
     @app.post("/simulation/button")
     def button() -> Response:
         require_local_simulation()
-        interface.push_button()
-        return Response(status=204)
+        return Response(status=204 if interface.push_button() else 409)
 
     @app.post("/simulation/cells/<int:cell_id>/open")
     def open_cell(cell_id: int) -> Response:

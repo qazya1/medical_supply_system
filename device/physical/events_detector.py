@@ -12,13 +12,13 @@ class PhysicalEventsDetector:
     def __init__(self, device: DeviceController) -> None:
         self.device = device
 
-    def detect_pushing_button(self) -> None:
-        self.device.receive_physical_event(
+    def detect_pushing_button(self) -> bool:
+        return self.device.receive_physical_event(
             PhysicalEvent(PhysicalEventType.BUTTON_PRESSED)
         )
 
-    def can_open_cell(self) -> bool:
-        return self.device.can_open_loading_cell()
+    def can_open_cell(self, cell_id: int) -> bool:
+        return self.device.can_open_cell(cell_id)
 
     def detect_opening_unlocked_cell(self, cell_id: int) -> bool:
         return self.device.receive_physical_event(
