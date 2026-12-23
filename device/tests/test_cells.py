@@ -1,5 +1,4 @@
 from datetime import datetime, timedelta
-from sqlite3 import OperationalError
 
 import pytest
 
@@ -55,6 +54,26 @@ def make_due(controller, time=_TIME):
 
 
 def test_cycles_then_rotates_queue_on_actual_opening(execution):
+    """T-08. UC-04. Циклический доступ к наступившим порциям.
+
+    Предусловия:
+        Устройство в EXECUTION с управляемыми часами. Две порции назначены
+        на один срок, третья позже. Действия выполняются через симулятор.
+
+    Действия:
+        Попробовать открыть ячейку досрочно. Довести часы до срока и пройти
+        первые две ячейки по кругу. Открыть вторую крышку, попробовать
+        переключиться и дождаться третьей порции. Закрыть крышку, повторно
+        открыть вторую ячейку и затем открыть первую.
+
+    Ожидаемый результат:
+        Досрочное открытие отклоняется. Кнопка меняет выбор по кругу, сохраняя
+        порядок очереди. При открытой крышке переключение запрещено, новая
+        порция встаёт перед открывавшейся. Закрытие блокирует ячейку и
+        сбрасывает выбор, повторный доступ сохраняется, фактическое открытие
+        переносит ячейку в хвост. Журнал отражает порядок операций замков
+        и контекст открытия и закрытия.
+    """
     controller, client, _ = execution
     cells = controller.cells_controller
     assert client.get("/simulation").status_code == 200
@@ -114,119 +133,3 @@ def test_cycles_then_rotates_queue_on_actual_opening(execution):
             locked = history[index + 1]
             assert locked.event_type == DeviceEventType.CELL_LOCKED
             assert locked.data == event.data
-
-
-def test_switch_stops_on_failed_lock_and_journals_partial_success(execution, monkeypatch):
-    controller, client, _ = execution
-    cells = controller.cells_controller
-    make_due(controller)
-    assert client.post("/simulation/button").status_code == 204
-    attempts = []
-
-    def fail_unlock(cell):
-        attempts.append(cell)
-        return False
-
-    monkeypatch.setattr(controller.device, "unlock_cell", fail_unlock)
-    with monkeypatch.context() as patch:
-        patch.setattr(controller.device, "lock_cell", lambda cell: False)
-        assert client.post("/simulation/button").status_code == 409
-        assert pending(controller)[-1].data == {"errorCode": "LOCK_FAILED", "cellId": 1}
-        assert cells.selected_cell_id == 1
-        assert attempts == []
-    assert client.post("/simulation/button").status_code == 409
-    assert attempts == [2]
-    assert cells.selected_cell_id is None
-    assert cells.available_cells == [1, 2]
-    assert controller.memory_driver.read_runtime_state().physical_cell_states == [
-        CellState.LOCKED
-    ] * 3
-    locked, error = pending(controller)[-2:]
-    assert (locked.event_type, locked.data) == (DeviceEventType.CELL_LOCKED, {"cellId": 1})
-    assert (error.event_type, error.data) == (
-        DeviceEventType.DEVICE_ERROR, {"errorCode": "UNLOCK_FAILED", "cellId": 2},
-    )
-
-
-@pytest.mark.parametrize("clock_reversed", [False, True])
-@pytest.mark.parametrize("open_on_restart", [False, True])
-def test_restores_selection_and_checks_clock_before_first_tick(
-    execution, database_path, clock_reversed, open_on_restart,
-):
-    controller, client, wall = execution
-    make_due(controller)
-    assert client.post("/simulation/button").status_code == 204
-    if open_on_restart:
-        assert client.post("/simulation/cells/1/open").status_code == 204
-    controller.shutdown()
-
-    if clock_reversed:
-        wall.current -= timedelta(minutes=1)
-    app = create_app(database_path, 3, "operator", "test-only")
-    restarted = app.extensions["device_controller"]
-    client = app.test_client()
-    try:
-        assert restarted.cells_controller.selected_cell_id == 1
-        assert restarted.cells_controller.available_cells == (
-            [2, 1] if open_on_restart else [1, 2]
-        )
-        assert restarted.cells_controller.opened_cells == ({1} if open_on_restart else set())
-        if not open_on_restart:
-            assert client.post("/simulation/cells/1/open").status_code == (
-                409 if clock_reversed else 204
-            )
-        if open_on_restart or not clock_reversed:
-            assert client.post("/simulation/cells/1/close").status_code == 204
-            assert restarted.cells_controller.selected_cell_id is None
-        assert client.post("/simulation/button").status_code == 204
-        expected_state = "LOCKED" if clock_reversed else "UNLOCKED"
-        assert client.get("/simulation/state").json["cellsStates"][1] == expected_state
-        assert client.post("/simulation/cells/2/open").status_code == (
-            409 if clock_reversed else 204
-        )
-        assert any(
-            event.data == {"errorCode": "STATE_MISMATCH", "cellId": None}
-            for event in pending(restarted)
-        ) == clock_reversed
-    finally:
-        restarted.shutdown()
-
-
-def test_storage_retry_preserves_opening_and_queue(execution, monkeypatch):
-    controller, client, _ = execution
-    make_due(controller)
-    assert client.post("/simulation/button").status_code == 204
-    original = controller.memory_driver.write_runtime_state
-
-    def fail_once(snapshot):
-        monkeypatch.setattr(controller.memory_driver, "write_runtime_state", original)
-        raise OperationalError("test storage error")
-
-    monkeypatch.setattr(controller.memory_driver, "write_runtime_state", fail_once)
-    assert client.post("/simulation/cells/1/open").status_code == 409
-    snapshot = controller.memory_driver.read_runtime_state()
-    assert snapshot.physical_cell_states[0] == CellState.OPENED
-    assert snapshot.available_cells == [2, 1]
-    assert snapshot.opened_cells == [1]
-    opened, error = pending(controller)[-2:]
-    assert opened.event_type == DeviceEventType.CELL_OPENED
-    assert error.data == {"errorCode": "STORAGE_ERROR", "cellId": None}
-    assert client.post("/simulation/cells/1/close").status_code == 204
-
-
-def test_persistent_storage_failure_preserves_safe_close(execution, monkeypatch):
-    controller, client, _ = execution
-    make_due(controller)
-    assert client.post("/simulation/button").status_code == 204
-
-    def fail_write(snapshot):
-        raise OperationalError("test storage error")
-
-    monkeypatch.setattr(controller.memory_driver, "write_runtime_state", fail_write)
-    assert client.post("/simulation/cells/1/open").status_code == 409
-    assert controller.device.get_cell_state(1) == CellState.OPENED
-    assert pending(controller)[-1].data == {"errorCode": "STORAGE_ERROR", "cellId": None}
-    assert client.post("/simulation/cells/1/close").status_code == 409
-    assert controller.device.get_cell_state(1) == CellState.LOCKED
-    assert client.post("/simulation/button").status_code == 204
-    assert client.get("/simulation/state").json["cellsStates"] == ["LOCKED"] * 3

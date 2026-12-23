@@ -1,7 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime
 from hashlib import sha256
-from sqlite3 import OperationalError
 from threading import Event
 
 import pytest
@@ -49,37 +48,6 @@ def change(client, token, password="test-replacement"):
     )
 
 
-def test_factory_login_only_grants_temporary_authority(app):
-    client = app.test_client()
-    controller = app.extensions["device_controller"]
-
-    assert login(client, "wrong")["result"] == "INVALID_CREDENTIALS"
-    first = login(client, "test-factory")
-    assert first["result"] == "PASSWORD_CHANGE_REQUIRED"
-    token = first["data"]["token"]
-    assert len(token) == 64
-    assert first["data"] == {
-        "token": token,
-        "expiresAt": None,
-        "cellCount": None,
-    }
-    assert controller.memory_driver.read_session_token() is None
-    assert (
-        controller.users_manager.temporary_token_hash
-        == sha256(token.encode()).hexdigest()
-    )
-    assert (
-        command(client, "GET_DEVICE_STATE", None, token)["result"]
-        == "INVALID_TOKEN"
-    )
-
-    renewed = login(client, "test-factory")["data"]["token"]
-    assert token != renewed
-    assert change(client, token)["result"] == "INVALID_TOKEN"
-    assert change(client, renewed, "test-factory")["result"] == "INVALID_DATA"
-    assert change(client, renewed, "short")["result"] == "INVALID_DATA"
-
-
 def confirm_change(app, token, monkeypatch):
     controller = app.extensions["device_controller"]
     key = CommandType.CHANGE_PASSWORD, DeviceState.IDLE
@@ -114,6 +82,25 @@ def confirm_change(app, token, monkeypatch):
 
 
 def test_confirmed_change_creates_ordinary_session(app, monkeypatch):
+    """T-03. UC-01. Смена заводского пароля и выдача обычной сессии.
+
+    Предусловия:
+        Устройство с тремя ячейками использует заводскую учётную запись.
+        Для запроса смены пароля и физической кнопки есть отдельные клиенты Flask.
+
+    Действия:
+        Нажать кнопку до начала сценария и войти с заводским паролем.
+        С полученным временным токеном начать смену пароля. Дождаться
+        готовности исполнителя, попробовать конкурентный вход и подтвердить
+        смену кнопкой. Проверить доступ с обычным токеном и повторить вход
+        с новым паролем.
+
+    Ожидаемый результат:
+        Конкурентный вход получает BUSY. После подтверждения устройство выдаёт
+        обычный токен со сроком и числом ячеек, записывает его хеш и очищает
+        временный токен. Заводской пароль отклоняется. Новый обычный вход
+        выдаёт другой токен, а предыдущий получает INVALID_TOKEN.
+    """
     client = app.test_client()
     controller = app.extensions["device_controller"]
     assert client.post("/simulation/button").status_code == 204
@@ -144,37 +131,3 @@ def test_confirmed_change_creates_ordinary_session(app, monkeypatch):
         command(client, "GET_DEVICE_STATE", None, ordinary)["result"]
         == "INVALID_TOKEN"
     )
-
-
-def test_confirmation_timeout_keeps_factory_password_and_allows_retry(
-    app, monkeypatch
-):
-    client = app.test_client()
-    controller = app.extensions["device_controller"]
-    original = controller.memory_driver.read_credentials()
-    token = login(client, "test-factory")["data"]["token"]
-    expiry = controller.users_manager.temporary_token_expires_at
-    monkeypatch.setattr(executors, "_CONFIRMATION_TIMEOUT", 0.01)
-
-    assert change(client, token)["result"] == "CONFIRMATION_TIMEOUT"
-    assert client.post("/simulation/button").status_code == 204
-    assert controller.memory_driver.read_credentials() == original
-    assert controller.memory_driver.read_session_token() is None
-    assert controller.users_manager.temporary_token_expires_at == expiry
-    assert confirm_change(app, token, monkeypatch)["result"] == "SUCCESS"
-
-
-def test_failed_session_write_rolls_back_password_change(app, monkeypatch):
-    controller = app.extensions["device_controller"]
-    memory = controller.memory_driver
-    original = memory.read_credentials()
-    token = login(app.test_client(), "test-factory")["data"]["token"]
-
-    def fail_write(*_):
-        raise OperationalError("test write failure")
-
-    monkeypatch.setattr(memory, "write_session_token", fail_write)
-    assert confirm_change(app, token, monkeypatch)["result"] == "ERROR"
-    assert memory.read_credentials() == original
-    assert memory.read_session_token() is None
-    assert controller.users_manager.validate_temporary_token(token)

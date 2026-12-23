@@ -90,6 +90,7 @@ dotnet test client/MedicationSystem.sln --no-build
 - [Сценарии и предметные правила](docs/USE_CASES.md), [HTTP/JSON-контракт](docs/PROTOCOL.md), [технические соглашения](docs/IMPLEMENTATION.md)
 - [UML устройства](docs/architecture/device_classes_reference.md), [UML клиента](docs/architecture/client_classes_reference.md), [ER клиентской SQLite](docs/architecture/local_db_ER.svg)
 - [Диаграммы последовательностей](docs/sequences/SEQUENCE_REFERENCE.md), [тестирование](docs/TESTING.md), [ход реализации](docs/PROGRESS.md), [итоговый аудит](docs/FINAL_REVIEW.md)
+- [Каталог существующих и планируемых тестов](docs/TEST_CATALOG.md)
 - [Задания этапов](docs/tasks/README.md) и [правила работы с репозиторием](AGENTS.md). В `docs/reference/` находятся упрощённые диаграммы для пояснительной записки.
 
 ## Ручная проверка UC-01

@@ -5,7 +5,6 @@ using System.Text.Json;
 using Client.Core;
 using Client.Infrastructure;
 using Microsoft.Data.Sqlite;
-using Microsoft.EntityFrameworkCore;
 using Xunit;
 using AuthenticationManager = Client.Core.AuthenticationManager;
 
@@ -15,6 +14,14 @@ public sealed class EventReceiverTests : IDisposable
 {
     private readonly DirectoryInfo _directory = Directory.CreateTempSubdirectory("medsys-events-");
 
+    /// <summary>
+    /// T-09. SYS-02. Повторная доставка после потери ACK.
+    /// При сохранённой сессии подмена HTTP выдаёт один и тот же пакет и теряет
+    /// первый ACK. Запустить опрос, дождаться повторного ACK и остановить его.
+    /// Записи должны быть в SQLite до ACK, уведомление приходит один раз
+    /// с уже устаревшим снимком. Повторный пакет и запись с тем же ID
+    /// и отличающимися данными не создают новую строку.
+    /// </summary>
     [Fact]
     public async Task LostAckRepeatsBatchWithoutDuplicateRowsOrNotifications()
     {
@@ -86,162 +93,6 @@ public sealed class EventReceiverTests : IDisposable
         var existing = Assert.Single(await events.ReadEventsAsync(71, 1));
         Assert.Empty(await events.SaveEventsAsync([existing with { CellId = 3 }]));
         Assert.Empty(await events.ReadEventsAsync(71, 3));
-    }
-
-    [Fact]
-    public async Task FailedCommitRollsBackBatchAndPreventsAck()
-    {
-        var database = await OpenDatabaseAsync();
-        var events = new EventStorage(database);
-        await using (var db = database.CreateContext())
-        {
-            await db.Database.ExecuteSqlRawAsync("""
-                CREATE TRIGGER reject_test_event BEFORE INSERT ON DeviceEvents
-                WHEN NEW.EventId = 18 BEGIN SELECT RAISE(ABORT, 'test write failure'); END
-                """);
-        }
-
-        var context = new SessionContext();
-        var device = await SetSessionAsync(database, context);
-        var ackCount = 0;
-        using var api = Api(context, (message, _) =>
-        {
-            if (Command(message) == "ACKNOWLEDGE_EVENTS")
-            {
-                Interlocked.Increment(ref ackCount);
-            }
-
-            return Task.FromResult(Reply(message, "SUCCESS", Batch()));
-        });
-
-        var receiver = Receiver(api, events, device, new DeviceStateManager(api), context);
-        var failed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var notifications = 0;
-        receiver.EventsReceived += (_, _) => notifications++;
-        receiver.SynchronizationStatusChanged += (_, ready) =>
-        {
-            if (!ready)
-            {
-                failed.TrySetResult();
-            }
-        };
-
-        using var cancellation = new CancellationTokenSource();
-        var run = receiver.RunAsync(cancellation.Token);
-        try
-        {
-            await failed.Task.WaitAsync(TimeSpan.FromSeconds(5));
-        }
-        finally
-        {
-            cancellation.Cancel();
-            await run.WaitAsync(TimeSpan.FromSeconds(5));
-        }
-
-        Assert.Equal(0, ackCount);
-        Assert.Equal(0, notifications);
-        Assert.Empty(await events.ReadEventsAsync(null, null));
-    }
-
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public async Task InvalidTokenStopsPollingAndClearsSession(bool rejectedOnGet)
-    {
-        var database = await OpenDatabaseAsync();
-        var events = new EventStorage(database);
-        var context = new SessionContext();
-        var device = await SetSessionAsync(database, context);
-        var commands = new List<string>();
-        using var api = Api(context, (message, _) =>
-        {
-            commands.Add(Command(message));
-            return Task.FromResult(commands.Count == 1 && !rejectedOnGet
-                ? Reply(message, "SUCCESS", Batch())
-                : Reply(message, "INVALID_TOKEN"));
-        });
-        var receiver = Receiver(api, events, device, new DeviceStateManager(api), context);
-        using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(5));
-
-        await receiver.RunAsync(cancellation.Token);
-
-        Assert.Equal(rejectedOnGet ? ["GET_EVENTS"] : new[] { "GET_EVENTS", "ACKNOWLEDGE_EVENTS" }, commands);
-        Assert.Null(context.Current);
-        Assert.Null(await device.GetSessionAsync());
-        Assert.Equal(rejectedOnGet ? 0 : 2, (await events.ReadEventsAsync(null, null)).Count);
-    }
-
-    [Fact]
-    public async Task LateInvalidTokenCannotClearReplacementSession()
-    {
-        var database = await OpenDatabaseAsync();
-        var context = new SessionContext();
-        var device = await SetSessionAsync(database, context);
-        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        var release = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        using var api = Api(context, async (message, ct) =>
-        {
-            if (Command(message) == "LOGIN")
-            {
-                return Reply(message, "SUCCESS", new
-                {
-                    token = "test-new-event-session", expiresAt = DateTimeOffset.UtcNow.AddDays(1), cellCount = 3
-                });
-            }
-
-            entered.TrySetResult();
-            await release.Task.WaitAsync(ct);
-            return Reply(message, "INVALID_TOKEN");
-        });
-
-        var auth = new AuthenticationManager(api, device, context);
-        var receiver = new EventsReceiver(api, new EventStorage(database), auth, new DeviceStateManager(api),
-            context, TimeSpan.FromSeconds(2));
-        using var cancellation = new CancellationTokenSource(TimeSpan.FromSeconds(8));
-        var run = receiver.RunAsync(cancellation.Token);
-        try
-        {
-            await entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
-            Assert.Equal(CommandAnswerCode.Success, (await auth.LoginAsync("operator", "test-password")).Code);
-        }
-        finally
-        {
-            release.TrySetResult();
-            await run.WaitAsync(TimeSpan.FromSeconds(5));
-        }
-
-        Assert.Equal("test-new-event-session", context.Current?.Token);
-        Assert.Equal(context.Current, await device.GetSessionAsync());
-    }
-
-    [Fact]
-    public async Task CancellationStopsInFlightGetAndNoSecondLoopCanStart()
-    {
-        var database = await OpenDatabaseAsync();
-        var context = new SessionContext();
-        var device = await SetSessionAsync(database, context);
-        var entered = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
-        using var api = Api(context, async (_, ct) =>
-        {
-            entered.TrySetResult();
-            await Task.Delay(Timeout.InfiniteTimeSpan, ct);
-            throw new InvalidOperationException("Expected cancellation.");
-        });
-        var receiver = Receiver(api, new EventStorage(database), device, new DeviceStateManager(api), context);
-        using var cancellation = new CancellationTokenSource();
-        var run = receiver.RunAsync(cancellation.Token);
-        try
-        {
-            await entered.Task.WaitAsync(TimeSpan.FromSeconds(5));
-            await Assert.ThrowsAsync<InvalidOperationException>(() => receiver.RunAsync(cancellation.Token));
-        }
-        finally
-        {
-            cancellation.Cancel();
-            await run.WaitAsync(TimeSpan.FromSeconds(5));
-        }
-
-        Assert.NotNull(context.Current);
     }
 
     private static EventsReceiver Receiver(

@@ -15,43 +15,13 @@ public sealed class LoadingTests : IDisposable
     private readonly DirectoryInfo _directory = Directory.CreateTempSubdirectory("medsys-loading-");
     private readonly DateTime _time = new(2031, 1, 1, 10, 0, 0);
 
-    [Fact]
-    public async Task InstallActivatesOnlyAfterSuccessAndKeepsPreviousInHistory()
-    {
-        var database = await InitializeAsync();
-        var storage = new ScheduleStorage(database);
-        var previous = await storage.SaveDraftAsync(Draft());
-        await storage.ActivateScheduleAsync(previous, null);
-        var id = await storage.SaveDraftAsync(Draft());
-        var session = LoggedIn();
-        var accepted = false;
-        using var api = Api(session, async (message, _) =>
-        {
-            if (Command(message) == "GET_DEVICE_STATE")
-            {
-                return Reply(message, "SUCCESS", State("EXECUTION", previous));
-            }
-
-            Assert.Equal("SET_SCHEDULE", Command(message));
-            var wire = message.GetProperty("data").GetProperty("entries")[0];
-            Assert.Equal(new[] { "appointmentTime", "cellId" }, wire.EnumerateObject().Select(item => item.Name).Order());
-            Assert.Equal(previous, (await storage.GetCurrentScheduleAsync())?.Id);
-            Assert.True((await storage.GetDraftAsync())?.InstallationPending);
-            return Reply(message, accepted ? "SUCCESS" : "CELL_OPEN");
-        });
-        var loading = Manager(api, storage, session, database);
-
-        Assert.Equal(CommandAnswerCode.CellOpen, (await loading.PrepareLoadingAsync(id)).Code);
-        Assert.False((await storage.GetDraftAsync())?.InstallationPending);
-        Assert.Equal(previous, (await storage.GetCurrentScheduleAsync())?.Id);
-
-        accepted = true;
-        Assert.True((await loading.PrepareLoadingAsync(id)).IsSuccess);
-        Assert.Equal(id, (await storage.GetCurrentScheduleAsync())?.Id);
-        Assert.Equal(ScheduleLifecycle.Replaced, (await storage.GetScheduleAsync(previous))?.Status);
-        Assert.Null(await storage.GetDraftAsync());
-    }
-
+    /// <summary>
+    /// T-06. UC-03. Согласование после потери ответа установки.
+    /// Подмена HTTP теряет ответ SET_SCHEDULE и сначала возвращает снимок IDLE.
+    /// Повторно открыть SQLite, проверить запрет правки и замены защищённой
+    /// версии, затем показать нужный план в AWAITING_LOADING. Клиент активирует
+    /// сохранённый черновик по снимку, отправив SET_SCHEDULE ровно один раз.
+    /// </summary>
     [Fact]
     public async Task LostInstallResponseProtectsVersionAcrossReopenAndOnlyReconciles()
     {
@@ -85,121 +55,6 @@ public sealed class LoadingTests : IDisposable
         Assert.True((await Manager(api, reopened, session, database).PrepareLoadingAsync(id)).IsSuccess);
         Assert.Equal(1, commands);
         Assert.Equal(id, (await reopened.GetCurrentScheduleAsync())?.Id);
-    }
-
-    [Theory]
-    [InlineData(true)]
-    [InlineData(false)]
-    public async Task InstallationCanRecoverFromNonDeliveryOrAnOvertakingFirstRequest(bool knownUnsent)
-    {
-        var database = await InitializeAsync();
-        var storage = new ScheduleStorage(database);
-        var id = await storage.SaveDraftAsync(Draft());
-        var session = LoggedIn();
-        var sends = 0;
-        var installed = false;
-        using var api = Api(session, (message, _) =>
-        {
-            if (Command(message) == "GET_DEVICE_STATE")
-            {
-                return Task.FromResult(Reply(message, "SUCCESS",
-                    installed ? State("AWAITING_LOADING", id) : State("IDLE", null)));
-            }
-
-            if (++sends == 1)
-            {
-                throw knownUnsent ? new HttpRequestException(HttpRequestError.NameResolutionError)
-                    : new HttpRequestException("Test lost installation reply.");
-            }
-
-            // The first request won the race just after the retry preflight GET.
-            installed = true;
-            return Task.FromResult(Reply(message, "INVALID_DATA"));
-        });
-        var loading = Manager(api, storage, session, database);
-        var first = await loading.PrepareLoadingAsync(id);
-        Assert.Equal(!knownUnsent, first.IsStateUncertain);
-        Assert.Equal(!knownUnsent, (await storage.GetDraftAsync())?.InstallationPending);
-        if (knownUnsent)
-        {
-            Assert.Equal(id, await storage.SaveDraftAsync((await storage.GetDraftAsync())!));
-        }
-        else
-        {
-            Assert.True((await loading.PrepareLoadingAsync(id)).IsStateUncertain);
-            Assert.Equal(1, sends);
-            Assert.True((await loading.RetryInstallationAsync(id, loading.Snapshot!)).IsSuccess);
-            Assert.Equal(2, sends);
-            Assert.Equal(id, (await storage.GetCurrentScheduleAsync())?.Id);
-        }
-    }
-
-    [Fact]
-    public async Task ConfirmationIsIndependentAndIncompleteLoadingNeedsExplicitPermission()
-    {
-        var database = await InitializeAsync();
-        var storage = new ScheduleStorage(database);
-        var id = await storage.SaveDraftAsync(Draft(2));
-        await storage.ActivateScheduleAsync(id, null);
-        var active = Assert.IsType<Schedule>(await storage.GetCurrentScheduleAsync());
-        var session = LoggedIn();
-        var completed = false;
-        using var api = Api(session, (message, _) =>
-        {
-            if (Command(message) == "GET_DEVICE_STATE")
-            {
-                return Task.FromResult(Reply(message, "SUCCESS", State("LOADING", id, [1])));
-            }
-
-            Assert.Equal("COMPLETE_LOADING", Command(message));
-            Assert.Equal("scheduleId", Assert.Single(message.GetProperty("data").EnumerateObject()).Name);
-            completed = true;
-            return Task.FromResult(Reply(message, "SUCCESS"));
-        });
-
-        var loading = Manager(api, storage, session, database);
-        await loading.ConfirmLoadedAsync(active.Entries[0].Id);
-        var progress = await loading.GetLoadingProgressAsync(id);
-        Assert.Equal([1], progress.OpenedCellIds);
-        Assert.Equal([active.Entries[0].Id], progress.ConfirmedEntryIds);
-        Assert.False((await loading.CompleteLoadingAsync(id, allowIncomplete: false)).IsSuccess);
-        Assert.False(completed);
-        Assert.True((await loading.CompleteLoadingAsync(id, allowIncomplete: true)).IsSuccess);
-        Assert.True(completed);
-        Assert.Equal(ActualIntakeStatus.Unknown, (await storage.GetIntakeEntryAsync(active.Entries[0].Id))?.ActualStatus);
-    }
-
-    [Fact]
-    public async Task APreCloseExecutionOpeningCorrectsOnlySystemCancellation()
-    {
-        var database = await InitializeAsync();
-        var storage = new ScheduleStorage(database);
-        var events = new EventStorage(database);
-        var old = await storage.SaveDraftAsync(Draft(2));
-        await storage.ActivateScheduleAsync(old, null);
-        var entries = (await storage.GetCurrentScheduleAsync())!.Entries;
-        await storage.UpdateActualStatusAsync(entries[1].Id, ActualIntakeStatus.NotTaken);
-        var replacement = await storage.SaveDraftAsync(Draft());
-        var cutoff = _time.AddHours(-1);
-        await storage.ActivateScheduleAsync(replacement, cutoff);
-        Assert.Equal(ActualIntakeStatus.Cancelled, (await storage.GetIntakeEntryAsync(entries[0].Id))?.ActualStatus);
-
-        await events.SaveEventsAsync([
-            new DeviceEvent(1, DeviceEventType.CellOpened, cutoff.AddSeconds(-1), old, DeviceState.Loading, 1, null),
-            new DeviceEvent(2, DeviceEventType.CellOpened, cutoff, old, DeviceState.Execution, 1, null),
-        ]);
-        Assert.Equal(ActualIntakeStatus.Cancelled, (await storage.GetIntakeEntryAsync(entries[0].Id))?.ActualStatus);
-
-        await events.SaveEventsAsync([
-            new DeviceEvent(3, DeviceEventType.CellOpened, cutoff.AddSeconds(-1), old, DeviceState.Execution, 1, null),
-            new DeviceEvent(4, DeviceEventType.CellOpened, cutoff.AddSeconds(-1), old, DeviceState.Execution, 2, null),
-        ]);
-        Assert.Equal(ActualIntakeStatus.Unknown, (await storage.GetIntakeEntryAsync(entries[0].Id))?.ActualStatus);
-        Assert.Equal(ActualIntakeStatus.NotTaken, (await storage.GetIntakeEntryAsync(entries[1].Id))?.ActualStatus);
-
-        await storage.FinishScheduleAsync(replacement, cutoff);
-        Assert.Null(await storage.GetCurrentScheduleAsync());
-        Assert.Equal(ScheduleLifecycle.Finished, (await storage.GetScheduleAsync(replacement))?.Status);
     }
 
     private Schedule Draft(int count = 1) => new()

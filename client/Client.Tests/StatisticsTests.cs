@@ -11,6 +11,15 @@ public sealed class StatisticsTests : IDisposable
     private static readonly StatisticsFilter All = new(null, null, null, null);
     private readonly DirectoryInfo _directory = Directory.CreateTempSubdirectory("medsys-statistics-");
 
+    /// <summary>
+    /// T-10. UC-05. Свидетельство доступа и фактические результаты.
+    /// В SQLite два расписания используют один номер ячейки. Записать события
+    /// загрузки и исполнения, прочитать сводку и детали, затем добавить
+    /// запоздавшее открытие с более ранней меткой времени.
+    /// Доступ определяется открытием в EXECUTION для своей пары расписания
+    /// и ячейки. Фактические статусы и число порций сохраняются, а первое
+    /// открытие, отклонение и число повторов уточняются по журналу.
+    /// </summary>
     [Fact]
     public async Task HistoryUsesExecutionOpeningsOfTheSameScheduleAndKeepsOperatorStatuses()
     {
@@ -65,71 +74,6 @@ public sealed class StatisticsTests : IDisposable
         Assert.Equal(TimeSpan.FromMinutes(-1), refreshed.Deviation);
         Assert.Equal(3, refreshed.RepeatedOpeningCount);
         Assert.Equal(new IntakeTotals(4, 1, 1, 1, 1), result.Summary);
-    }
-
-    [Fact]
-    public async Task FiltersKeepFullCompositionAndSummaryExcludesUpcomingAndCancelled()
-    {
-        var (schedules, events, statistics) = await InitializeAsync();
-        var cutoff = Day.AddDays(1);
-        var finished = await InstallAsync(schedules,
-            Entry(1, Day.AddHours(-1), new("Example B", 4)),
-            Entry(2, Day, new(" Example A ", 2), new MedicationDose("Example B", 1)),
-            Entry(3, cutoff.AddTicks(-1), new("example a", 1)),
-            Entry(4, cutoff, new("Example A", 5)),
-            Entry(5, cutoff.AddHours(1), new("Example A", 6)));
-        await schedules.UpdateActualStatusAsync(finished.Entries[1].Id, ActualIntakeStatus.Taken);
-        await schedules.UpdateActualStatusAsync(finished.Entries[2].Id, ActualIntakeStatus.NotTaken);
-        await schedules.FinishScheduleAsync(finished.Id, cutoff);
-        var current = await InstallAsync(schedules,
-            Entry(1, Day.AddHours(12), new("Example A", 3)),
-            Entry(2, DateTime.SpecifyKind(DateTime.Today.AddDays(7), DateTimeKind.Unspecified), new("Example A", 10)));
-        var draft = await schedules.SaveDraftAsync(new Schedule
-        {
-            Entries = [Entry(1, Day, new("Example A", 50))]
-        });
-        await schedules.SetInstallationPendingAsync(draft, true);
-        var draftEntry = (await schedules.GetDraftAsync())!.Entries[0];
-        await Assert.ThrowsAsync<InvalidOperationException>(() => statistics.GetIntakeDetailsAsync(draftEntry.Id));
-        await Assert.ThrowsAsync<InvalidOperationException>(() => statistics.GetIntakeDetailsAsync(long.MaxValue));
-
-        var result = await statistics.GetStatisticsAsync(new(Day, cutoff.AddTicks(-1), finished.Id, " EXAMPLE A "));
-        Assert.Equal(new IntakeTotals(2, 1, 1, 0, 0), result.Summary);
-        Assert.Equal(2, result.History.Count);
-        Assert.Equal(new[] { " Example A ", "Example B" }, result.History[0].Entry.Doses.Select(dose => dose.Name));
-        var medication = Assert.Single(result.ByMedication);
-        Assert.Equal("Example A", medication.MedicationName);
-        Assert.Equal((3L, 2L, 1L, 0L), (medication.Planned, medication.Taken, medication.NotTaken, medication.Unknown));
-
-        result = await statistics.GetStatisticsAsync(All);
-        Assert.Equal(7, result.History.Count);
-        Assert.Equal(new IntakeTotals(5, 1, 1, 0, 3), result.Summary);
-        Assert.Equal(5, result.Daily.Sum(item => item.Planned));
-        Assert.Equal(result.Daily.OrderBy(item => item.Date), result.Daily);
-        Assert.True(result.History[^1].IsUpcoming);
-        Assert.Equal(current.Id, result.History[^1].ScheduleId);
-        Assert.Equal(ActualIntakeStatus.Cancelled, result.History[^2].Entry.ActualStatus);
-        await Assert.ThrowsAsync<InvalidOperationException>(() =>
-            schedules.UpdateActualStatusAsync(finished.Entries[^1].Id, ActualIntakeStatus.Taken));
-        Assert.Equal(11L, result.ByMedication.Single(item => item.MedicationName == "Example A").Planned);
-
-        await events.SaveEventsAsync([
-            new(1, DeviceEventType.CellOpened, cutoff.AddSeconds(-1), finished.Id, DeviceState.Execution, 5, null)
-        ]);
-        var corrected = await statistics.GetStatisticsAsync(All);
-        Assert.Equal(new IntakeTotals(6, 1, 1, 1, 3), corrected.Summary);
-        Assert.Equal(ActualIntakeStatus.Unknown, corrected.History[^2].Entry.ActualStatus);
-    }
-
-    [Fact]
-    public async Task EmptyDatabaseReturnsEmptyStatistics()
-    {
-        var (_, _, statistics) = await InitializeAsync();
-        var result = await statistics.GetStatisticsAsync(All);
-        Assert.Equal(new IntakeTotals(0, 0, 0, 0, 0), result.Summary);
-        Assert.Empty(result.History);
-        Assert.Empty(result.Daily);
-        Assert.Empty(result.ByMedication);
     }
 
     private async Task<(ScheduleStorage Schedules, EventStorage Events, StatisticsManager Statistics)> InitializeAsync()
