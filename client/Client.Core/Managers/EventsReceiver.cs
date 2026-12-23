@@ -136,12 +136,11 @@ public sealed class EventsReceiver
             return CommandAnswerCode.Success;
         }
 
+        _deviceState.MarkStale();
         if (added.Count != 0)
         {
             Publish(EventsReceived, added);
         }
-
-        _deviceState.MarkStale();
 
         if (!IsCurrent(session, ct))
         {

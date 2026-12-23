@@ -55,8 +55,13 @@ public sealed class EventReceiverTests : IDisposable
         var state = new DeviceStateManager(api);
         var receiver = Receiver(api, events, device, state, context);
         var notifications = new List<IReadOnlyList<DeviceEvent>>();
+        var staleAtNotification = false;
         receiver.EventsReceived += (_, _) => throw new InvalidOperationException("Test observer failure");
-        receiver.EventsReceived += (_, batch) => notifications.Add(batch);
+        receiver.EventsReceived += (_, batch) =>
+        {
+            staleAtNotification = state.IsStale;
+            notifications.Add(batch);
+        };
         using var cancellation = new CancellationTokenSource();
         var run = receiver.RunAsync(cancellation.Token);
         try
@@ -72,7 +77,7 @@ public sealed class EventReceiverTests : IDisposable
         Assert.True(getCount >= 2);
         Assert.Equal(2, ackCount);
         Assert.Equal(2, Assert.Single(notifications).Count);
-        Assert.True(state.IsStale);
+        Assert.True(staleAtNotification);
         Assert.Equal(17, Assert.Single(await events.ReadEventsAsync(71, 1)).EventId);
         Assert.Empty(await events.ReadEventsAsync(71, 2));
         Assert.Empty(await events.ReadEventsAsync(100, null));

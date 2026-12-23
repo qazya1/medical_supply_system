@@ -58,9 +58,23 @@ public sealed class DeviceStorage : IDeviceStorage
         var entity = await context.Set<SessionEntity>().AsNoTracking()
             .SingleOrDefaultAsync(x => x.SettingsId == SettingsId).ConfigureAwait(false);
 
-        return entity is null
-            ? null
-            : new Session(entity.Login, _unprotectToken(entity.ProtectedToken), entity.ExpiresAt);
+        if (entity is null)
+        {
+            return null;
+        }
+
+        string token;
+        try
+        {
+            token = _unprotectToken(entity.ProtectedToken);
+        }
+        catch (CryptographicException)
+        {
+            // A new login can replace the unreadable token without removing other local data.
+            return null;
+        }
+
+        return new Session(entity.Login, token, entity.ExpiresAt);
     }
 
     public async Task ClearSessionAsync()

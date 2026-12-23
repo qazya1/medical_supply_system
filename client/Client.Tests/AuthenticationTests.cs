@@ -1,4 +1,5 @@
 using System.Net.Http.Json;
+using System.Security.Cryptography;
 using System.Text;
 using System.Text.Json;
 using Client.Core;
@@ -96,6 +97,38 @@ public sealed class AuthenticationTests : IDisposable
         Assert.Single(handler.TemporaryTokens);
         Assert.Null(context.Current);
         Assert.Null(await storage.GetSessionAsync());
+    }
+
+    [Fact]
+    public async Task UnreadableProtectedTokenReturnsToLoginAndPreservesLocalData()
+    {
+        var database = await InitializeDatabaseAsync();
+        var storage = CreateStorage(database);
+        await storage.SaveSessionAsync(new Session("operator", "test-old", DateTimeOffset.UtcNow.AddDays(1)), 4);
+        var schedules = new ScheduleStorage(database);
+        var draftId = await schedules.SaveDraftAsync(new Schedule
+        {
+            Entries = [new ScheduleEntry
+            {
+                AppointmentTime = new DateTime(2030, 1, 1, 8, 0, 0),
+                CellId = 1,
+                Doses = [new MedicationDose("Example", 1)]
+            }]
+        });
+
+        var context = new SessionContext();
+        using var api = CreateClient(context, new AuthHandler(("LOGIN", "SUCCESS", OrdinaryData())));
+        var unreadable = new DeviceStorage(database, token => Encoding.UTF8.GetBytes("test-protected:" + token),
+            _ => throw new CryptographicException("Test token cannot be decrypted."));
+        var auth = new AuthenticationManager(api, unreadable, context);
+
+        Assert.Equal(CommandAnswerCode.InvalidToken, (await auth.RestoreSessionAsync()).Code);
+        Assert.Null(context.Current);
+        Assert.Equal(4, await storage.GetCellCountAsync());
+        Assert.Equal(draftId, (await schedules.GetDraftAsync())?.Id);
+        Assert.Equal(CommandAnswerCode.Success, (await auth.LoginAsync("operator", "test-password")).Code);
+        Assert.Equal(context.Current, await storage.GetSessionAsync());
+        Assert.Equal(draftId, (await schedules.GetDraftAsync())?.Id);
     }
 
     private async Task<LocalDatabase> InitializeDatabaseAsync()
