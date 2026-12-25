@@ -9,7 +9,7 @@
 | Каталог | Назначение |
 |---|---|
 | `device/` | Симулятор, контроллеры, обработчики команд, SQLite и HTML-интерфейс |
-| `device/tests/` | Интеграционные тесты pytest с временной SQLite |
+| `device/tests/` | Модульные и интеграционные тесты pytest |
 | `client/Client.Core/` | Предметная логика, модели и интерфейсы |
 | `client/Client.Infrastructure/` | HTTP, EF Core, миграции и защита токена через Windows DPAPI |
 | `client/Client.Wpf/` | Графический клиент и точка сборки приложения |
@@ -91,7 +91,7 @@ dotnet test client/MedicationSystem.sln --no-build
 - Актуальные графические материалы хранятся в SVG. [Реестр технических диаграмм](docs/GRAPHICS_REGISTER.md) содержит ссылки на отдельные листы и общие сборки.
 - [Текстовое представление классов устройства](docs/architecture/device_classes_reference.md), [классов клиента](docs/architecture/client_classes_reference.md) и [полных последовательностей](docs/sequences/SEQUENCE_REFERENCE.md). [ER клиентской SQLite](docs/architecture/local_db_ER.svg).
 - [Тестирование](docs/TESTING.md), [ход реализации](docs/PROGRESS.md), [итоговый обзор реализации](docs/FINAL_REVIEW.md).
-- [Каталог существующих и планируемых тестов](docs/TEST_CATALOG.md)
+- [Каталог тестов](docs/TEST_CATALOG.md): итоговый набор — 8 pytest и 8 xUnit.
 - [Задания этапов](docs/tasks/README.md) и [правила работы с репозиторием](AGENTS.md). В `docs/reference/` находятся упрощённые диаграммы для пояснительной записки.
 
 ## Ручная проверка UC-01
@@ -150,7 +150,7 @@ dotnet test client/MedicationSystem.sln --no-build
 3. Запусти симулятор и WPF. Войди или восстанови сохранённую обычную сессию. Клиент покажет сохранённое событие и состояние опроса. После подтверждения устройство удалит запись из очереди, а клиент сохранит её в SQLite.
 4. Останови симулятор. После ошибки связи опрос продолжит попытки, а редактор расписаний останется доступен. Запусти симулятор снова и дождись возобновления опроса. Закрой WPF или выйди из сессии, чтобы остановить цикл.
 
-Повторную доставку при потере ACK и откат при ошибке записи проверяют тесты `EventReceiverTests` и `device/tests/test_events.py`.
+Повторную доставку при потере ACK и откат при ошибке записи проверяет `client/Client.Tests/EventReceiverTests.cs`.
 
 ## Ручная проверка UC-03
 
