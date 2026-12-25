@@ -5,6 +5,7 @@ using System.Text.Json;
 using Client.Core;
 using Client.Infrastructure;
 using Microsoft.Data.Sqlite;
+using Microsoft.EntityFrameworkCore;
 using Xunit;
 using AuthenticationManager = Client.Core.AuthenticationManager;
 
@@ -93,6 +94,66 @@ public sealed class EventReceiverTests : IDisposable
         var existing = Assert.Single(await events.ReadEventsAsync(71, 1));
         Assert.Empty(await events.SaveEventsAsync([existing with { CellId = 3 }]));
         Assert.Empty(await events.ReadEventsAsync(71, 3));
+    }
+
+    /// <summary>
+    /// T-15. SYS-02. Откат пакета при ошибке записи.
+    /// Триггер SQLite отклоняет второе событие. После ошибки опроса
+    /// ни одна строка не должна сохраниться, ACK и уведомления отсутствуют.
+    /// </summary>
+    [Fact]
+    public async Task FailedCommitRollsBackBatchAndPreventsAck()
+    {
+        var database = await OpenDatabaseAsync();
+        var events = new EventStorage(database);
+        await using (var db = database.CreateContext())
+        {
+            await db.Database.ExecuteSqlRawAsync("""
+                CREATE TRIGGER reject_test_event BEFORE INSERT ON DeviceEvents
+                WHEN NEW.EventId = 18 BEGIN SELECT RAISE(ABORT, 'test write failure'); END
+                """);
+        }
+
+        var context = new SessionContext();
+        var device = await SetSessionAsync(database, context);
+        var ackCount = 0;
+        using var api = Api(context, (message, _) =>
+        {
+            if (Command(message) == "ACKNOWLEDGE_EVENTS")
+            {
+                Interlocked.Increment(ref ackCount);
+            }
+
+            return Task.FromResult(Reply(message, "SUCCESS", Batch()));
+        });
+
+        var receiver = Receiver(api, events, device, new DeviceStateManager(api), context);
+        var failed = new TaskCompletionSource(TaskCreationOptions.RunContinuationsAsynchronously);
+        var notifications = 0;
+        receiver.EventsReceived += (_, _) => notifications++;
+        receiver.SynchronizationStatusChanged += (_, ready) =>
+        {
+            if (!ready)
+            {
+                failed.TrySetResult();
+            }
+        };
+
+        using var cancellation = new CancellationTokenSource();
+        var run = receiver.RunAsync(cancellation.Token);
+        try
+        {
+            await failed.Task.WaitAsync(TimeSpan.FromSeconds(5));
+        }
+        finally
+        {
+            cancellation.Cancel();
+            await run.WaitAsync(TimeSpan.FromSeconds(5));
+        }
+
+        Assert.Equal(0, ackCount);
+        Assert.Equal(0, notifications);
+        Assert.Empty(await events.ReadEventsAsync(null, null));
     }
 
     private static EventsReceiver Receiver(
